@@ -291,19 +291,25 @@ p { max-width: 65ch; }
 /* The group is centred; the text inside stays left-aligned */
 .hero-content { max-width: 560px; }
 
+/* Plain tracked caps under the text, in the page's own colours */
 .hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
+  margin-top: var(--space-lg);
   font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-accent);
-  background: var(--color-accent-light);
-  border-radius: 100px;
-  padding: 0.3rem 0.9rem;
-  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+}
+
+.hero-eyebrow__school {
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* Narrow screens: school on its own line, no trailing dot */
+@media (max-width: 560px) {
+  .hero-eyebrow__school { display: block; margin-top: 0.35rem; }
+  .hero-eyebrow__sep { display: none; }
 }
 
 .hero-headline { margin-bottom: var(--space-sm); }
@@ -318,12 +324,6 @@ p { max-width: 65ch; }
 .hero-seeking {
   color: var(--color-text-muted);
   font-size: 0.95rem;
-}
-
-/* Contact bar sits under the text, inside the group centred on the photo */
-.hero-cta-bar {
-  margin-top: var(--space-lg);
-  align-self: stretch;
 }
 
 /* Headshot */
@@ -357,9 +357,6 @@ p { max-width: 65ch; }
     flex-direction: column;
     align-items: flex-start;
   }
-
-  .hero-eyebrow,
-  .hero-headline { order: -2; }
 }
 
 /* ============================================================
