@@ -28,7 +28,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="page-grid">
     <section class="section">
       <div class="container">
         <div class="about-col">
@@ -45,7 +45,19 @@
                 <p>I'm a third-year mechanical engineering student at the University of Waterloo, and that's the
                 direction I want to keep building toward.</p>
               </div>
-              <img src="images/about-photo.png" alt="Renaldo Miya working in the shop" class="about-photo" loading="lazy" />
+              <div class="bp-frame">
+                <!-- Technical-drawing lines around the photo (decorative) -->
+                <div class="bp" aria-hidden="true">
+                  <span class="bp-cl"></span>
+                  <span class="bp-ext bp-ext--top"></span>
+                  <span class="bp-ext bp-ext--bottom"></span>
+                  <span class="bp-dim bp-dim--v"></span>
+                  <span class="bp-ext bp-ext--left"></span>
+                  <span class="bp-ext bp-ext--right"></span>
+                  <span class="bp-dim bp-dim--h"></span>
+                </div>
+                <img src="images/about-photo.png" alt="Renaldo Miya working in the shop" class="about-photo" />
+              </div>
             </div>
           </section>
 
