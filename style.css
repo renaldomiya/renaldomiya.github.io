@@ -320,6 +320,12 @@ p { max-width: 65ch; }
   font-size: 0.95rem;
 }
 
+/* Contact bar sits under the text, inside the group centred on the photo */
+.hero-cta-bar {
+  margin-top: var(--space-lg);
+  align-self: stretch;
+}
+
 /* Headshot */
 .hero-photo-wrap { flex-shrink: 0; }
 
@@ -543,7 +549,7 @@ p { max-width: 65ch; }
 /* ============================================================
    EXPERIENCE PAGE
    One card per role. Bullets reuse .cs-bullets, tags reuse the
-   project-card tags, and the closing row reuses .projects-cta.
+   project-card tags.
    A thin rail on the left joins the cards on wider screens.
    ============================================================ */
 .exp { --exp-rail: 1.75rem; --exp-pad: var(--space-lg); }
@@ -633,9 +639,6 @@ p { max-width: 65ch; }
 }
 
 .exp-card .exp-card__tags { margin-top: var(--space-md); max-width: none; }
-
-/* Closing row lines up with the cards, not the rail */
-.exp-cta { margin-left: var(--exp-rail); }
 
 
 @media (max-width: 640px) {
@@ -1384,12 +1387,6 @@ a.cs-fig__media:focus-visible { outline: 3px solid var(--color-accent); outline-
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
-}
-
-.cs-page .projects-cta {
-  max-width: 880px;
-  margin-inline: auto;
-  margin-top: var(--space-xl);
 }
 
 .cs-page .detail-bottom-nav {
