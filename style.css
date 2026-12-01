@@ -693,19 +693,23 @@ p { max-width: 65ch; }
 .contact-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-md);
-  text-align: left;
+  gap: var(--space-lg);
 }
 
+/* Tall, centred cards: icon on top, label and value beneath */
 .contact-item {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-md);
+  justify-content: flex-start;
+  gap: 1.1rem;
   height: 100%;
+  min-height: 220px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 1.5rem 2.25rem;
+  text-align: center;
   text-decoration: none;
   color: inherit;
   box-shadow: var(--shadow-sm);
@@ -715,44 +719,67 @@ p { max-width: 65ch; }
 .contact-item:hover {
   border-color: var(--color-accent);
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   text-decoration: none;
   color: inherit;
 }
 
 .contact-item-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
   background: var(--color-accent-light);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   color: var(--color-accent);
+  transition: background 0.15s, color 0.15s;
+}
+
+.contact-item-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.contact-item:hover .contact-item-icon {
+  background: var(--color-accent);
+  color: #fff;
 }
 
 .contact-item-label {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text-muted);
-  margin-bottom: 2px;
+  margin-bottom: 6px;
 }
 
+.contact-item-value .nowrap { white-space: nowrap; }
+
 .contact-item-value {
-  font-size: 0.82rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--color-text);
   line-height: 1.5;
   overflow-wrap: break-word;
 }
 
+/* Stacked on mobile: back to a compact row so three cards don't fill several screens */
 @media (max-width: 820px) {
-  .contact-item-value { font-size: 0.95rem; }
-}@media (max-width: 820px) {
-  .contact-list { grid-template-columns: 1fr; }
+  .contact-list { grid-template-columns: 1fr; gap: var(--space-md); max-width: 460px; margin-inline: auto; }
+  .contact-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 0;
+    padding: 1.25rem 1.5rem;
+    gap: 1.1rem;
+  }
+  .contact-item-icon { width: 52px; height: 52px; }
+  .contact-item-icon svg { width: 24px; height: 24px; }
+  .contact-item-value { font-size: 1rem; }
 }
 
 /* ============================================================
