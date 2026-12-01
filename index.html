@@ -9,6 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <!-- Hero intro animation: skipped for reduced motion, waits for Inter so
+       the letters don't change font mid-animation (900 ms at most) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('hero-anim');
+      var go = function () { d.classList.add('hero-go'); };
+      setTimeout(go, 900);
+      if (document.fonts && document.fonts.load) document.fonts.load('700 1em Inter').then(go, go);
+    })();
+  </script>
 </head>
 <body>
 
@@ -35,13 +47,23 @@
       <div class="container hero-inner">
 
         <div class="hero-photo-wrap">
+          <!-- Technical-drawing lines around the photo (decorative) -->
+          <div class="bp" aria-hidden="true">
+            <span class="bp-cl"></span>
+            <span class="bp-ext bp-ext--top"></span>
+            <span class="bp-ext bp-ext--bottom"></span>
+            <span class="bp-dim bp-dim--v"></span>
+            <span class="bp-ext bp-ext--left"></span>
+            <span class="bp-ext bp-ext--right"></span>
+            <span class="bp-dim bp-dim--h"></span>
+          </div>
           <img src="images/headshot.jpg" alt="Portrait of Renaldo Miya" class="hero-photo" />
         </div>
 
         <div class="hero-content">
-          <h1 class="hero-headline">Renaldo Miya</h1>
+          <h1 class="hero-headline" aria-label="Renaldo Miya"><span aria-hidden="true"><span class="hero-word"><span class="hero-char" style="--i:0">R</span><span class="hero-char" style="--i:1">e</span><span class="hero-char" style="--i:2">n</span><span class="hero-char" style="--i:3">a</span><span class="hero-char" style="--i:4">l</span><span class="hero-char" style="--i:5">d</span><span class="hero-char" style="--i:6">o</span></span> <span class="hero-word"><span class="hero-char" style="--i:7">M</span><span class="hero-char" style="--i:8">i</span><span class="hero-char" style="--i:9">y</span><span class="hero-char" style="--i:10">a</span></span></span></h1>
           <p class="hero-intro">
-            I design mechanisms and carry them from CAD to working hardware &mdash; structural analysis,
+            I design mechanisms and carry them <span class="hero-mark">from CAD to working hardware</span> &mdash; structural analysis,
             GD&amp;T drawings, printed prototypes, and the control electronics that make them move.
           </p>
           <p class="hero-seeking">

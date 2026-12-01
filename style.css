@@ -10,6 +10,7 @@
   --color-accent-dark:  #1e40af;
   --color-accent-light: #dbeafe;
   --color-accent-mid:   #93c5fd;
+  --color-accent-glint: #3b82f6;
   --color-border:       #e2e8f0;
   --color-nav-bg:       #0f172a;
   --color-nav-text:     #f1f5f9;
@@ -275,10 +276,29 @@ p { max-width: 65ch; }
    HOME — HERO
    ============================================================ */
 .hero {
+  position: relative;
+  overflow: hidden;
   background: var(--color-surface);
-  padding-block: var(--space-lg);
+  padding-block: 3.5rem;
   border-bottom: 1px solid var(--color-border);
 }
+
+/* Faint drafting grid, fading out towards the edges */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(29, 78, 216, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
+          mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
+  pointer-events: none;
+}
+
+.hero-inner { position: relative; }
 
 /* Photo and text sit as one centred group */
 .hero-inner {
@@ -314,6 +334,30 @@ p { max-width: 65ch; }
 
 .hero-headline { margin-bottom: var(--space-sm); }
 
+/* Each word clips its letters so they can rise from below a hidden edge;
+   the padding keeps the descender of the "y" inside the clip */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.hero-char { display: inline-block; }
+
+/* Key phrase in the intro, marked like a highlighter pen */
+.hero-mark {
+  color: var(--color-text);
+  font-weight: 500;
+  background-image: linear-gradient(var(--color-accent-light), var(--color-accent-light));
+  background-repeat: no-repeat;
+  background-position: 0 90%;
+  background-size: 100% 45%;
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
+}
+
 .hero-intro {
   color: var(--color-text-muted);
   font-size: 1.05rem;
@@ -327,9 +371,11 @@ p { max-width: 65ch; }
 }
 
 /* Headshot */
-.hero-photo-wrap { flex-shrink: 0; }
+.hero-photo-wrap { flex-shrink: 0; position: relative; }
 
 .hero-photo {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 280px;
   flex-shrink: 0;
@@ -357,6 +403,141 @@ p { max-width: 65ch; }
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* ---- Technical-drawing lines around the headshot ----
+   Extension lines, dimension lines with arrowheads and a centre line,
+   all 1px in the light accent. They sit behind the photo (z-index 0). */
+.bp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --bp: var(--color-accent-mid);
+}
+
+.bp > span {
+  position: absolute;
+  display: block;
+  background: var(--bp);
+}
+
+/* Extension lines off the top and bottom edges, to the left */
+.bp-ext--top,
+.bp-ext--bottom { left: -50px; width: 42px; height: 1px; transform-origin: right; --bp-from: scaleX(0); }
+.bp-ext--top    { top: 0; }
+.bp-ext--bottom { top: calc(100% - 1px); }
+
+/* Extension lines down from the left and right edges */
+.bp-ext--left,
+.bp-ext--right { top: calc(100% + 8px); width: 1px; height: 34px; transform-origin: top; --bp-from: scaleY(0); }
+.bp-ext--left  { left: 0; }
+.bp-ext--right { left: calc(100% - 1px); }
+
+/* Dimension lines, drawn out from their middle */
+.bp-dim--v { left: -32px; top: 0; width: 1px; height: 100%; --bp-from: scaleY(0); }
+.bp-dim--h { top: calc(100% + 30px); left: 0; width: 100%; height: 1px; --bp-from: scaleX(0); }
+
+/* Arrowheads: two-sided corners rotated to point along the line */
+.bp-dim::before,
+.bp-dim::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-left: 1px solid var(--bp);
+  border-top: 1px solid var(--bp);
+}
+.bp-dim--v::before { left: -3px; top: 1px;    transform: rotate(45deg); }
+.bp-dim--v::after  { left: -3px; bottom: 1px; transform: rotate(225deg); }
+.bp-dim--h::before { top: -3px; left: 1px;    transform: rotate(-45deg); }
+.bp-dim--h::after  { top: -3px; right: 1px;   transform: rotate(135deg); }
+
+/* Centre line (long dash, short dash); only the ends show past the photo */
+.bp > .bp-cl {
+  left: 50%;
+  top: -26px;
+  width: 1px;
+  height: calc(100% + 52px);
+  background: repeating-linear-gradient(to bottom,
+    var(--bp) 0 12px, transparent 12px 16px, var(--bp) 16px 19px, transparent 19px 23px);
+  --bp-from: scaleY(0);
+}
+
+/* Phones: the text sits right under the photo, so drop the lines below it */
+@media (max-width: 767px) {
+  .bp > .bp-ext--left, .bp > .bp-ext--right, .bp > .bp-dim--h { display: none; }
+  .bp > .bp-cl { height: calc(100% + 26px); }
+}
+
+/* ---- Intro animation (home page only) ----
+   index.html adds .hero-anim straight away (hides the pieces) and
+   .hero-go once Inter has loaded (plays them). Without JS, or with
+   reduced motion, neither class is added and the hero is static. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-anim .hero-char,
+  .hero-anim .hero-photo,
+  .hero-anim .hero-intro,
+  .hero-anim .hero-seeking,
+  .hero-anim .hero-eyebrow,
+  .hero-anim .hero::before { opacity: 0; }
+  .hero-anim .bp > span { transform: var(--bp-from); }
+  .hero-anim .hero-mark { background-size: 0% 45%; }
+
+  /* Name: letters rise in one after another, then a blue glint runs through them */
+  .hero-go .hero-char {
+    animation:
+      hero-rise 0.75s cubic-bezier(0.2, 0.75, 0.25, 1) calc(0.1s + var(--i) * 40ms) both,
+      hero-glint 0.7s ease-in-out calc(0.75s + var(--i) * 35ms) both;
+  }
+
+  .hero-go .hero-photo   { animation: hero-photo-in 0.9s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+  .hero-go .hero::before { animation: hero-fade 1.2s ease-out 0.1s both; }
+
+  /* Supporting text fades up in order */
+  .hero-go .hero-intro   { animation: hero-up 0.6s ease-out 0.45s both; }
+  .hero-go .hero-seeking { animation: hero-up 0.6s ease-out 0.6s both; }
+  .hero-go .hero-eyebrow { animation: hero-up 0.6s ease-out 0.75s both; }
+
+  /* Highlighter sweeps left to right behind the key phrase */
+  .hero-go .hero-mark { animation: hero-mark 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.05s both; }
+
+  /* Drawing lines: extension lines first, then dimensions, then centre line */
+  .hero-go .bp > span     { animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s both; }
+  .hero-go .bp > .bp-dim  { animation-delay: 0.8s; }
+  .hero-go .bp > .bp-cl   { animation-delay: 1s; }
+}
+
+@keyframes hero-rise {
+  from { transform: translateY(105%); opacity: 0; }
+  40%  { opacity: 1; }
+  to   { transform: none; opacity: 1; }
+}
+
+@keyframes hero-glint {
+  0%, 100% { color: var(--color-text); }
+  45%      { color: var(--color-accent-glint); }
+}
+
+@keyframes hero-photo-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes hero-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes hero-mark {
+  from { background-size: 0% 45%; }
+  to   { background-size: 100% 45%; }
+}
+
+@keyframes hero-draw {
+  from { transform: var(--bp-from); }
+  to   { transform: none; }
 }
 
 /* ============================================================
