@@ -279,7 +279,7 @@ p { max-width: 65ch; }
   position: relative;
   overflow: hidden;
   background: var(--color-surface);
-  padding-block: 3.5rem;
+  padding-block: 3.5rem 7.5rem;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -307,48 +307,45 @@ p { max-width: 65ch; }
   pointer-events: none;
 }
 
-/* ---- Light pass across the grid ----
-   A slightly brighter copy of the grid shows only through a wide, soft
-   band that drifts left to right without stopping. The band slides one way and the lines inside it slide
-   back by the same amount, so the lines stay put and only the light moves
-   (transforms only, no repainting). Same edge fade as the grid. */
-.hero-scan {
+/* ---- Streamlines along the bottom of the hero ----
+   Thin wavy lines like a flow plot, with short dashes travelling along
+   them left to right, each at its own speed. They live in their own strip
+   under the text and fade out upwards, so nothing moves behind the text. */
+.hero-flow {
   position: absolute;
-  inset: 0;
-  container-type: inline-size;
-  overflow: hidden;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
   pointer-events: none;
-  --band: min(640px, 80cqw);
-  -webkit-mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
-          mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent),
+                      linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to top, #000 35%, transparent),
+                      linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+          mask-composite: intersect;
 }
 
-.hero-scan__band {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: var(--band);
-  overflow: hidden;
-  transform: translateX(calc(-1 * var(--band)));
-  /* Bell-shaped falloff so the band has no visible edge */
-  -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.15) 20%, rgba(0,0,0,.6) 38%, #000 50%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.15) 80%, transparent);
-          mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.15) 20%, rgba(0,0,0,.6) 38%, #000 50%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.15) 80%, transparent);
+.hero-flow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.hero-scan__lines {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 100cqw;
-  transform: translateX(var(--band));
-  --grid-c: rgba(37, 99, 235, 0.15);
-  background-image:
-    linear-gradient(to right, var(--grid-c) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-c) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: center;
+.hero-flow path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Faint full line under each set of moving dashes */
+.hero-flow .flow-base { stroke-opacity: 0.08; }
+
+@media (max-width: 767px) {
+  .hero { padding-bottom: 5.5rem; }
+  .hero-flow { height: 110px; }
 }
 
 .hero-inner { position: relative; }
@@ -633,11 +630,11 @@ p { max-width: 65ch; }
   /* Highlighter sweeps left to right behind the key phrase */
   .hero-go .hero-mark { animation: hero-mark 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.05s both; }
 
-  /* Grid light pass: starts once the intro is done, then drifts across
-     nonstop at a constant speed, 16 s per pass, no pause between passes */
-  .hero-go .hero-scan__band  { animation: hero-scan-band 16s linear 2.4s infinite; }
-  .hero-go .hero-scan__lines { animation: hero-scan-lines 16s linear 2.4s infinite; }
-  .hero-offscreen .hero-scan * { animation-play-state: paused; }
+  /* Streamlines: fade in with the intro, then the dashes flow nonstop */
+  .hero-anim .hero-flow { opacity: 0; }
+  .hero-go .hero-flow   { animation: hero-fade 1.4s ease-out 1s both; }
+  .hero-flow .flow-dash { animation: hero-flow var(--dur) linear infinite; }
+  .hero-offscreen .hero-flow .flow-dash { animation-play-state: paused; }
 
   /* Drawing lines: extension lines first, then dimensions, then centre line */
   .hero-go .bp > span     { animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s both; }
@@ -685,14 +682,10 @@ p { max-width: 65ch; }
   to   { background-size: 100% 45%; }
 }
 
-@keyframes hero-scan-band {
-  from { transform: translateX(calc(-1 * var(--band))); }
-  to   { transform: translateX(100cqw); }
-}
-
-@keyframes hero-scan-lines {
-  from { transform: translateX(var(--band)); }
-  to   { transform: translateX(-100cqw); }
+/* Moves the dashes along by exactly one dash period, so the loop is seamless */
+@keyframes hero-flow {
+  from { stroke-dashoffset: 0px; }
+  to   { stroke-dashoffset: calc(-1 * var(--period)); }
 }
 
 @keyframes hero-draw {
