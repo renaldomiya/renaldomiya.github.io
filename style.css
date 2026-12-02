@@ -294,8 +294,8 @@ p { max-width: 65ch; }
   background-size: 32px 32px;
 }
 
-/* The inner pages sit on the grey background, so their grid is stronger */
-.page-grid::before { --grid-c: rgba(29, 78, 216, 0.12); }
+/* The inner pages keep a fainter grid than the home hero */
+.page-grid::before { --grid-c: rgba(29, 78, 216, 0.06); }
 
 .hero::before {
   content: '';
@@ -500,11 +500,11 @@ p { max-width: 65ch; }
   top: 0;
   left: 0;
   right: 0;
-  height: 520px;
+  height: 460px;
   z-index: -1;
   background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 30%, transparent 80%);
-          mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 15%, transparent 75%);
+          mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 15%, transparent 75%);
   pointer-events: none;
 }
 
