@@ -308,8 +308,8 @@ p { max-width: 65ch; }
 }
 
 /* ---- Light pass across the grid ----
-   A brighter copy of the grid shows only through a soft band that drifts
-   left to right. The band slides one way and the lines inside it slide
+   A slightly brighter copy of the grid shows only through a wide, soft
+   band that drifts left to right without stopping. The band slides one way and the lines inside it slide
    back by the same amount, so the lines stay put and only the light moves
    (transforms only, no repainting). Same edge fade as the grid. */
 .hero-scan {
@@ -318,7 +318,7 @@ p { max-width: 65ch; }
   container-type: inline-size;
   overflow: hidden;
   pointer-events: none;
-  --band: min(420px, 70cqw);
+  --band: min(640px, 80cqw);
   -webkit-mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
           mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
 }
@@ -331,8 +331,9 @@ p { max-width: 65ch; }
   width: var(--band);
   overflow: hidden;
   transform: translateX(calc(-1 * var(--band)));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 50%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 50%, transparent);
+  /* Bell-shaped falloff so the band has no visible edge */
+  -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.15) 20%, rgba(0,0,0,.6) 38%, #000 50%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.15) 80%, transparent);
+          mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.15) 20%, rgba(0,0,0,.6) 38%, #000 50%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.15) 80%, transparent);
 }
 
 .hero-scan__lines {
@@ -342,7 +343,7 @@ p { max-width: 65ch; }
   left: 0;
   width: 100cqw;
   transform: translateX(var(--band));
-  --grid-c: rgba(37, 99, 235, 0.28);
+  --grid-c: rgba(37, 99, 235, 0.15);
   background-image:
     linear-gradient(to right, var(--grid-c) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-c) 1px, transparent 1px);
@@ -632,10 +633,10 @@ p { max-width: 65ch; }
   /* Highlighter sweeps left to right behind the key phrase */
   .hero-go .hero-mark { animation: hero-mark 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.05s both; }
 
-  /* Grid light pass: starts once the intro is done, one pass every 10 s
-     (3.5 s moving, then resting off to the right) */
-  .hero-go .hero-scan__band  { animation: hero-scan-band 10s ease-in-out 2.4s infinite; }
-  .hero-go .hero-scan__lines { animation: hero-scan-lines 10s ease-in-out 2.4s infinite; }
+  /* Grid light pass: starts once the intro is done, then drifts across
+     nonstop at a constant speed, 16 s per pass, no pause between passes */
+  .hero-go .hero-scan__band  { animation: hero-scan-band 16s linear 2.4s infinite; }
+  .hero-go .hero-scan__lines { animation: hero-scan-lines 16s linear 2.4s infinite; }
   .hero-offscreen .hero-scan * { animation-play-state: paused; }
 
   /* Drawing lines: extension lines first, then dimensions, then centre line */
@@ -685,13 +686,13 @@ p { max-width: 65ch; }
 }
 
 @keyframes hero-scan-band {
-  0%        { transform: translateX(calc(-1 * var(--band))); }
-  35%, 100% { transform: translateX(100cqw); }
+  from { transform: translateX(calc(-1 * var(--band))); }
+  to   { transform: translateX(100cqw); }
 }
 
 @keyframes hero-scan-lines {
-  0%        { transform: translateX(var(--band)); }
-  35%, 100% { transform: translateX(-100cqw); }
+  from { transform: translateX(var(--band)); }
+  to   { transform: translateX(-100cqw); }
 }
 
 @keyframes hero-draw {
