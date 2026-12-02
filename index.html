@@ -50,6 +50,24 @@
 
     <!-- HERO -->
     <section class="hero">
+      <!-- Drawing-sheet border with zone markers and a title block (decorative) -->
+      <div class="sheet" aria-hidden="true">
+        <svg class="sheet__band sheet__band--top"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+        <svg class="sheet__band sheet__band--bottom"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+        <svg class="sheet__band sheet__band--left"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+        <svg class="sheet__band sheet__band--right"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+      </div>
+      <div class="title-block" aria-hidden="true">
+        <div class="tb-cell tb-title"><span>Title</span>Mechanical design portfolio</div>
+        <div class="tb-cell tb-drawn"><span>Drawn</span>R. Miya</div>
+        <div class="tb-proj" title="Third-angle projection">
+          <svg viewBox="0 0 40 22" width="40" height="22"><path d="M3 4 L19 7.5 L19 14.5 L3 18 Z"/><circle cx="30" cy="11" r="7"/><circle cx="30" cy="11" r="3.5"/><path class="tb-ctr" d="M0 11 H22 M23 11 H37 M30 2 V20"/></svg>
+        </div>
+        <div class="tb-cell"><span>Dwg no.</span>RM-001</div>
+        <div class="tb-cell"><span>Rev</span>C</div>
+        <div class="tb-cell"><span>Scale</span>1:1</div>
+        <div class="tb-cell"><span>Sheet</span>1 of 5</div>
+      </div>
       <div class="container hero-inner">
 
         <div class="hero-photo-wrap">
@@ -62,6 +80,13 @@
             <span class="bp-ext bp-ext--left"></span>
             <span class="bp-ext bp-ext--right"></span>
             <span class="bp-dim bp-dim--h"></span>
+          </div>
+          <!-- GD&T callouts on the photo (decorative) -->
+          <div class="gdt" aria-hidden="true">
+            <span class="gdt-basic gdt-basic--v">400</span>
+            <span class="gdt-basic gdt-basic--h">300</span>
+            <svg class="gdt-datum" viewBox="0 0 20 30" width="20" height="30"><path class="gdt-fill" d="M4 0 H16 L10 7 Z"/><path d="M10 7 V14"/><rect x="3" y="14" width="14" height="14"/><text x="10" y="25">A</text></svg>
+            <svg class="gdt-fcf" viewBox="0 0 92 38" width="92" height="38"><path d="M30 8 H18 V33"/><path class="gdt-fill" d="M18 38 L15.6 31.5 H20.4 Z"/><rect x="30" y="0" width="62" height="16"/><path d="M46 0 V16 M76 0 V16"/><path d="M34.5 12.5 L39 3.5 M39.5 12.5 L44 3.5"/><text x="61" y="11.5">0.05</text><text x="84" y="11.5">A</text></svg>
           </div>
           <img src="images/headshot.jpg" alt="Portrait of Renaldo Miya" class="hero-photo" />
         </div>
@@ -78,17 +103,13 @@
           <p class="hero-eyebrow">Mechanical Engineering <span class="hero-eyebrow__school"><span class="hero-eyebrow__sep" aria-hidden="true">&middot; </span>University of Waterloo</span></p>
         </div>
 
-        <!-- Detail B: animated drawing of the gripper mechanism (drawn by assets/hero-detail.js).
-             To feature a different project later, change the caption, link and script. -->
+        <!-- Detail B: the gripper on a pick-and-place gantry, drawn and animated by
+             assets/hero-detail.js. To feature a different project, change the link and script. -->
         <figure class="hero-detail">
-          <a href="project-gripper.html" class="hero-detail__link" aria-label="Force-feedback gripper project">
-            <svg class="hero-detail__svg" viewBox="-100 -44 200 242" aria-hidden="true" focusable="false"></svg>
+          <a href="project-gripper.html" class="hero-detail__link" aria-label="Force-feedback gripper project: animated drawing of it picking and placing objects">
+            <svg class="hero-detail__svg" viewBox="-150 -50 300 406.5" aria-hidden="true" focusable="false"></svg>
           </a>
-          <figcaption class="hero-detail__cap">
-            <b>Detail B &middot; Force-feedback gripper</b><br>Rack &amp; pinion &middot; Status: design
-          </figcaption>
         </figure>
-
 
       </div>
       <a class="hero-cue" href="#projects">Projects
