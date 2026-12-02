@@ -287,11 +287,15 @@ p { max-width: 65ch; }
    behind the top of every inner page (.page-grid, below). */
 .hero::before,
 .page-grid::before {
+  --grid-c: rgba(29, 78, 216, 0.08);
   background-image:
-    linear-gradient(to right, rgba(29, 78, 216, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(29, 78, 216, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-c) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-c) 1px, transparent 1px);
   background-size: 32px 32px;
 }
+
+/* The inner pages sit on the grey background, so their grid is stronger */
+.page-grid::before { --grid-c: rgba(29, 78, 216, 0.12); }
 
 .hero::before {
   content: '';
@@ -314,12 +318,12 @@ p { max-width: 65ch; }
 }
 
 /* The group is centred; the text inside stays left-aligned */
-.hero-content { max-width: 560px; }
+.hero-content { max-width: 640px; }
 
 /* Plain tracked caps under the text, in the page's own colours */
 .hero-eyebrow {
   margin-top: var(--space-lg);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -331,13 +335,17 @@ p { max-width: 65ch; }
   color: var(--color-text-muted);
 }
 
-/* Narrow screens: school on its own line, no trailing dot */
-@media (max-width: 560px) {
+/* Narrower screens: school on its own line, no stray dot */
+@media (max-width: 960px) {
   .hero-eyebrow__school { display: block; margin-top: 0.35rem; }
   .hero-eyebrow__sep { display: none; }
 }
 
-.hero-headline { margin-bottom: var(--space-sm); }
+.hero-headline {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
 
 /* Each word clips its letters so they can rise from below a hidden edge;
    the padding keeps the descender of the "y" inside the clip */
@@ -365,14 +373,15 @@ p { max-width: 65ch; }
 
 .hero-intro {
   color: var(--color-text-muted);
-  font-size: 1.05rem;
+  font-size: 1.2rem;
+  line-height: 1.65;
   margin-bottom: var(--space-md);
   max-width: 58ch;
 }
 
 .hero-seeking {
   color: var(--color-text-muted);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
 }
 
 /* Headshot */
@@ -382,13 +391,19 @@ p { max-width: 65ch; }
   position: relative;
   z-index: 1;
   display: block;
-  width: 280px;
+  width: 300px;
   flex-shrink: 0;
   aspect-ratio: 3 / 4;
   border-radius: 20px;
   object-fit: cover;
   object-position: center top;
   box-shadow: 0 20px 48px rgba(0,0,0,.15), 0 4px 12px rgba(0,0,0,.08);
+}
+
+/* Tablets: the photo sits at the container's left edge, so give the
+   height dimension beside it room to show */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .hero-photo-wrap { margin-left: 28px; }
 }
 
 @media (max-width: 767px) {
@@ -485,11 +500,11 @@ p { max-width: 65ch; }
   top: 0;
   left: 0;
   right: 0;
-  height: 460px;
+  height: 520px;
   z-index: -1;
   background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 15%, transparent 75%);
-          mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 15%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 30%, transparent 80%);
+          mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 30%, transparent 80%);
   pointer-events: none;
 }
 
