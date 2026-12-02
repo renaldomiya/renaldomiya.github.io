@@ -279,7 +279,7 @@ p { max-width: 65ch; }
   position: relative;
   overflow: hidden;
   background: var(--color-surface);
-  padding-block: 3.5rem 7.5rem;
+  padding-block: 3.5rem;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -305,47 +305,6 @@ p { max-width: 65ch; }
   -webkit-mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
           mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
   pointer-events: none;
-}
-
-/* ---- Streamlines along the bottom of the hero ----
-   Thin wavy lines like a flow plot, with short dashes travelling along
-   them left to right, each at its own speed. They live in their own strip
-   under the text and fade out upwards, so nothing moves behind the text. */
-.hero-flow {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 150px;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent),
-                      linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to top, #000 35%, transparent),
-                      linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-          mask-composite: intersect;
-}
-
-.hero-flow svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero-flow path {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-/* Faint full line under each set of moving dashes */
-.hero-flow .flow-base { stroke-opacity: 0.08; }
-
-@media (max-width: 767px) {
-  .hero { padding-bottom: 5.5rem; }
-  .hero-flow { height: 110px; }
 }
 
 .hero-inner { position: relative; }
@@ -598,6 +557,137 @@ p { max-width: 65ch; }
   transform: none;
 }
 
+/* ---- Detail B: animated gripper drawing beside the text ----
+   Wide screens: photo | text | drawing. Tablets: the drawing sits under
+   the photo and text. Phones: under the text. The drawing itself comes
+   from assets/hero-detail.js, so without JavaScript it stays hidden. */
+.hero-detail { display: none; position: relative; z-index: 1; margin: 0; }
+.js .hero-detail { display: block; }
+
+.hero-detail__link { display: block; }
+
+.hero-detail__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 200 / 150;          /* front view only; set before the script runs */
+}
+
+@media (min-width: 1180px) {
+  .hero .hero-inner {
+    max-width: 1344px;
+    padding-inline: 50px;            /* room for the photo's dimension line */
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr) 280px;
+    column-gap: 48px;
+    align-items: center;
+  }
+  .hero-content { max-width: none; }
+  .hero-detail__svg { aspect-ratio: 200 / 242; }   /* top and front views */
+}
+
+@media (min-width: 768px) and (max-width: 1179px) {
+  .hero .hero-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 640px);
+    justify-content: center;
+    column-gap: 40px;
+    align-items: center;
+  }
+  .hero-detail {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 280px;
+    margin-top: var(--space-lg);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-detail { width: 100%; max-width: 260px; margin-top: var(--space-lg); }
+}
+
+/* Only the front view shows when the drawing is narrow */
+.hero-detail__svg.is-front .d-top,
+.hero-detail__svg.is-front .d-proj { display: none; }
+
+/* Caption reads like a drawing's title block */
+.hero-detail__cap {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.62rem;
+  line-height: 1.7;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.hero-detail__cap b { color: var(--color-text); font-weight: 700; }
+
+/* Pause / play, in the drawing's empty top-right corner */
+.motion-toggle {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.motion-toggle:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.motion-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.motion-toggle svg { fill: currentColor; }
+.motion-toggle__play,
+.motion-toggle[aria-pressed="true"] .motion-toggle__pause { display: none; }
+.motion-toggle[aria-pressed="true"] .motion-toggle__play { display: block; }
+
+/* Drawing line styles (the SVG units are millimetres) */
+.hero-detail__svg .d-part { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.7; stroke-linejoin: round; }
+.hero-detail__svg .d-pad { stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.7; }
+.hero-detail__svg .d-hatch-bg { fill: var(--color-surface); }
+.hero-detail__svg .d-hatch { stroke: var(--color-accent); stroke-opacity: 0.4; stroke-width: 0.35; }
+.hero-detail__svg .d-gear { fill: none; stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.55; stroke-linejoin: round; }
+.hero-detail__svg .d-edge { fill: none; stroke: var(--color-accent); stroke-opacity: 0.4; stroke-width: 0.55; }
+.hero-detail__svg .d-thin { fill: none; stroke: var(--color-accent); stroke-opacity: 0.35; stroke-width: 0.45; }
+.hero-detail__svg .d-hid,
+.hero-detail__svg .d-hid-r { fill: none; stroke: var(--color-accent); stroke-opacity: 0.35; stroke-width: 0.45; stroke-dasharray: 2.2 1.4; }
+.hero-detail__svg .d-ctr { stroke: var(--color-accent); stroke-opacity: 0.3; stroke-width: 0.4; stroke-dasharray: 8 1.6 1.6 1.6; }
+.hero-detail__svg .d-proj { stroke: var(--color-accent); stroke-opacity: 0.14; stroke-width: 0.4; }
+.hero-detail__svg .d-force { fill: none; stroke: var(--color-accent); stroke-width: 0.8; }
+.hero-detail__svg .d-force-head { fill: var(--color-accent); }
+.hero-detail__svg .d-label { font-family: var(--font-sans); font-size: 6.5px; font-weight: 600; fill: var(--color-accent); }
+
+/* The objects it picks up: simple line drawings, a little lighter than the gripper */
+.hero-detail__svg .o-body { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.55; stroke-linejoin: round; }
+.hero-detail__svg .o-line { fill: none; stroke: var(--color-accent); stroke-opacity: 0.38; stroke-width: 0.4; stroke-linecap: round; stroke-linejoin: round; }
+.hero-detail__svg .o-dot { fill: var(--color-accent); fill-opacity: 0.35; }
+
+/* ---- Scroll cue at the bottom of the hero ---- */
+.hero-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.hero-cue:hover { color: var(--color-accent); text-decoration: none; }
+
 /* ---- Intro animation (home page only) ----
    index.html adds .hero-anim straight away (hides the pieces) and
    .hero-go once Inter has loaded (plays them). Without JS, or with
@@ -630,11 +720,9 @@ p { max-width: 65ch; }
   /* Highlighter sweeps left to right behind the key phrase */
   .hero-go .hero-mark { animation: hero-mark 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.05s both; }
 
-  /* Streamlines: fade in with the intro, then the dashes flow nonstop */
-  .hero-anim .hero-flow { opacity: 0; }
-  .hero-go .hero-flow   { animation: hero-fade 1.4s ease-out 1s both; }
-  .hero-flow .flow-dash { animation: hero-flow var(--dur) linear infinite; }
-  .hero-offscreen .hero-flow .flow-dash { animation-play-state: paused; }
+  /* Gripper drawing fades in with the text; its own script then animates it */
+  .hero-anim .hero-detail { opacity: 0; }
+  .hero-go .hero-detail   { animation: hero-up 0.6s ease-out 0.9s both; }
 
   /* Drawing lines: extension lines first, then dimensions, then centre line */
   .hero-go .bp > span     { animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s both; }
@@ -680,12 +768,6 @@ p { max-width: 65ch; }
 @keyframes hero-mark {
   from { background-size: 0% 45%; }
   to   { background-size: 100% 45%; }
-}
-
-/* Moves the dashes along by exactly one dash period, so the loop is seamless */
-@keyframes hero-flow {
-  from { stroke-dashoffset: 0px; }
-  to   { stroke-dashoffset: calc(-1 * var(--period)); }
 }
 
 @keyframes hero-draw {
