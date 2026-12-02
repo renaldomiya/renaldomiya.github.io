@@ -618,6 +618,46 @@ p { max-width: 65ch; }
 .sheet-btn__arrow { display: inline-block; transition: transform 0.15s; }
 .sheet-btn:hover .sheet-btn__arrow { transform: translateX(4px); }
 
+/* Hover: the callout frame opens up, a light sweep crosses the button and the
+   arrow shoots forward like a leader line. Motion only if the visitor allows it. */
+.sheet-btn { position: relative; overflow: hidden; }
+.sheet-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 40%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-btn {
+    transition: background 0.15s, border-color 0.15s, transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.25s ease, letter-spacing 0.25s ease;
+  }
+  .sheet-btn:hover {
+    transform: translateY(-3px);
+    letter-spacing: 0.21em;
+    box-shadow: 0 0 0 5px var(--color-surface), 0 0 0 7px rgba(29, 78, 216, 0.55), 0 12px 24px -8px rgba(29, 78, 216, 0.45);
+  }
+  .sheet-btn:hover::before { animation: sheet-btn-sweep 0.8s ease-out; }
+  .sheet-btn:active { transform: translateY(-1px); }
+  .sheet-btn__arrow { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1); }
+  .sheet-btn:hover .sheet-btn__arrow { transform: translateX(8px) scaleX(1.25); }
+}
+@keyframes sheet-btn-sweep { to { left: 130%; } }
+
+/* Cursor mesh (assets/cursor-mesh.js): the canvas takes over from the CSS grid */
+.mesh-canvas {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  animation: hero-fade 1.2s ease-out 0.1s both;
+}
+.sheet-page.mesh-on::before { background-image: none; }
+
 /* Caption under the views, linking to the gripper write-up */
 .view-label {
   grid-area: caption;
