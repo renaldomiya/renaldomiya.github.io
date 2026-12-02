@@ -1,7 +1,8 @@
 /* ============================================================
-   DETAIL B (home page): the force-feedback gripper on a small
-   pick-and-place gantry, with a section view of its rack-and-pinion
-   drive above it.
+   FEATURED PROJECT (home page): the force-feedback gripper on a small
+   pick-and-place gantry (Detail B), and a section view of its
+   rack-and-pinion drive (Section A-A), drawn as two pictures that
+   move together.
 
    Each cycle a part appears on the left table; the gripper lowers,
    closes on it, lifts it, carries it across on the rail, sets it down
@@ -18,9 +19,10 @@
 (function () {
   'use strict';
 
-  var fig = document.querySelector('.hero-detail');
-  if (!fig) return;
-  var svg = fig.querySelector('.hero-detail__svg');
+  var gantrySvg = document.querySelector('.drawing--gantry');
+  var sectionSvg = document.querySelector('.drawing--section');
+  if (!gantrySvg || !sectionSvg) return;
+  var area = gantrySvg.closest('.feature') || gantrySvg;
 
   /* ---- The gripper ---- */
   var G = {
@@ -83,10 +85,8 @@
   var HT_UP = R + 54;                          // housing top with the gripper raised
   var P = HT_UP + HG + G.fingerHeight + CELL.stroke + 1.5;   // table tops
   var GROUND = P + 27;
-  var VB = { x: -150, y: -50, w: 300, h: GROUND + 38 + 50 };
-  // Narrow screens drop the section view and show the gantry only
-  var VB_FULL = [VB.x, VB.y, VB.w, VB.h].join(' ');
-  var VB_COMPACT = [VB.x, R - 12, VB.w, VB.y + VB.h - (R - 12)].join(' ');
+  var VB_GANTRY = [-150, R - 12, 300, GROUND + 20 - (R - 12)].join(' ');
+  var VB_SECTION = [-(HL + 3), -(HW + 6), 2 * (HL + 3), 2 * (HW + 6)].join(' ');
 
   /* ---- Small SVG helpers ---- */
   function n(v) { return Math.round(v * 100) / 100; }
@@ -111,7 +111,12 @@
   function hatched(x0, y0, x1, y1, id, cls) {
     return rect(x0, y0, x1, y1, cls).replace('/>', ' fill="url(#' + id + ')"/>');
   }
-  function pad(x0, y0, x1, y1) { return hatched(x0, y0, x1, y1, 'pad-hatch', 'd-pad'); }
+  var padId = 'pad-hatch-s';                    // each picture has its own pattern
+  function pad(x0, y0, x1, y1) { return hatched(x0, y0, x1, y1, padId, 'd-pad'); }
+  function padPattern(id) {
+    return '<pattern id="' + id + '" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="2.4" height="2.4" class="d-hatch-bg"/><line x1="0" y1="0" x2="0" y2="2.4" class="d-hatch"/></pattern>';
+  }
   function arrowHead(x, y, dx, dy) {           // filled arrowhead with its tip at x,y
     var l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, k = 4, w = 1.5;
     return path(poly([[x, y], [x - ux * k - uy * w, y - uy * k + ux * w], [x - ux * k + uy * w, y - uy * k - ux * w]]), 'd-arrow');
@@ -187,12 +192,12 @@
     o += '<g data-el="finR">' + finger(1) + '</g><g data-el="finL">' + finger(-1) + '</g>';
     // Cutting plane A-A through the pinion, arrows showing the viewing direction
     var y = HG - 14.5, xe = HL + 4;
-    o += '<g class="d-cutplane">' + line(-xe, y, xe, y, 'd-cut');
+    o += line(-xe, y, xe, y, 'd-cut');
     [-1, 1].forEach(function (sg) {
       o += line(xe * sg, y, xe * sg, y + 7, 'd-cut-end') + arrowHead(xe * sg, y + 11, 0, 1) +
         text((xe - 5) * sg, y + 19, 'A', 'd-text d-text--sm');
     });
-    return o + '</g>';
+    return o;
   }
 
   /* ---- The gantry ---- */
@@ -201,24 +206,27 @@
       rect(cx - 20, P + 23, cx + 20, P + 27, 'd-part');
   }
 
-  function build() {
-    var s = '<defs>' +
-      '<pattern id="pad-hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-      '<rect width="2.4" height="2.4" class="d-hatch-bg"/><line x1="0" y1="0" x2="0" y2="2.4" class="d-hatch"/></pattern>' +
-      '<pattern id="wall-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-      '<rect width="3" height="3" class="d-hatch-bg"/><line x1="0" y1="0" x2="0" y2="3" class="d-hatch"/></pattern></defs>';
-
-    // Section A-A: the drive, cut through the pinion
+  function buildSection() {
+    padId = 'pad-hatch-s';
     var stad = 'M' + (-END) + ' ' + (-HW) + ' L' + END + ' ' + (-HW) + ' A' + HW + ' ' + HW + ' 0 0 1 ' + END + ' ' + HW +
       ' L' + (-END) + ' ' + HW + ' A' + HW + ' ' + HW + ' 0 0 1 ' + (-END) + ' ' + (-HW) + ' Z';
-    s += '<g class="d-section">' + path(stad, 'd-part') + rect(-CL, -CW, CL, CW, 'd-edge');
+    var s = '<defs>' + padPattern(padId) + '</defs>';
+    s += path(stad, 'd-part') + rect(-CL, -CW, CL, CW, 'd-edge');
     s += '<g data-el="pinion">' + path(pinionPath(), 'd-gear') + circle(0, 0, 3.5, 'd-thin') + '</g>';
     s += '<g data-el="rackU">' + path(rackPath(-(SMAX + 6), JAWX - 2, true), 'd-gear') + '</g>';
     s += '<g data-el="rackL">' + path(rackPath(-(JAWX - 2), SMAX + 6, false), 'd-gear') + '</g>';
     [-RODY, RODY].forEach(function (y) { s += rect(-CL, y - RODR, CL, y + RODR, 'd-part'); });
     s += '<g data-el="jawR">' + sectionJaw(1) + '</g><g data-el="jawL">' + sectionJaw(-1) + '</g>';
-    s += cover(1) + cover(-1) + line(-HL - 6, 0, HL + 6, 0, 'd-ctr') + line(0, -(HW + 6), 0, HW + 6, 'd-ctr') + '</g>';
-    s += text(0, HW + 16, 'SECTION A–A', 'd-text');
+    s += cover(1) + cover(-1) + line(-HL - 3, 0, HL + 3, 0, 'd-ctr') + line(0, -(HW + 5), 0, HW + 5, 'd-ctr');
+    sectionSvg.innerHTML = s;
+    sectionSvg.setAttribute('viewBox', VB_SECTION);
+  }
+
+  function buildGantry() {
+    padId = 'pad-hatch-g';
+    var s = '<defs>' + padPattern(padId) +
+      '<pattern id="wall-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="3" height="3" class="d-hatch-bg"/><line x1="0" y1="0" x2="0" y2="3" class="d-hatch"/></pattern></defs>';
 
     // Rail with fixed end supports
     s += rect(-146, R, 146, R + 8, 'd-part');
@@ -240,8 +248,8 @@
       line(-11, R + 26, 11, R + 26, 'd-thin') + '<rect data-el="rod" class="d-part" x="-3.5" y="' + (R + 50) + '" width="7" height="1"/></g>';
     s += '<g data-el="grip">' + gripperFront() + '</g>';
     s += '<g data-el="obj"></g>';
-    s += text(0, GROUND + 34, 'DETAIL B · PICK AND PLACE · STATUS: DESIGN', 'd-text');
-    svg.innerHTML = s;
+    gantrySvg.innerHTML = s;
+    gantrySvg.setAttribute('viewBox', VB_GANTRY);
   }
 
   /* ---- The objects, centred on 0,0; outlines touch x = +-w/2 ---- */
@@ -391,16 +399,11 @@
     el.obj.setAttribute('opacity', n(st.oa));
   }
 
-  build();
-  svg.querySelectorAll('[data-el]').forEach(function (e) { el[e.getAttribute('data-el')] = e; });
-
-  var wide = window.matchMedia('(min-width: 1180px)');
-  function applyView() {
-    svg.setAttribute('viewBox', wide.matches ? VB_FULL : VB_COMPACT);
-    svg.classList.toggle('is-compact', !wide.matches);
-  }
-  applyView();
-  if (wide.addEventListener) wide.addEventListener('change', applyView); else wide.addListener(applyView);
+  buildSection();
+  buildGantry();
+  [sectionSvg, gantrySvg].forEach(function (svg) {
+    svg.querySelectorAll('[data-el]').forEach(function (e) { el[e.getAttribute('data-el')] = e; });
+  });
   setObject(Math.floor(Math.random() * OBJECTS.length));
 
   // Reduced motion: a still picture of the gripper holding the part on the left table
@@ -428,7 +431,7 @@
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(fig);
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(area);
   }
   start();
 })();

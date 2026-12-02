@@ -277,15 +277,12 @@ p { max-width: 65ch; }
    ============================================================ */
 .hero {
   position: relative;
-  overflow: hidden;
-  background: var(--color-surface);
-  padding-block: 4rem 6rem;
-  border-bottom: 1px solid var(--color-border);
+  padding-block: 4rem 4.5rem;
 }
 
-/* Faint drafting grid, fading out towards the edges. The same grid sits
-   behind the top of every inner page (.page-grid, below). */
-.hero::before,
+/* Faint drafting grid. On the home page it fills the whole drawing sheet;
+   the same grid sits behind the top of every inner page (.page-grid, below). */
+.sheet-page::before,
 .page-grid::before {
   --grid-c: rgba(29, 78, 216, 0.08);
   background-image:
@@ -297,13 +294,20 @@ p { max-width: 65ch; }
 /* The inner pages keep a fainter grid than the home hero */
 .page-grid::before { --grid-c: rgba(29, 78, 216, 0.06); }
 
-.hero::before {
+/* ---- The home page as one drawing sheet: graph paper inside the border,
+   room at the bottom for the title block ---- */
+.sheet-page {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-surface);
+  padding-bottom: 120px;
+}
+.sheet-page::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background-position: center;
-  -webkit-mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
-          mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
+  inset: 22px;
+  z-index: -1;
+  background-position: center top;
   pointer-events: none;
 }
 
@@ -318,7 +322,9 @@ p { max-width: 65ch; }
 }
 
 /* The group is centred; the text inside stays left-aligned */
-.hero-content { max-width: 640px; }
+/* A set preferred width: the column is a size container (see the eyebrow
+   rule below), so it can't take its width from its text */
+.hero-content { flex: 0 1 640px; max-width: 640px; min-width: 0; }
 
 /* Plain tracked caps under the text, in the page's own colours */
 .hero-eyebrow {
@@ -401,9 +407,10 @@ p { max-width: 65ch; }
   box-shadow: 0 20px 48px rgba(0,0,0,.15), 0 4px 12px rgba(0,0,0,.08);
 }
 
-/* Tablets: the photo sits at the container's left edge, so give the
-   height dimension beside it room to show */
-@media (min-width: 768px) and (max-width: 1179px) {
+/* Up to small laptops the photo sits near the container's left edge, so
+   give the height dimension beside it room inside the sheet border */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .hero .hero-inner { padding-inline: 48px; }
   .hero-photo-wrap { margin-left: 28px; }
 }
 
@@ -418,6 +425,7 @@ p { max-width: 65ch; }
   .hero-photo { width: min(60vw, 300px); }
 
   .hero-content {
+    flex: none;
     width: 100%;
     max-width: 420px;
     display: flex;
@@ -558,102 +566,115 @@ p { max-width: 65ch; }
   transform: none;
 }
 
-/* ---- Detail B: the gripper on a pick-and-place gantry, beside the text ----
-   Wide screens: photo | text | drawing. Tablets: the drawing sits under
-   the photo and text. Phones: under the text. The drawing itself comes
-   from assets/hero-detail.js, so without JavaScript it stays hidden. */
-.hero-detail { display: none; position: relative; z-index: 1; margin: 0; }
-.js .hero-detail { display: block; }
+/* ---- Featured project: the gripper drawing, its section view and notes ----
+   The drawings come from assets/hero-detail.js; the notes and links are
+   plain HTML. Two columns on wider screens, one column on phones. */
+.feature { position: relative; }
 
-.hero-detail__link { display: block; }
-
-.hero-detail__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 300 / 294.5;         /* gantry only; matches the drawing before the script runs */
+.feature-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 330px);
+  justify-content: center;
+  align-items: center;
+  column-gap: 72px;
+  row-gap: var(--space-xl);
 }
 
-/* The section view has no room on narrow screens, so its cutting plane goes too */
-.hero-detail__svg.is-compact .d-cutplane { display: none; }
+.feature-view { margin: 0; display: none; }
+.js .feature-view { display: block; }   /* the drawings need the script; notes and links don't */
+.drawing { display: block; width: 100%; height: auto; }
+.feature-view__link { display: block; }
+.feature-view__link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 8px; }
+
+.feature-side { display: flex; flex-direction: column; gap: var(--space-lg); }
+
+/* View labels read like the captions under views on a drawing */
+.view-label {
+  margin-top: 12px;
+  font-size: 0.64rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-accent);
+}
+.view-label b { font-weight: 700; }
+
+.feature-notes { font-size: 0.85rem; line-height: 1.6; color: var(--color-text-muted); }
+.feature-notes__title {
+  margin-bottom: 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+.feature-notes ol { list-style: decimal; padding-left: 1.2em; display: grid; gap: 4px; }
+.feature-notes li::marker { color: var(--color-accent); font-weight: 700; }
+.feature-notes__link { display: inline-block; margin-top: 12px; font-size: 0.85rem; font-weight: 600; }
+
+/* Button styled like a drawing callout: square corners, thin blue border */
+.sheet-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 2px;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.sheet-btn:hover { background: var(--color-accent); color: #fff; text-decoration: none; }
+.sheet-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+@media (max-width: 959px) {
+  .feature-inner { grid-template-columns: minmax(0, 470px); }
+  .feature-view--section { width: 100%; max-width: 330px; margin-inline: auto; }
+}
 
 /* On the home page the photo's extension lines stop short of the sheet border */
 .hero .bp-ext--top,
 .hero .bp-ext--bottom { left: -44px; width: 36px; }
 
-@media (min-width: 1180px) {
-  .hero .hero-inner {
-    max-width: 1400px;
-    padding-inline: 72px;            /* room for the photo's dimension line inside the border */
-    display: grid;
-    grid-template-columns: 270px minmax(0, 1fr) 270px;
-    column-gap: 40px;
-    align-items: center;
-  }
-  .hero-photo { width: 270px; }
-  .hero-content { max-width: none; }
-  .hero-detail__svg { aspect-ratio: 300 / 406.5; }   /* section view and gantry */
-}
-
-@media (min-width: 1366px) {
-  .hero .hero-inner { grid-template-columns: 300px minmax(0, 1fr) 300px; column-gap: 48px; }
-  .hero-photo { width: 300px; }
-}
-
-@media (min-width: 768px) and (max-width: 1179px) {
-  .hero .hero-inner {
-    padding-inline: 48px;
-    display: grid;
-    grid-template-columns: auto minmax(0, 640px);
-    justify-content: center;
-    column-gap: 40px;
-    align-items: center;
-  }
-  .hero-detail {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: 300px;
-    margin-top: var(--space-lg);
-  }
-}
-
-@media (max-width: 767px) {
-  .hero { padding-bottom: 8rem; }
-  .hero-detail { width: 100%; max-width: 280px; margin-top: var(--space-lg); }
-}
-
-/* Drawing line styles (the SVG units are millimetres) */
-.hero-detail__svg .d-part { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 1; stroke-linejoin: round; }
-.hero-detail__svg .d-pad { stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 1; }
-.hero-detail__svg .d-hatch-bg { fill: var(--color-surface); }
-.hero-detail__svg .d-hatch { stroke: var(--color-accent); stroke-opacity: 0.4; stroke-width: 0.5; }
-.hero-detail__svg .d-gear { fill: none; stroke: var(--color-accent); stroke-opacity: 0.55; stroke-width: 0.75; stroke-linejoin: round; }
-.hero-detail__svg .d-edge { fill: none; stroke: var(--color-accent); stroke-opacity: 0.4; stroke-width: 0.8; }
-.hero-detail__svg .d-thin { fill: none; stroke: var(--color-accent); stroke-opacity: 0.35; stroke-width: 0.6; }
-.hero-detail__svg .d-hid,
-.hero-detail__svg .d-hid-r { fill: none; stroke: var(--color-accent); stroke-opacity: 0.35; stroke-width: 0.6; stroke-dasharray: 3 2; }
-.hero-detail__svg .d-ctr { stroke: var(--color-accent); stroke-opacity: 0.3; stroke-width: 0.55; stroke-dasharray: 11 2.2 2.2 2.2; }
-.hero-detail__svg .d-cut,
-.hero-detail__svg .d-cut-end { stroke: var(--color-accent); stroke-opacity: 0.55; stroke-width: 1.2; }
-.hero-detail__svg .d-cut { stroke-dasharray: 14 2.5 2.5 2.5; }
-.hero-detail__svg .d-dim { stroke: var(--color-accent); stroke-opacity: 0.45; stroke-width: 0.6; }
-.hero-detail__svg .d-basic { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.6; }
-.hero-detail__svg .d-arrow { fill: var(--color-accent); fill-opacity: 0.6; }
-.hero-detail__svg .d-text { font-family: var(--font-sans); font-size: 9px; font-weight: 600; letter-spacing: 0.12em; fill: var(--color-accent); fill-opacity: 0.75; text-anchor: middle; }
-.hero-detail__svg .d-text--sm { font-size: 7.5px; letter-spacing: 0.04em; }
-.hero-detail__svg .d-text--start { text-anchor: start; }
-.hero-detail__svg .d-text--end { text-anchor: end; }
+/* Drawing line styles (the SVG units are millimetres, about 1.6 px each) */
+.drawing .d-part { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.7; stroke-linejoin: round; }
+.drawing .d-pad { stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.7; }
+.drawing .d-hatch-bg { fill: var(--color-surface); }
+.drawing .d-hatch { stroke: var(--color-accent); stroke-opacity: 0.4; stroke-width: 0.35; }
+.drawing .d-gear { fill: none; stroke: var(--color-accent); stroke-opacity: 0.55; stroke-width: 0.5; stroke-linejoin: round; }
+.drawing .d-edge { fill: none; stroke: var(--color-accent); stroke-opacity: 0.4; stroke-width: 0.55; }
+.drawing .d-thin { fill: none; stroke: var(--color-accent); stroke-opacity: 0.35; stroke-width: 0.42; }
+.drawing .d-hid,
+.drawing .d-hid-r { fill: none; stroke: var(--color-accent); stroke-opacity: 0.35; stroke-width: 0.42; stroke-dasharray: 2.6 1.6; }
+.drawing .d-ctr { stroke: var(--color-accent); stroke-opacity: 0.3; stroke-width: 0.38; stroke-dasharray: 10 2 2 2; }
+.drawing .d-cut,
+.drawing .d-cut-end { stroke: var(--color-accent); stroke-opacity: 0.55; stroke-width: 0.9; }
+.drawing .d-cut { stroke-dasharray: 12 2.2 2.2 2.2; }
+.drawing .d-dim { stroke: var(--color-accent); stroke-opacity: 0.45; stroke-width: 0.42; }
+.drawing .d-basic { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.42; }
+.drawing .d-arrow { fill: var(--color-accent); fill-opacity: 0.6; }
+.drawing .d-text { font-family: var(--font-sans); font-weight: 600; fill: var(--color-accent); fill-opacity: 0.75; text-anchor: middle; }
+.drawing .d-text--sm { font-size: 7px; letter-spacing: 0.04em; }
 
 /* The objects it picks up: simple line drawings, a little lighter than the gripper */
-.hero-detail__svg .o-body { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.8; stroke-linejoin: round; }
-.hero-detail__svg .o-line { fill: none; stroke: var(--color-accent); stroke-opacity: 0.38; stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
-.hero-detail__svg .o-dot { fill: var(--color-accent); fill-opacity: 0.4; }
+.drawing .o-body { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.6; stroke-linejoin: round; }
+.drawing .o-line { fill: none; stroke: var(--color-accent); stroke-opacity: 0.38; stroke-width: 0.45; stroke-linecap: round; stroke-linejoin: round; }
+.drawing .o-dot { fill: var(--color-accent); fill-opacity: 0.4; }
 
-/* ---- The hero as a drawing sheet ----
-   Border with ASME-style zone markers (numbers right to left, letters
-   bottom to top) and a title block in the bottom-right corner. */
+/* ---- Drawing-sheet border ----
+   ASME-style zone markers (numbers right to left, letters bottom to top)
+   and a title block in the bottom-right corner. */
 .sheet {
   position: absolute;
+  z-index: -1;
   inset: 8px;
   border: 1px solid rgba(29, 78, 216, 0.22);
   pointer-events: none;
@@ -769,28 +790,6 @@ p { max-width: 65ch; }
   .gdt-datum { display: none; }
 }
 
-/* ---- Scroll cue at the bottom of the hero ---- */
-.hero-cue {
-  position: absolute;
-  left: 50%;
-  bottom: 30px;
-  transform: translateX(-50%);
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.hero-cue:hover { color: var(--color-accent); text-decoration: none; }
-@media (max-width: 767px) { .hero-cue { bottom: 86px; } }
-
 /* ---- Intro animation (home page only) ----
    index.html adds .hero-anim straight away (hides the pieces) and
    .hero-go once Inter has loaded (plays them). Without JS, or with
@@ -801,7 +800,7 @@ p { max-width: 65ch; }
   .hero-anim .hero-intro,
   .hero-anim .hero-seeking,
   .hero-anim .hero-eyebrow,
-  .hero-anim .hero::before { opacity: 0; }
+  .hero-anim .sheet-page::before { opacity: 0; }
   .hero-anim .bp > span { transform: var(--bp-from); }
   .hero-anim .hero-mark { background-size: 0% 45%; }
 
@@ -813,7 +812,7 @@ p { max-width: 65ch; }
   }
 
   .hero-go .hero-photo   { animation: hero-photo-in 0.9s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
-  .hero-go .hero::before { animation: hero-fade 1.2s ease-out 0.1s both; }
+  .hero-go .sheet-page::before { animation: hero-fade 1.2s ease-out 0.1s both; }
 
   /* Supporting text fades up in order */
   .hero-go .hero-intro   { animation: hero-up 0.6s ease-out 0.45s both; }
@@ -831,9 +830,9 @@ p { max-width: 65ch; }
   .hero-go .title-block { animation: hero-fade 0.8s ease-out 0.1s both; }
   .hero-go .gdt { animation: hero-fade 0.6s ease-out 1.25s both; }
 
-  /* Gripper drawing fades in with the text; its own script then animates it */
-  .hero-anim .hero-detail { opacity: 0; }
-  .hero-go .hero-detail   { animation: hero-up 0.6s ease-out 0.9s both; }
+  /* Featured gripper fades in with the text; its own script then animates it */
+  .hero-anim .feature { opacity: 0; }
+  .hero-go .feature   { animation: hero-up 0.6s ease-out 0.9s both; }
 
   /* Drawing lines: extension lines first, then dimensions, then centre line */
   .hero-go .bp > span     { animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s both; }

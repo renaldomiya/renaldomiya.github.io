@@ -46,28 +46,19 @@
     </div>
   </header>
 
-  <main>
+  <main class="sheet-page">
+
+    <!-- The whole page is one drawing sheet: border with zone markers,
+         graph-paper grid and a title block (decorative) -->
+    <div class="sheet" aria-hidden="true">
+      <svg class="sheet__band sheet__band--top"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+      <svg class="sheet__band sheet__band--bottom"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+      <svg class="sheet__band sheet__band--left"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+      <svg class="sheet__band sheet__band--right"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+    </div>
 
     <!-- HERO -->
     <section class="hero">
-      <!-- Drawing-sheet border with zone markers and a title block (decorative) -->
-      <div class="sheet" aria-hidden="true">
-        <svg class="sheet__band sheet__band--top"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
-        <svg class="sheet__band sheet__band--bottom"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
-        <svg class="sheet__band sheet__band--left"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
-        <svg class="sheet__band sheet__band--right"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
-      </div>
-      <div class="title-block" aria-hidden="true">
-        <div class="tb-cell tb-title"><span>Title</span>Mechanical design portfolio</div>
-        <div class="tb-cell tb-drawn"><span>Drawn</span>R. Miya</div>
-        <div class="tb-proj" title="Third-angle projection">
-          <svg viewBox="0 0 40 22" width="40" height="22"><path d="M3 4 L19 7.5 L19 14.5 L3 18 Z"/><circle cx="30" cy="11" r="7"/><circle cx="30" cy="11" r="3.5"/><path class="tb-ctr" d="M0 11 H22 M23 11 H37 M30 2 V20"/></svg>
-        </div>
-        <div class="tb-cell"><span>Dwg no.</span>RM-001</div>
-        <div class="tb-cell"><span>Rev</span>C</div>
-        <div class="tb-cell"><span>Scale</span>1:1</div>
-        <div class="tb-cell"><span>Sheet</span>1 of 5</div>
-      </div>
       <div class="container hero-inner">
 
         <div class="hero-photo-wrap">
@@ -102,90 +93,55 @@
           </p>
           <p class="hero-eyebrow">Mechanical Engineering <span class="hero-eyebrow__school"><span class="hero-eyebrow__sep" aria-hidden="true">&middot; </span>University of Waterloo</span></p>
         </div>
+      </div>
+    </section>
 
-        <!-- Detail B: the gripper on a pick-and-place gantry, drawn and animated by
-             assets/hero-detail.js. To feature a different project, change the link and script. -->
-        <figure class="hero-detail">
-          <a href="project-gripper.html" class="hero-detail__link" aria-label="Force-feedback gripper project: animated drawing of it picking and placing objects">
-            <svg class="hero-detail__svg" viewBox="-150 -50 300 406.5" aria-hidden="true" focusable="false"></svg>
+    <!-- FEATURED PROJECT: the gripper, drawn and animated by assets/hero-detail.js.
+         To feature a different project, change the views, notes, links and script. -->
+    <section class="feature" aria-labelledby="feature-title">
+      <h2 class="visually-hidden" id="feature-title">Featured project: force-feedback robotic gripper</h2>
+      <div class="container feature-inner">
+
+        <figure class="feature-view feature-view--gantry">
+          <a href="project-gripper.html" class="feature-view__link" aria-label="Force-feedback gripper project: animated drawing of it picking up and placing objects">
+            <svg class="drawing drawing--gantry" viewBox="-150 62 300 276.5" aria-hidden="true" focusable="false"></svg>
           </a>
+          <figcaption class="view-label"><b>Detail B</b> &middot; Gripper, pick and place &middot; Status: design</figcaption>
         </figure>
 
-      </div>
-      <a class="hero-cue" href="#projects">Projects
-        <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </section>
+        <div class="feature-side">
+          <figure class="feature-view feature-view--section">
+            <svg class="drawing drawing--section" viewBox="-98 -46 196 92" aria-hidden="true" focusable="false"></svg>
+            <figcaption class="view-label"><b>Section A&ndash;A</b> &middot; Rack and pinion drive</figcaption>
+          </figure>
 
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-      <div class="container">
+          <div class="feature-notes">
+            <p class="feature-notes__title">Notes</p>
+            <ol>
+              <li>One 48-tooth pinion drives both racks, so the jaws stay parallel.</li>
+              <li>Opens up to 80&nbsp;mm, for objects 10 to 75&nbsp;mm across.</li>
+              <li>Targets a 0.5 to 2&nbsp;N grip, sensed by an FSR&nbsp;402 behind each pad.</li>
+            </ol>
+            <a href="project-gripper.html" class="feature-notes__link">Read the gripper write-up &rarr;</a>
+          </div>
 
-        <div class="section-header">
-          <h2>Projects</h2>
-          <p>Mechanical design work from a personal build, a national research lab, and a student race team.</p>
-        </div>
-
-        <div class="project-cards">
-
-          <!-- Force-Feedback Robotic Gripper -->
-          <a href="project-gripper.html" class="project-card">
-            <div class="project-card__img-wrap">
-              <img src="images/gripper/gripper-card-600.webp"
-                   srcset="images/gripper/gripper-card-600.webp 600w, images/gripper/gripper-card-1200.webp 1200w"
-                   sizes="(max-width: 700px) calc(100vw - 4rem), 360px"
-                   width="600" height="375"
-                   alt="CAD render of the two-finger force-feedback gripper" class="project-card__img" loading="lazy" />
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Force-Feedback Robotic Gripper</h3>
-              <p class="project-card__outcome">Two-finger servo gripper with closed-loop grip force control, printed in PLA with TPU finger pads.</p>
-              <p class="project-card__tags">
-                <span class="project-card__tag">SolidWorks</span>
-                <span class="project-card__tag">Arduino (C++)</span>
-                <span class="project-card__tag">FSR 402</span>
-                <span class="project-card__tag">FDM Printing</span>
-              </p>
-            </div>
-          </a>
-
-          <!-- Pumping Manifold Support Structure -->
-          <a href="project-manifold.html" class="project-card">
-            <div class="project-card__img-wrap">
-              <img src="images/manifold-final.png" alt="Aluminum support frame holding the ARIEL pumping manifold" class="project-card__img" loading="lazy" />
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Pumping Manifold Support Structure</h3>
-              <p class="project-card__outcome">Cut peak deflection from 6.5&nbsp;mm to ~1.1&nbsp;mm and peak stress from 107&nbsp;MPa to ~50&nbsp;MPa, with 25% fewer parts.</p>
-              <p class="project-card__tags">
-                <span class="project-card__tag">SolidWorks</span>
-                <span class="project-card__tag">ANSYS</span>
-                <span class="project-card__tag">GD&amp;T</span>
-              </p>
-            </div>
-          </a>
-
-          <!-- PDU Relay Enclosure -->
-          <a href="project-pdu.html" class="project-card">
-            <div class="project-card__img-wrap">
-              <img src="images/pdu-cad-1.png" alt="CAD model of the 3D-printed PDU relay enclosure" class="project-card__img" loading="lazy" />
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">PDU Relay Enclosure</h3>
-              <p class="project-card__outcome">Printed relay enclosure for the race car, 20% lighter than the first iteration and a flush fit with fixed chassis mounts in 3 prints.</p>
-              <p class="project-card__tags">
-                <span class="project-card__tag">SolidWorks</span>
-                <span class="project-card__tag">3D Printing</span>
-                <span class="project-card__tag">DFM / DFA</span>
-                <span class="project-card__tag">Composites</span>
-              </p>
-            </div>
-          </a>
-
+          <a href="projects.html" class="sheet-btn">View all projects <span aria-hidden="true">&rarr;</span></a>
         </div>
 
       </div>
     </section>
+
+    <div class="title-block" aria-hidden="true">
+      <div class="tb-cell tb-title"><span>Title</span>Mechanical design portfolio</div>
+      <div class="tb-cell tb-drawn"><span>Drawn</span>R. Miya</div>
+      <div class="tb-proj" title="Third-angle projection">
+        <svg viewBox="0 0 40 22" width="40" height="22"><path d="M3 4 L19 7.5 L19 14.5 L3 18 Z"/><circle cx="30" cy="11" r="7"/><circle cx="30" cy="11" r="3.5"/><path class="tb-ctr" d="M0 11 H22 M23 11 H37 M30 2 V20"/></svg>
+      </div>
+      <div class="tb-cell"><span>Dwg no.</span>RM-001</div>
+      <div class="tb-cell"><span>Rev</span>C</div>
+      <div class="tb-cell"><span>Scale</span>1:1</div>
+      <div class="tb-cell"><span>Sheet</span>1 of 5</div>
+    </div>
 
   </main>
 
