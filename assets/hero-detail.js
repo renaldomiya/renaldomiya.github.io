@@ -2,14 +2,13 @@
    DETAIL B (home page): animated two-view drawing of the
    force-feedback gripper, top view with the cover off and front view.
 
-   The jaws open, close on an object, stop at contact and hold a grip
-   force (the arrows, longer for a firmer grip), then let go. The pinion
+   The jaws open, close on an object, hold it, then let go. The pinion
    and both racks move with them: jaw travel = pitch radius x rotation.
 
    Everything is in millimetres.
    - Design changes: edit G.
-   - What it picks up: edit OBJECTS (width across the jaws, grip force
-     in newtons, and a small line drawing centred on 0,0).
+   - What it picks up: edit OBJECTS (width across the jaws and a small
+     line drawing centred on 0,0).
    - The caption, link and status text are in index.html.
    ============================================================ */
 (function () {
@@ -41,17 +40,18 @@
     padDepth: 54
   };
 
-  /* ---- What it picks up: width across the jaws (mm), grip force (N) ---- */
+  /* ---- What it picks up: width across the jaws (mm), all within the
+     gripper's 10-75 mm range and roughly 100 g payload ---- */
   var OBJECTS = [
-    { name: 'egg',         w: 44,   force: 0.5, draw: egg },
-    { name: 'hex nut',     w: 30,   force: 2.0, draw: nut },
-    { name: 'tennis ball', w: 67,   force: 1.0, draw: tennisBall },
-    { name: 'strawberry',  w: 32,   force: 0.5, draw: strawberry },
-    { name: 'puzzle cube', w: 57,   force: 1.5, draw: puzzleCube },
-    { name: 'rock',        w: 38,   force: 2.0, draw: rock },
-    { name: 'clementine',  w: 56,   force: 0.8, draw: clementine },
-    { name: 'AA battery',  w: 14.5, force: 1.5, draw: battery },
-    { name: 'toy brick',   w: 31.8, force: 1.0, draw: toyBrick }
+    { name: 'egg',         w: 44,   draw: egg },
+    { name: 'hex nut',     w: 30,   draw: nut },
+    { name: 'tennis ball', w: 67,   draw: tennisBall },
+    { name: 'strawberry',  w: 32,   draw: strawberry },
+    { name: 'puzzle cube', w: 57,   draw: puzzleCube },
+    { name: 'rock',        w: 38,   draw: rock },
+    { name: 'clementine',  w: 56,   draw: clementine },
+    { name: 'AA battery',  w: 14.5, draw: battery },
+    { name: 'toy brick',   w: 31.8, draw: toyBrick }
   ];
 
   /* ---- Derived geometry ---- */
@@ -182,11 +182,6 @@
     s += line(0, PADTOP - 10, 0, G.housingHeight + 6, 'd-ctr');
     s += '<g data-el="finR">' + frontFinger(1) + '</g><g data-el="finL">' + frontFinger(-1) + '</g>';
     s += '<g data-el="obj" transform="translate(0 ' + n(CY) + ')"></g>';
-    s += '<g data-el="force" opacity="0">' +
-      '<path data-el="shaftR" class="d-force"/><path data-el="headR" class="d-force-head"/>' +
-      '<path data-el="shaftL" class="d-force"/><path data-el="headL" class="d-force-head"/>' +
-      '<text data-el="fR" class="d-label" y="' + n(CY - 4.5) + '" text-anchor="middle">F</text>' +
-      '<text data-el="fL" class="d-label" y="' + n(CY - 4.5) + '" text-anchor="middle">F</text></g>';
     s += '</g>';
     svg.innerHTML = s;
   }
@@ -272,34 +267,28 @@
 
   /* ---- Motion ---- */
   function ss(k) { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }
-  // Grip force settling on its target like a tuned control loop (a little overshoot)
-  function stepResponse(t) {
-    var z = 0.6, w = 9, wd = w * Math.sqrt(1 - z * z);
-    return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z / Math.sqrt(1 - z * z) * Math.sin(wd * t));
-  }
   function plan(o) {
     var travel = SMAX - o.w / 2;
-    return [['appear', 600], ['wait', 400], ['close', 400 + travel * 45], ['grip', 900],
-            ['hold', 2000], ['release', 300], ['open', 400 + travel * 35], ['vanish', 500]];
+    return [['appear', 600], ['wait', 400], ['close', 400 + travel * 45],
+            ['hold', 2400], ['open', 400 + travel * 35], ['vanish', 500]];
   }
   function total(ph) { return ph.reduce(function (a, p) { return a + p[1]; }, 0); }
 
+  // Jaw travel and object opacity at time t (ms) into this object's cycle
   function stateAt(o, ph, t) {
     var g = o.w / 2;
-    if (t < 0) return [SMAX, 0, 0];
+    if (t < 0) return [SMAX, 0];
     for (var i = 0; i < ph.length; i++) {
       var d = ph[i][1];
       if (t > d && i < ph.length - 1) { t -= d; continue; }
       var k = Math.min(1, t / d);
       switch (ph[i][0]) {
-        case 'appear':  return [SMAX, 0, ss(k)];
-        case 'wait':    return [SMAX, 0, 1];
-        case 'close':   return [SMAX + (g - SMAX) * ss(k), 0, 1];
-        case 'grip':    return [g, stepResponse(t / 1000), 1];
-        case 'hold':    return [g, 1, 1];
-        case 'release': return [g, 1 - k * k, 1];
-        case 'open':    return [g + (SMAX - g) * ss(k), 0, 1];
-        default:        return [SMAX, 0, 1 - ss(k)];
+        case 'appear': return [SMAX, ss(k)];
+        case 'wait':   return [SMAX, 1];
+        case 'close':  return [SMAX + (g - SMAX) * ss(k), 1];
+        case 'hold':   return [g, 1];
+        case 'open':   return [g + (SMAX - g) * ss(k), 1];
+        default:       return [SMAX, 1 - ss(k)];
       }
     }
   }
@@ -313,7 +302,7 @@
     el.obj.innerHTML = cur.svg;
   }
 
-  function render(s, f, a) {
+  function render(s, a) {
     var tr = function (x) { return 'translate(' + n(x) + ' 0)'; };
     el.pinion.setAttribute('transform', 'rotate(' + n(s / RP * 180 / Math.PI) + ')');
     el.rackU.setAttribute('transform', tr(s));
@@ -323,15 +312,6 @@
     el.finR.setAttribute('transform', tr(s));
     el.finL.setAttribute('transform', tr(-s));
     el.obj.setAttribute('opacity', n(a));
-    if (f < 0.005) { el.force.setAttribute('opacity', '0'); return; }
-    var L = (6 + 10 * cur.force) * f, xh = s + FINX + 1.2;
-    el.force.setAttribute('opacity', n(Math.min(1, f * 4)));
-    [[1, el.shaftR, el.headR, el.fR], [-1, el.shaftL, el.headL, el.fL]].forEach(function (q) {
-      var sg = q[0], x = xh * sg;
-      q[1].setAttribute('d', 'M' + n(x + 3.5 * sg) + ' ' + n(CY) + ' L' + n(x + Math.max(4.2, L) * sg) + ' ' + n(CY));
-      q[2].setAttribute('d', poly([[x, CY], [x + 4.2 * sg, CY - 1.6], [x + 4.2 * sg, CY + 1.6]]));
-      q[3].setAttribute('x', n(x + (L / 2 + 1.5) * sg));
-    });
   }
 
   build();
@@ -352,8 +332,8 @@
 
   setObject(Math.floor(Math.random() * OBJECTS.length));
 
-  // Still picture: the current object held at its grip force
-  if (reduced || paused) render(cur.w / 2, 1, 1); else render(SMAX, 0, 0);
+  // Still picture: the current object, held
+  if (reduced || paused) render(cur.w / 2, 1); else render(SMAX, 0);
   if (reduced) { if (btn) btn.hidden = true; return; }
 
   // Wait for the intro to finish on a first visit; after a remembered pause,
@@ -374,7 +354,7 @@
     var len = total(phases);
     while (clock >= len) { clock -= len; setObject(idx + 1); len = total(phases); }
     var st = stateAt(cur, phases, clock);
-    render(st[0], st[1], st[2]);
+    render(st[0], st[1]);
   }
   function start() { if (!raf && !paused && visible) { last = 0; raf = requestAnimationFrame(frame); } }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
