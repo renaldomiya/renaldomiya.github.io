@@ -277,7 +277,7 @@ p { max-width: 65ch; }
    ============================================================ */
 .hero {
   position: relative;
-  padding-block: 4rem 4.5rem;
+  padding-block: 4rem 3.5rem;
 }
 
 /* Faint drafting grid. On the home page it fills the whole drawing sheet;
@@ -300,7 +300,6 @@ p { max-width: 65ch; }
   position: relative;
   isolation: isolate;
   background: var(--color-surface);
-  padding-bottom: 120px;
 }
 .sheet-page::before {
   content: '';
@@ -348,8 +347,11 @@ p { max-width: 65ch; }
   .hero-eyebrow__sep { display: none; }
 }
 
+/* The name fills the width of the paragraph under it: at 100px it measures
+   about 623px, so 16% of the text column's width makes it span the column */
 .hero-headline {
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(2.5rem, 6vw, 4rem);         /* fallback for older browsers */
+  font-size: 16cqi;
   letter-spacing: -0.03em;
   margin-bottom: 0.75rem;
 }
@@ -566,57 +568,47 @@ p { max-width: 65ch; }
   transform: none;
 }
 
-/* ---- Featured project: the gripper drawing, its section view and notes ----
-   The drawings come from assets/hero-detail.js; the notes and links are
-   plain HTML. Two columns on wider screens, one column on phones. */
-.feature { position: relative; }
+/* ---- Bottom of the sheet: Detail B (a small gripper drawing) and the
+   projects button, sitting beside the title block ---- */
+.sheet-foot { padding-bottom: 38px; }
 
-.feature-inner {
+/* Same two columns as the photo and text above: the drawing sits under
+   the photo, the button under the text */
+.sheet-foot__inner {
   display: grid;
-  grid-template-columns: minmax(0, 470px) minmax(0, 330px);
-  justify-content: center;
-  align-items: center;
-  column-gap: 72px;
-  row-gap: var(--space-xl);
+  grid-template-columns: 300px minmax(0, 640px);
+  column-gap: 40px;
+  row-gap: var(--space-lg);
+  align-items: end;
+  width: min(980px, 100% - 152px);
+  margin-inline: auto;
 }
+.sheet-foot__inner .sheet-btn { grid-column: 2; justify-self: start; }
 
-.feature-view { margin: 0; display: none; }
-.js .feature-view { display: block; }   /* the drawings need the script; notes and links don't */
+/* The drawing needs the script; the button doesn't */
+.detail { display: none; text-decoration: none; }
+.js .detail { display: block; }
+.detail:hover { text-decoration: none; }
+.detail:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; }
 .drawing { display: block; width: 100%; height: auto; }
-.feature-view__link { display: block; }
-.feature-view__link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 8px; }
 
-.feature-side { display: flex; flex-direction: column; gap: var(--space-lg); }
-
-/* View labels read like the captions under views on a drawing */
+/* View label reads like the caption under a view on a drawing */
 .view-label {
-  margin-top: 12px;
-  font-size: 0.64rem;
+  display: block;
+  margin-top: 8px;
+  font-size: 0.62rem;
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  text-align: center;
   color: var(--color-accent);
 }
 .view-label b { font-weight: 700; }
-
-.feature-notes { font-size: 0.85rem; line-height: 1.6; color: var(--color-text-muted); }
-.feature-notes__title {
-  margin-bottom: 6px;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-text);
-}
-.feature-notes ol { list-style: decimal; padding-left: 1.2em; display: grid; gap: 4px; }
-.feature-notes li::marker { color: var(--color-accent); font-weight: 700; }
-.feature-notes__link { display: inline-block; margin-top: 12px; font-size: 0.85rem; font-weight: 600; }
+.view-label__go { display: inline-block; transition: transform 0.15s; }
+.detail:hover .view-label__go { transform: translateX(3px); }
 
 /* Button styled like a drawing callout: square corners, thin blue border */
 .sheet-btn {
-  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -635,39 +627,43 @@ p { max-width: 65ch; }
 .sheet-btn:hover { background: var(--color-accent); color: #fff; text-decoration: none; }
 .sheet-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
-@media (max-width: 959px) {
-  .feature-inner { grid-template-columns: minmax(0, 470px); }
-  .feature-view--section { width: 100%; max-width: 330px; margin-inline: auto; }
+/* Narrower screens: the title block moves below the drawing and button */
+@media (max-width: 1099px) {
+  .sheet-foot { padding-bottom: 112px; }
+}
+
+/* Phones: one column, the drawing above the button */
+@media (max-width: 767px) {
+  .sheet-foot__inner { grid-template-columns: minmax(0, 1fr); width: calc(100% - 64px); }
+  .sheet-foot__inner .sheet-btn { grid-column: 1; }
 }
 
 /* On the home page the photo's extension lines stop short of the sheet border */
 .hero .bp-ext--top,
 .hero .bp-ext--bottom { left: -44px; width: 36px; }
 
-/* Drawing line styles (the SVG units are millimetres, about 1.6 px each) */
-.drawing .d-part { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.7; stroke-linejoin: round; }
-.drawing .d-pad { stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.7; }
+/* Drawing line styles (the SVG units are millimetres, about 0.9 px each) */
+.drawing .d-part { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.55; stroke-width: 1.1; stroke-linejoin: round; }
+.drawing .d-pad { stroke: var(--color-accent); stroke-opacity: 0.55; stroke-width: 1.1; }
 .drawing .d-hatch-bg { fill: var(--color-surface); }
-.drawing .d-hatch { stroke: var(--color-accent); stroke-opacity: 0.4; stroke-width: 0.35; }
-.drawing .d-gear { fill: none; stroke: var(--color-accent); stroke-opacity: 0.55; stroke-width: 0.5; stroke-linejoin: round; }
-.drawing .d-edge { fill: none; stroke: var(--color-accent); stroke-opacity: 0.4; stroke-width: 0.55; }
-.drawing .d-thin { fill: none; stroke: var(--color-accent); stroke-opacity: 0.35; stroke-width: 0.42; }
+.drawing .d-hatch { stroke: var(--color-accent); stroke-opacity: 0.45; stroke-width: 0.55; }
+.drawing .d-gear { fill: none; stroke: var(--color-accent); stroke-opacity: 0.6; stroke-width: 0.8; stroke-linejoin: round; }
+.drawing .d-edge { fill: none; stroke: var(--color-accent); stroke-opacity: 0.45; stroke-width: 0.85; }
+.drawing .d-thin { fill: none; stroke: var(--color-accent); stroke-opacity: 0.4; stroke-width: 0.65; }
 .drawing .d-hid,
-.drawing .d-hid-r { fill: none; stroke: var(--color-accent); stroke-opacity: 0.35; stroke-width: 0.42; stroke-dasharray: 2.6 1.6; }
-.drawing .d-ctr { stroke: var(--color-accent); stroke-opacity: 0.3; stroke-width: 0.38; stroke-dasharray: 10 2 2 2; }
+.drawing .d-hid-r { fill: none; stroke: var(--color-accent); stroke-opacity: 0.4; stroke-width: 0.65; stroke-dasharray: 3 2; }
+.drawing .d-ctr { stroke: var(--color-accent); stroke-opacity: 0.35; stroke-width: 0.6; stroke-dasharray: 11 2.2 2.2 2.2; }
 .drawing .d-cut,
-.drawing .d-cut-end { stroke: var(--color-accent); stroke-opacity: 0.55; stroke-width: 0.9; }
-.drawing .d-cut { stroke-dasharray: 12 2.2 2.2 2.2; }
-.drawing .d-dim { stroke: var(--color-accent); stroke-opacity: 0.45; stroke-width: 0.42; }
-.drawing .d-basic { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.42; }
-.drawing .d-arrow { fill: var(--color-accent); fill-opacity: 0.6; }
-.drawing .d-text { font-family: var(--font-sans); font-weight: 600; fill: var(--color-accent); fill-opacity: 0.75; text-anchor: middle; }
-.drawing .d-text--sm { font-size: 7px; letter-spacing: 0.04em; }
+.drawing .d-cut-end { stroke: var(--color-accent); stroke-opacity: 0.6; stroke-width: 1.3; }
+.drawing .d-cut { stroke-dasharray: 14 2.5 2.5 2.5; }
+.drawing .d-arrow { fill: var(--color-accent); fill-opacity: 0.65; }
+.drawing .d-text { font-family: var(--font-sans); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; fill: var(--color-accent); fill-opacity: 0.8; text-anchor: middle; }
+.drawing .d-text--sm { font-size: 9px; letter-spacing: 0; }
 
 /* The objects it picks up: simple line drawings, a little lighter than the gripper */
-.drawing .o-body { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.5; stroke-width: 0.6; stroke-linejoin: round; }
-.drawing .o-line { fill: none; stroke: var(--color-accent); stroke-opacity: 0.38; stroke-width: 0.45; stroke-linecap: round; stroke-linejoin: round; }
-.drawing .o-dot { fill: var(--color-accent); fill-opacity: 0.4; }
+.drawing .o-body { fill: var(--color-surface); stroke: var(--color-accent); stroke-opacity: 0.55; stroke-width: 0.9; stroke-linejoin: round; }
+.drawing .o-line { fill: none; stroke: var(--color-accent); stroke-opacity: 0.45; stroke-width: 0.65; stroke-linecap: round; stroke-linejoin: round; }
+.drawing .o-dot { fill: var(--color-accent); fill-opacity: 0.45; }
 
 /* ---- Drawing-sheet border ----
    ASME-style zone markers (numbers right to left, letters bottom to top)
@@ -831,8 +827,8 @@ p { max-width: 65ch; }
   .hero-go .gdt { animation: hero-fade 0.6s ease-out 1.25s both; }
 
   /* Featured gripper fades in with the text; its own script then animates it */
-  .hero-anim .feature { opacity: 0; }
-  .hero-go .feature   { animation: hero-up 0.6s ease-out 0.9s both; }
+  .hero-anim .sheet-foot__inner { opacity: 0; }
+  .hero-go .sheet-foot__inner   { animation: hero-up 0.6s ease-out 0.9s both; }
 
   /* Drawing lines: extension lines first, then dimensions, then centre line */
   .hero-go .bp > span     { animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s both; }
