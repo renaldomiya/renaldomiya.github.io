@@ -645,22 +645,6 @@ p { max-width: 65ch; }
 }
 @keyframes sheet-btn-sweep { to { left: 130%; } }
 
-/* CAD crosshair (assets/crosshair.js): thin sight lines and a coordinate
-   readout that follow the mouse, drawn over the whole sheet */
-.xh { position: absolute; inset: 22px; z-index: 5; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 0.2s; }
-.xh.is-on { opacity: 1; }
-.xh__v, .xh__h { position: absolute; left: 0; top: 0; background: rgba(29, 78, 216, 0.38); will-change: transform; }
-.xh__v { width: 1px; height: 100%; }
-.xh__h { height: 1px; width: 100%; }
-.xh__box { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 1px solid var(--color-accent); background: rgba(255, 255, 255, 0.55); will-change: transform; }
-.xh__tag {
-  position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
-  padding: 3px 7px; border: 1px solid rgba(29, 78, 216, 0.55); background: rgba(255, 255, 255, 0.92);
-  color: var(--color-accent); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-@media (pointer: coarse) { .xh { display: none; } }
-
 /* Caption under the views, linking to the gripper write-up */
 .view-label {
   grid-area: caption;
