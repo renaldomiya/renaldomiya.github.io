@@ -17,7 +17,6 @@
   var fig = document.querySelector('.hero-detail');
   if (!fig) return;
   var svg = fig.querySelector('.hero-detail__svg');
-  var btn = fig.querySelector('.motion-toggle');
 
   /* ---- The design ---- */
   var G = {
@@ -327,22 +326,15 @@
   if (wide.addEventListener) wide.addEventListener('change', applyView); else wide.addListener(applyView);
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var paused = false;
-  try { paused = localStorage.getItem('heroMotion') === 'paused'; } catch (e) {}
 
   setObject(Math.floor(Math.random() * OBJECTS.length));
 
-  // Still picture: the current object, held
-  if (reduced || paused) render(cur.w / 2, 1); else render(SMAX, 0);
-  if (reduced) { if (btn) btn.hidden = true; return; }
+  // Reduced motion: a still picture of the current object, held
+  if (reduced) { render(cur.w / 2, 1); return; }
+  render(SMAX, 0);
 
-  // Wait for the intro to finish on a first visit; after a remembered pause,
-  // carry on from the still picture (the object being held)
+  // Wait for the intro to finish on a first visit
   var clock = document.documentElement.classList.contains('hero-anim') ? -1700 : -300;
-  if (paused) {
-    clock = 0;
-    for (var i = 0; phases[i][0] !== 'hold'; i++) clock += phases[i][1];
-  }
   var raf = 0, last = 0, lastDraw = 0, visible = true;
 
   function frame(now) {
@@ -356,26 +348,12 @@
     var st = stateAt(cur, phases, clock);
     render(st[0], st[1]);
   }
-  function start() { if (!raf && !paused && visible) { last = 0; raf = requestAnimationFrame(frame); } }
+  function start() { if (!raf && visible) { last = 0; raf = requestAnimationFrame(frame); } }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(fig);
   }
 
-  function setButton() {
-    btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-    btn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
-    btn.title = paused ? 'Play animation' : 'Pause animation';
-  }
-  if (btn) {
-    setButton();
-    btn.addEventListener('click', function () {
-      paused = !paused;
-      try { localStorage.setItem('heroMotion', paused ? 'paused' : 'playing'); } catch (e) {}
-      setButton();
-      if (paused) stop(); else start();
-    });
-  }
   start();
 })();
