@@ -9,22 +9,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <!-- Hero intro animation: plays once per visit (later visits show the finished
-       hero), skipped for reduced motion, and waits for Inter so the letters don't
-       change font mid-animation (900 ms at most) -->
+  <!-- Hero intro animation: plays every time the home page opens (also when
+       coming back with the Back button), skipped for reduced motion, and waits
+       for Inter so the letters don't change font mid-animation (900 ms at most) -->
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
       if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      try {
-        if (sessionStorage.getItem('heroIntroSeen')) return;
-        sessionStorage.setItem('heroIntroSeen', '1');
-      } catch (e) {}
       d.classList.add('hero-anim');
       var go = function () { d.classList.add('hero-go'); };
       setTimeout(go, 900);
       if (document.fonts && document.fonts.load) document.fonts.load('700 1em Inter').then(go, go);
+      // A page restored from the back/forward cache keeps its finished state:
+      // restart the intro so it plays on every visit
+      window.addEventListener('pageshow', function (e) {
+        if (!e.persisted) return;
+        d.classList.remove('hero-go');
+        void d.offsetWidth;
+        requestAnimationFrame(go);
+      });
     })();
   </script>
 </head>
@@ -101,7 +105,7 @@
     <div class="sheet-foot">
       <div class="sheet-foot__inner">
         <a href="project-gripper.html" class="detail" aria-label="Force-feedback gripper project: small animated drawing of it gripping objects">
-          <svg class="drawing drawing--gripper" viewBox="-207 -76 422 152" aria-hidden="true" focusable="false"></svg>
+          <svg class="drawing drawing--gripper" viewBox="-234 -76 476 152" aria-hidden="true" focusable="false"></svg>
           <span class="view-label"><b>Detail B &middot; Force-feedback gripper</b><br>Status: design &middot; View project <span class="view-label__go" aria-hidden="true">&rarr;</span></span>
         </a>
         <a href="projects.html" class="sheet-btn">View all projects <span aria-hidden="true">&rarr;</span></a>

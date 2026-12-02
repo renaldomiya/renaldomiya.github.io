@@ -68,7 +68,7 @@
   var CY = (PADTOP + PADBOT) / 2;              // object centre, front view
 
   // The two views side by side: section on the left, front view on the right
-  var SX = -(HL + 13), FX = HL + 9, FY = 4;
+  var SX = -(HL + 40), FX = HL + 36, FY = 4;
   var VB = [SX - HL - 4, -76, (FX + HL + 16) - (SX - HL - 4), 152].join(' ');
 
   /* ---- Small SVG helpers ---- */

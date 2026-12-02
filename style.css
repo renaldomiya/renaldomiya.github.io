@@ -223,11 +223,12 @@ p { max-width: 65ch; }
 .site-footer {
   background: var(--color-footer-bg);
   color: var(--color-footer-text);
-  padding-block: var(--space-lg);
   margin-top: auto;
 }
 
+/* Same height as the header */
 .footer-inner {
+  min-height: var(--nav-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -260,13 +261,11 @@ p { max-width: 65ch; }
 .footer-divider { color: #334155; }
 
 @media (max-width: 640px) {
-  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-inner { flex-direction: column; align-items: flex-start; padding-block: var(--space-md); }
 
-  /* Four contact links stack cleanly instead of running off the screen */
+  /* Contact links wrap onto a second row instead of running off the screen */
   .footer-links {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.6rem;
+    gap: 0.4rem 1.1rem;
   }
 
   .footer-divider { display: none; }
@@ -568,29 +567,38 @@ p { max-width: 65ch; }
   transform: none;
 }
 
-/* ---- Bottom of the sheet: Detail B (a small gripper drawing) and the
-   projects button, sitting beside the title block ---- */
-.sheet-foot { padding-bottom: 38px; }
+/* ---- Bottom of the sheet: Detail B (a small gripper drawing) centred on
+   the page, the projects button beside it, the title block in the corner ---- */
+.sheet-foot { padding: var(--space-md) 0 84px; }
 
-/* Same two columns as the photo and text above: the drawing sits under
-   the photo, the button under the text */
 .sheet-foot__inner {
-  display: grid;
-  grid-template-columns: 300px minmax(0, 640px);
-  column-gap: 40px;
-  row-gap: var(--space-lg);
-  align-items: end;
-  width: min(980px, 100% - 152px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;                         /* room for the caption under the drawing */
+  width: calc(100% - 64px);
   margin-inline: auto;
 }
-.sheet-foot__inner .sheet-btn { grid-column: 2; justify-self: start; }
 
-/* The drawing needs the script; the button doesn't */
-.detail { display: none; text-decoration: none; }
+/* The drawing needs the script; the button doesn't. Its caption hangs below
+   it, so the button can centre on the drawing itself. */
+.detail { display: none; position: relative; width: 400px; max-width: 100%; text-decoration: none; }
 .js .detail { display: block; }
 .detail:hover { text-decoration: none; }
 .detail:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; }
 .drawing { display: block; width: 100%; height: auto; }
+.detail .view-label { position: absolute; top: 100%; left: -40px; right: -40px; text-align: center; }
+
+/* Wide enough: the button sits to the right of the drawing, centred on it */
+@media (min-width: 1040px) {
+  .js .sheet-foot__inner .sheet-btn {
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 200px + 56px);
+    transform: translateY(-50%);
+  }
+}
 
 /* View label reads like the caption under a view on a drawing */
 .view-label {
@@ -627,15 +635,14 @@ p { max-width: 65ch; }
 .sheet-btn:hover { background: var(--color-accent); color: #fff; text-decoration: none; }
 .sheet-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
-/* Narrower screens: the title block moves below the drawing and button */
-@media (max-width: 1099px) {
+/* Narrower screens: the button goes under the drawing, and the title
+   block under both */
+@media (max-width: 1039px) {
   .sheet-foot { padding-bottom: 112px; }
 }
 
-/* Phones: one column, the drawing above the button */
-@media (max-width: 767px) {
-  .sheet-foot__inner { grid-template-columns: minmax(0, 1fr); width: calc(100% - 64px); }
-  .sheet-foot__inner .sheet-btn { grid-column: 1; }
+@media (max-width: 480px) {
+  .detail .view-label { left: 0; right: 0; }
 }
 
 /* On the home page the photo's extension lines stop short of the sheet border */
