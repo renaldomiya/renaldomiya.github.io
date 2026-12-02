@@ -104,11 +104,15 @@
          assets/hero-detail.js), the projects button and the title block -->
     <div class="sheet-foot">
       <div class="sheet-foot__inner">
-        <a href="project-gripper.html" class="detail" aria-label="Force-feedback gripper project: small animated drawing of it gripping objects">
-          <svg class="drawing drawing--gripper" viewBox="-234 -76 476 152" aria-hidden="true" focusable="false"></svg>
-          <span class="view-label"><b>Detail B &middot; Force-feedback gripper</b><br>Status: design &middot; View project <span class="view-label__go" aria-hidden="true">&rarr;</span></span>
+        <!-- The two views frame the button; clicking either one opens the gripper project -->
+        <a href="project-gripper.html" class="detail-view detail-view--section" tabindex="-1" aria-hidden="true">
+          <svg class="drawing drawing--section" viewBox="-102 -46 204 106" focusable="false"></svg>
         </a>
-        <a href="projects.html" class="sheet-btn">View all projects <span aria-hidden="true">&rarr;</span></a>
+        <a href="projects.html" class="sheet-btn">View all projects <span class="sheet-btn__arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="project-gripper.html" class="detail-view detail-view--front" tabindex="-1" aria-hidden="true">
+          <svg class="drawing drawing--front" viewBox="-112 -72 224 144" focusable="false"></svg>
+        </a>
+        <a href="project-gripper.html" class="view-label"><b>Detail B &middot; Force-feedback gripper</b> &middot; Status: design &middot; View project <span class="view-label__go" aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="title-block" aria-hidden="true">
         <div class="tb-cell tb-title"><span>Title</span>Mechanical design portfolio</div>

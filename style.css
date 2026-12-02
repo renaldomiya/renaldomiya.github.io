@@ -567,82 +567,96 @@ p { max-width: 65ch; }
   transform: none;
 }
 
-/* ---- Bottom of the sheet: Detail B (a small gripper drawing) centred on
-   the page, the projects button beside it, the title block in the corner ---- */
-.sheet-foot { padding: var(--space-md) 0 84px; }
+/* ---- Bottom of the sheet: the projects button, centred on the page and
+   framed by the two views of the gripper (Detail B), with the caption
+   under all three and the title block in the corner ---- */
+.sheet-foot { padding: var(--space-sm) 0 92px; }
 
 .sheet-foot__inner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 240px) auto minmax(0, 240px);   /* equal sides keep the button centred */
+  grid-template-areas: "section button front" "caption caption caption";
+  justify-content: center;
   align-items: center;
-  gap: 56px;                         /* room for the caption under the drawing */
+  column-gap: 56px;
+  row-gap: 18px;
   width: calc(100% - 64px);
   margin-inline: auto;
 }
 
-/* The drawing needs the script; the button doesn't. Its caption hangs below
-   it, so the button can centre on the drawing itself. */
-.detail { display: none; position: relative; width: 400px; max-width: 100%; text-decoration: none; }
-.js .detail { display: block; }
-.detail:hover { text-decoration: none; }
-.detail:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; }
+/* The drawings need the script; the button doesn't */
+.detail-view { display: none; text-decoration: none; }
+.js .detail-view { display: block; }
+.detail-view--section { grid-area: section; justify-self: end; width: 220px; max-width: 100%; }
+.detail-view--front { grid-area: front; justify-self: start; width: 240px; max-width: 100%; }
 .drawing { display: block; width: 100%; height: auto; }
-.detail .view-label { position: absolute; top: 100%; left: -40px; right: -40px; text-align: center; }
 
-/* Wide enough: the button sits to the right of the drawing, centred on it */
-@media (min-width: 1040px) {
-  .js .sheet-foot__inner .sheet-btn {
-    position: absolute;
-    top: 50%;
-    left: calc(50% + 200px + 56px);
-    transform: translateY(-50%);
-  }
+/* The main call to action: solid blue, with a thin outer frame line like a
+   boxed callout on a drawing */
+.sheet-btn {
+  grid-area: button;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 30px;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 2px;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px var(--color-surface), 0 0 0 6px rgba(29, 78, 216, 0.35);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
 }
+.sheet-btn:hover { background: var(--color-accent-dark); border-color: var(--color-accent-dark); color: #fff; text-decoration: none; }
+.sheet-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 9px; }
+.sheet-btn__arrow { display: inline-block; transition: transform 0.15s; }
+.sheet-btn:hover .sheet-btn__arrow { transform: translateX(4px); }
 
-/* View label reads like the caption under a view on a drawing */
+/* Caption under the views, linking to the gripper write-up */
 .view-label {
-  display: block;
-  margin-top: 8px;
+  grid-area: caption;
+  justify-self: center;
   font-size: 0.62rem;
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  text-align: center;
   color: var(--color-accent);
+  text-decoration: none;
 }
+.view-label:hover { text-decoration: none; color: var(--color-accent-dark); }
 .view-label b { font-weight: 700; }
 .view-label__go { display: inline-block; transition: transform 0.15s; }
-.detail:hover .view-label__go { transform: translateX(3px); }
+.view-label:hover .view-label__go { transform: translateX(3px); }
+html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 
-/* Button styled like a drawing callout: square corners, thin blue border */
-.sheet-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
-  border: 1.5px solid var(--color-accent);
-  border-radius: 2px;
-  background: var(--color-surface);
-  color: var(--color-accent);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background 0.15s, color 0.15s;
+/* Short laptop screens: a slightly smaller photo keeps the button on the
+   first screen */
+@media (min-width: 1040px) and (max-height: 720px) {
+  .hero { padding-block: 3.5rem 2.5rem; }
+  .hero-photo { width: 255px; }
 }
-.sheet-btn:hover { background: var(--color-accent); color: #fff; text-decoration: none; }
-.sheet-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
-/* Narrower screens: the button goes under the drawing, and the title
-   block under both */
+/* Narrower screens: the button first, then the two views side by side and
+   the caption; the title block moves below everything */
 @media (max-width: 1039px) {
   .sheet-foot { padding-bottom: 112px; }
 }
 
-@media (max-width: 480px) {
-  .detail .view-label { left: 0; right: 0; }
+@media (max-width: 899px) {
+  .sheet-foot__inner {
+    grid-template-columns: minmax(0, 220px) minmax(0, 240px);
+    grid-template-areas: "button button" "section front" "caption caption";
+    column-gap: 24px;
+    row-gap: 28px;
+  }
 }
 
 /* On the home page the photo's extension lines stop short of the sheet border */

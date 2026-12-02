@@ -1,9 +1,10 @@
 /* ============================================================
    DETAIL B (home page): small animated drawing of the force-feedback
-   gripper. Section A-A (left) shows the rack-and-pinion drive; the
-   front view (right) shows the jaws closing on an everyday object,
-   holding it and letting go. Jaw travel = pitch radius x pinion
-   rotation, so the two views move together.
+   gripper, in two pictures either side of the projects button.
+   Section A-A (left) shows the rack-and-pinion drive; the front view
+   (right) shows the jaws closing on an everyday object, holding it and
+   letting go. Jaw travel = pitch radius x pinion rotation, so the two
+   views move together.
 
    Everything is in millimetres.
    - Gripper design: edit G.
@@ -13,9 +14,10 @@
 (function () {
   'use strict';
 
-  var svg = document.querySelector('.drawing--gripper');
-  if (!svg) return;
-  var area = svg.closest('.detail') || svg;
+  var sectionSvg = document.querySelector('.drawing--section');
+  var frontSvg = document.querySelector('.drawing--front');
+  if (!sectionSvg || !frontSvg) return;
+  var area = sectionSvg.closest('.sheet-foot__inner') || sectionSvg;
 
   /* ---- The gripper ---- */
   var G = {
@@ -67,9 +69,10 @@
   var PADTOP = -(G.fingerHeight - 4), PADBOT = -6;
   var CY = (PADTOP + PADBOT) / 2;              // object centre, front view
 
-  // The two views side by side: section on the left, front view on the right
-  var SX = -(HL + 40), FX = HL + 36, FY = 4;
-  var VB = [SX - HL - 4, -76, (FX + HL + 16) - (SX - HL - 4), 152].join(' ');
+  // Each picture's frame (the front view is shifted down a little to centre it)
+  var FY = 4;
+  var VB_SECTION = [-(HL + 7), -(HW + 6), 2 * (HL + 7), 2 * HW + 26].join(' ');
+  var VB_FRONT = [-(HL + 17), -72, 2 * (HL + 17), 144].join(' ');
 
   /* ---- Small SVG helpers ---- */
   function n(v) { return Math.round(v * 100) / 100; }
@@ -91,8 +94,13 @@
     return '<text class="' + cls + '" x="' + n(x) + '" y="' + n(y) + '">' + s + '</text>';
   }
   // TPU pad, hatched (the pattern is referenced here rather than from the stylesheet)
+  var padId = 'pad-hatch-s';                    // each picture has its own pattern
+  function padPattern(id) {
+    return '<defs><pattern id="' + id + '" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="2.4" height="2.4" class="d-hatch-bg"/><line x1="0" y1="0" x2="0" y2="2.4" class="d-hatch"/></pattern></defs>';
+  }
   function pad(x0, y0, x1, y1) {
-    return rect(x0, y0, x1, y1, 'd-pad').replace('/>', ' fill="url(#pad-hatch)"/>');
+    return rect(x0, y0, x1, y1, 'd-pad').replace('/>', ' fill="url(#' + padId + ')"/>');
   }
   function arrowHead(x, y, dx, dy) {           // filled arrowhead with its tip at x,y
     var l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, k = 4, w = 1.5;
@@ -160,11 +168,10 @@
   function build() {
     var stad = 'M' + (-END) + ' ' + (-HW) + ' L' + END + ' ' + (-HW) + ' A' + HW + ' ' + HW + ' 0 0 1 ' + END + ' ' + HW +
       ' L' + (-END) + ' ' + HW + ' A' + HW + ' ' + HW + ' 0 0 1 ' + (-END) + ' ' + (-HW) + ' Z';
-    var s = '<defs><pattern id="pad-hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-      '<rect width="2.4" height="2.4" class="d-hatch-bg"/><line x1="0" y1="0" x2="0" y2="2.4" class="d-hatch"/></pattern></defs>';
 
     // Section A-A, cut through the pinion
-    s += '<g transform="translate(' + SX + ' 0)">' + path(stad, 'd-part') + rect(-CL, -CW, CL, CW, 'd-edge');
+    padId = 'pad-hatch-s';
+    var s = padPattern(padId) + '<g>' + path(stad, 'd-part') + rect(-CL, -CW, CL, CW, 'd-edge');
     s += '<g data-el="pinion">' + path(pinionPath(), 'd-gear') + circle(0, 0, 3.5, 'd-thin') + '</g>';
     s += '<g data-el="rackU">' + path(rackPath(-(SMAX + 6), JAWX - 2, true), 'd-gear') + '</g>';
     s += '<g data-el="rackL">' + path(rackPath(-(JAWX - 2), SMAX + 6, false), 'd-gear') + '</g>';
@@ -172,9 +179,12 @@
     s += '<g data-el="jawR">' + sectionJaw(1) + '</g><g data-el="jawL">' + sectionJaw(-1) + '</g>';
     s += cover(1) + cover(-1) + line(-HL - 3, 0, HL + 3, 0, 'd-ctr') + line(0, -(HW + 5), 0, HW + 5, 'd-ctr');
     s += text(0, HW + 16, 'SECTION A–A', 'd-text') + '</g>';
+    sectionSvg.innerHTML = s;
+    sectionSvg.setAttribute('viewBox', VB_SECTION);
 
     // Front view, with the cutting plane A-A through the pinion
-    s += '<g transform="translate(' + FX + ' ' + FY + ')">';
+    padId = 'pad-hatch-f';
+    s = padPattern(padId) + '<g transform="translate(0 ' + FY + ')">';
     s += rect(-HL, 0, HL, G.housingHeight, 'd-part') + line(-HL, G.housingSplit, HL, G.housingSplit, 'd-edge');
     s += line(-END, 0, -END, G.housingHeight, 'd-thin') + line(END, 0, END, G.housingHeight, 'd-thin');
     s += circle(-40, 36, 1.6, 'd-thin') + circle(40, 36, 1.6, 'd-thin');
@@ -191,8 +201,8 @@
     });
     s += '<g data-el="obj" transform="translate(0 ' + n(CY) + ')"></g>';
     s += '</g>';
-    svg.innerHTML = s;
-    svg.setAttribute('viewBox', VB);
+    frontSvg.innerHTML = s;
+    frontSvg.setAttribute('viewBox', VB_FRONT);
   }
 
   /* ---- The objects, centred on 0,0; outlines touch x = +-w/2 ---- */
@@ -329,7 +339,9 @@
   }
 
   build();
-  svg.querySelectorAll('[data-el]').forEach(function (e) { el[e.getAttribute('data-el')] = e; });
+  [sectionSvg, frontSvg].forEach(function (svg) {
+    svg.querySelectorAll('[data-el]').forEach(function (e) { el[e.getAttribute('data-el')] = e; });
+  });
   setObject(Math.floor(Math.random() * OBJECTS.length));
 
   // Reduced motion: a still picture of the current object, held
