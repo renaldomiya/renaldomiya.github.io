@@ -632,11 +632,10 @@ p { max-width: 65ch; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .sheet-btn {
-    transition: background 0.15s, border-color 0.15s, transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.25s ease, letter-spacing 0.25s ease;
+    transition: background 0.15s, border-color 0.15s, transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.25s ease;
   }
   .sheet-btn:hover {
     transform: translateY(-3px);
-    letter-spacing: 0.21em;
     box-shadow: 0 0 0 5px var(--color-surface), 0 0 0 7px rgba(29, 78, 216, 0.55), 0 12px 24px -8px rgba(29, 78, 216, 0.45);
   }
   .sheet-btn:hover::before { animation: sheet-btn-sweep 0.8s ease-out; }
@@ -646,17 +645,21 @@ p { max-width: 65ch; }
 }
 @keyframes sheet-btn-sweep { to { left: 130%; } }
 
-/* Cursor mesh (assets/cursor-mesh.js): the canvas takes over from the CSS grid */
-.mesh-canvas {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  animation: hero-fade 1.2s ease-out 0.1s both;
+/* CAD crosshair (assets/crosshair.js): thin sight lines and a coordinate
+   readout that follow the mouse, drawn over the whole sheet */
+.xh { position: absolute; inset: 22px; z-index: 5; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 0.2s; }
+.xh.is-on { opacity: 1; }
+.xh__v, .xh__h { position: absolute; left: 0; top: 0; background: rgba(29, 78, 216, 0.38); will-change: transform; }
+.xh__v { width: 1px; height: 100%; }
+.xh__h { height: 1px; width: 100%; }
+.xh__box { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 1px solid var(--color-accent); background: rgba(255, 255, 255, 0.55); will-change: transform; }
+.xh__tag {
+  position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
+  padding: 3px 7px; border: 1px solid rgba(29, 78, 216, 0.55); background: rgba(255, 255, 255, 0.92);
+  color: var(--color-accent); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
-.sheet-page.mesh-on::before { background-image: none; }
+@media (pointer: coarse) { .xh { display: none; } }
 
 /* Caption under the views, linking to the gripper write-up */
 .view-label {
