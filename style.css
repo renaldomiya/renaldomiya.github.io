@@ -307,6 +307,49 @@ p { max-width: 65ch; }
   pointer-events: none;
 }
 
+/* ---- Light pass across the grid ----
+   A brighter copy of the grid shows only through a soft band that drifts
+   left to right. The band slides one way and the lines inside it slide
+   back by the same amount, so the lines stay put and only the light moves
+   (transforms only, no repainting). Same edge fade as the grid. */
+.hero-scan {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+  --band: min(420px, 70cqw);
+  -webkit-mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
+          mask-image: radial-gradient(ellipse 55% 80% at 50% 50%, #000 25%, transparent 75%);
+}
+
+.hero-scan__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--band);
+  overflow: hidden;
+  transform: translateX(calc(-1 * var(--band)));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 50%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 50%, transparent);
+}
+
+.hero-scan__lines {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100cqw;
+  transform: translateX(var(--band));
+  --grid-c: rgba(37, 99, 235, 0.28);
+  background-image:
+    linear-gradient(to right, var(--grid-c) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-c) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+}
+
 .hero-inner { position: relative; }
 
 /* Photo and text sit as one centred group */
@@ -589,6 +632,12 @@ p { max-width: 65ch; }
   /* Highlighter sweeps left to right behind the key phrase */
   .hero-go .hero-mark { animation: hero-mark 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.05s both; }
 
+  /* Grid light pass: starts once the intro is done, one pass every 10 s
+     (3.5 s moving, then resting off to the right) */
+  .hero-go .hero-scan__band  { animation: hero-scan-band 10s ease-in-out 2.4s infinite; }
+  .hero-go .hero-scan__lines { animation: hero-scan-lines 10s ease-in-out 2.4s infinite; }
+  .hero-offscreen .hero-scan * { animation-play-state: paused; }
+
   /* Drawing lines: extension lines first, then dimensions, then centre line */
   .hero-go .bp > span     { animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s both; }
   .hero-go .bp > .bp-dim  { animation-delay: 0.8s; }
@@ -633,6 +682,16 @@ p { max-width: 65ch; }
 @keyframes hero-mark {
   from { background-size: 0% 45%; }
   to   { background-size: 100% 45%; }
+}
+
+@keyframes hero-scan-band {
+  0%        { transform: translateX(calc(-1 * var(--band))); }
+  35%, 100% { transform: translateX(100cqw); }
+}
+
+@keyframes hero-scan-lines {
+  0%        { transform: translateX(var(--band)); }
+  35%, 100% { transform: translateX(-100cqw); }
 }
 
 @keyframes hero-draw {

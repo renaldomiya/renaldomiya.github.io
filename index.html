@@ -19,6 +19,14 @@
       var go = function () { d.classList.add('hero-go'); };
       setTimeout(go, 900);
       if (document.fonts && document.fonts.load) document.fonts.load('700 1em Inter').then(go, go);
+      // Pause the grid's light pass while the hero is scrolled out of view
+      document.addEventListener('DOMContentLoaded', function () {
+        var hero = document.querySelector('.hero');
+        if (!hero || !window.IntersectionObserver) return;
+        new IntersectionObserver(function (entries) {
+          d.classList.toggle('hero-offscreen', !entries[0].isIntersecting);
+        }).observe(hero);
+      });
     })();
   </script>
 </head>
@@ -44,6 +52,10 @@
 
     <!-- HERO -->
     <section class="hero">
+      <!-- Slow light pass across the drafting grid (decorative) -->
+      <div class="hero-scan" aria-hidden="true">
+        <div class="hero-scan__band"><div class="hero-scan__lines"></div></div>
+      </div>
       <div class="container hero-inner">
 
         <div class="hero-photo-wrap">
