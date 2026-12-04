@@ -501,9 +501,7 @@ p { max-width: 65ch; }
 
 /* ---- Drafting grid behind the title area of the inner pages ----
    Painted under main's content (isolation + z-index -1), fading out
-   downwards and towards the sides. Its lines sit where the home sheet's
-   do (that grid starts 22px down, inside the border), so the grid stays
-   put when a page transition moves between them. */
+   downwards and towards the sides. */
 .page-grid { position: relative; isolation: isolate; }
 
 .page-grid::before {
@@ -514,7 +512,7 @@ p { max-width: 65ch; }
   right: 0;
   height: 460px;
   z-index: -1;
-  background-position: center 22px;
+  background-position: center top;
   -webkit-mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 15%, transparent 75%);
           mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 15%, transparent 75%);
   pointer-events: none;
@@ -1369,13 +1367,10 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   text-decoration: none;
 }
 
-/* Its own top corners match the card's (which clips them anyway), so the
-   picture keeps them when it travels to its project page */
 .project-card__img-wrap {
   aspect-ratio: 16 / 10;
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
   overflow: hidden;
 }
 
@@ -2114,160 +2109,209 @@ html.lightbox-open { overflow: hidden; }
 
 /* ============================================================
    PAGE TRANSITIONS
-   Moving between pages cross-fades under a header and drawing grid that
-   stay where they are (cross-document view transitions). The new page's
-   content then rises into place and its lines draw in, like the home
-   page's intro. A picture shown on both pages travels between them;
-   assets/page-transitions.js picks it. Browsers without view transitions
-   just load the page, with the same entrance. Reduced motion gets neither.
+   Moving between pages, everything but the header and footer clears
+   away, then the new page draws itself in: card and picture outlines
+   draw from the middle of each side, lines draw, and pictures and text
+   appear where they are. Nothing slides or travels between pages.
+   The clearing is a cross-document view transition: the old page fades
+   out over the new one, whose entrance waits until it has gone
+   (assets/page-transitions.js). A page opened directly, or in a browser
+   without view transitions, just plays its entrance. Reduced motion
+   gets neither.
    ============================================================ */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
 
-/* The header doesn't move; only its current-page highlight changes */
-.site-header { view-transition-name: site-header; }
+/* The old page lies on top and fades out, uncovering the new page held
+   at the start of its entrance: empty but for the header and footer */
+::view-transition-group(root) { animation: none; }
+::view-transition-image-pair(root) { isolation: auto; }
 
-/* Pictures that can travel (the script names one pair per trip) */
-.project-card__img-wrap,
-.cs-fig--hero .cs-fig__media { view-transition-class: shot; }
-.detail-view { view-transition-class: shot drawing; }
-
-/* Each new view fades in over the old one, which stays solid underneath
-   until it is covered. (The browser's own cross-fade fades both at once,
-   and any frame where the two get out of step flashes light or dark.) */
 ::view-transition-old(root),
-::view-transition-old(site-header) { animation: none; }
-
-::view-transition-new(root),
-::view-transition-new(site-header) { animation: hero-fade 0.25s ease both; }
-
-/* A travelling picture: the frame moves and resizes on the site's ease-out
-   curve, and the new picture fades in early, while it moves fastest. Both
-   pictures fill the frame, cropped to it; the old one goes once covered. */
-::view-transition-group(*.shot) {
-  animation-duration: 0.4s;
-  animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-::view-transition-image-pair(*.shot) { overflow: clip; }
-
-::view-transition-old(*.shot),
-::view-transition-new(*.shot) {
-  height: 100%;
-  object-fit: cover;
+::view-transition-old(root) {
+  z-index: 1;
+  animation: vt-clear 0.16s ease-in both;
 }
 
-::view-transition-new(*.shot) { animation: hero-fade 0.15s ease-out both; }
-::view-transition-old(*.shot) { animation: vt-fade-out 0.1s linear 0.15s both; }
+@keyframes vt-clear { to { opacity: 0; } }
 
-/* Detail B is a line drawing: all of it stays in view as it grows, and
-   the render takes longer to fade in over it, so the drawing visibly
-   becomes the part as it lands */
-::view-transition-old(*.shot.drawing) { object-fit: contain; animation-delay: 0.3s; }
-::view-transition-new(*.shot.drawing) { animation-duration: 0.3s; }
+/* Set by the script: the entrance is held while the old page clears, and
+   restarted when Back brings back a page the browser kept, already drawn */
+.vt-hold *,
+.vt-hold *::before,
+.vt-hold *::after { animation-play-state: paused !important; }
 
-/* A picture with no partner on the other page fades with the page */
-::view-transition-old(*.shot):only-child { animation: vt-fade-out 0.25s ease both; }
-::view-transition-new(*.shot):only-child { animation: hero-fade 0.25s ease both; }
-
-@keyframes vt-fade-out { to { opacity: 0; } }
-
-/* A card or picture whose picture is travelling waits in place: rising
-   in as well would pull it away from its picture */
-.vt-still { animation: none !important; }
+.vt-reset *,
+.vt-reset *::before,
+.vt-reset *::after { animation: none !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Arriving by transition, the grid is already there */
-  .vt-arrive .page-grid::before,
-  .vt-arrive.hero-anim .sheet-page::before { opacity: 1; animation: none; }
-
-  /* The content rises in, top to bottom. The fill is only 'backwards', so
-     once it has played the cards' hover lift works again. */
-  .page-head,
-  .project-card,
-  .exp-card,
+  /* Text and pictures fade in where they are, top to bottom (--in); a
+     card's picture and text wait for its outline (--then) */
+  .page-head > *,
   .about-block > h1,
   .about-block > h2,
-  .about-split > *,
+  .about-intro-text,
+  .about-photo,
+  .about-feature-text,
   .contact-wrap > h1,
   .contact-intro,
-  .contact-list > li,
-  .cs-intro .back-link,
-  .cs-intro h1,
+  .cs-intro__top > *,
   .cs-lead,
   .cs-intro__bottom,
-  .cs-fig--hero .cs-fig__media,
+  .cs-fig--hero .cs-fig__media > *,
   .cs-fig--hero .cs-fig__cap,
-  .result-stat,
   .cs-metrics-note,
-  .cs-sec {
-    animation: hero-up 0.4s cubic-bezier(0.2, 0.75, 0.25, 1) var(--rise, 0s) backwards;
+  .cs-sec,
+  .detail-bottom-nav,
+  .project-card__img-wrap,
+  .project-card__body,
+  .exp-card > *,
+  .contact-item > *,
+  .result-stat > * {
+    animation: hero-fade 0.35s ease-out calc(var(--in, 0s) + var(--then, 0s)) backwards;
+  }
+
+  .project-card__img-wrap,
+  .cs-fig--hero .cs-fig__media > *  { --then: 0.3s; }
+  .project-card__body,
+  .exp-card > *,
+  .contact-item > *,
+  .result-stat > *,
+  .cs-fig--hero .cs-fig__cap        { --then: 0.35s; }
+  .about-feature-text               { --then: 0.1s; }
+
+  /* Outlines: each side draws out from its middle in blueprint blue, then
+     the card fills in (its grey border and rounded corners, white, shadow)
+     over the lines, which are background layers there only while drawing */
+  .project-card,
+  .exp-card,
+  .contact-item,
+  .result-stat,
+  .cs-fig--hero .cs-fig__media {
+    --frame: linear-gradient(var(--color-accent-mid), var(--color-accent-mid));
+    animation:
+      frame-lines 0.55s var(--in, 0s) backwards,
+      frame-fill 0.25s ease-out calc(var(--in, 0s) + 0.25s) backwards;
   }
 
   /* Projects and Experience: the title, then the cards */
+  .page-head > :nth-child(2)                { --in: 60ms; }
   .project-card:nth-child(1),
-  .exp-list > li:nth-child(1) .exp-card     { --rise: 80ms; }
+  .exp-list > li:nth-child(1) .exp-card     { --in: 100ms; }
   .project-card:nth-child(2),
-  .exp-list > li:nth-child(2) .exp-card     { --rise: 140ms; }
+  .exp-list > li:nth-child(2) .exp-card     { --in: 170ms; }
   .project-card:nth-child(n+3),
-  .exp-list > li:nth-child(n+3) .exp-card   { --rise: 200ms; }
+  .exp-list > li:nth-child(n+3) .exp-card   { --in: 240ms; }
 
-  /* About: the title, text and photo, then the next section */
-  .about-intro-text                         { --rise: 50ms; }
-  .about-split--intro .bp-frame             { --rise: 100ms; }
-  .about-block + .about-block               { --rise: 160ms; }
+  /* About: the title, text and photo (its own lines draw in above), then
+     the next section */
+  .about-intro-text                         { --in: 60ms; }
+  .about-split--intro .bp-frame             { --in: 120ms; }
+  .about-block + .about-block               { --in: 200ms; }
 
   /* Contact: the title and line, then the three cards */
-  .contact-intro                            { --rise: 50ms; }
-  .contact-list > li:nth-child(1)           { --rise: 100ms; }
-  .contact-list > li:nth-child(2)           { --rise: 150ms; }
-  .contact-list > li:nth-child(n+3)         { --rise: 200ms; }
+  .contact-intro                            { --in: 60ms; }
+  .contact-list > li:nth-child(1)           { --in: 100ms; }
+  .contact-list > li:nth-child(2)           { --in: 170ms; }
+  .contact-list > li:nth-child(n+3)         { --in: 240ms; }
 
-  /* Project pages: back link, title, picture, text, numbers, sections */
-  .cs-intro h1                              { --rise: 40ms; }
-  .cs-fig--hero .cs-fig__media              { --rise: 60ms; }
-  .cs-lead                                  { --rise: 80ms; }
-  .cs-intro__bottom                         { --rise: 120ms; }
-  .cs-fig--hero .cs-fig__cap                { --rise: 140ms; }
-  .result-stat:nth-child(1)                 { --rise: 160ms; }
-  .result-stat:nth-child(2)                 { --rise: 200ms; }
-  .result-stat:nth-child(n+3)               { --rise: 240ms; }
-  .cs-metrics-note                          { --rise: 260ms; }
-  .cs-sec                                   { --rise: 280ms; }
+  /* Project pages: title, picture, text, numbers, then the sections */
+  .cs-fig--hero                             { --in: 60ms; }
+  .cs-lead                                  { --in: 80ms; }
+  .cs-intro__bottom                         { --in: 140ms; }
+  .result-stat:nth-child(1)                 { --in: 200ms; }
+  .result-stat:nth-child(2)                 { --in: 260ms; }
+  .result-stat:nth-child(n+3)               { --in: 320ms; }
+  .cs-metrics-note                          { --in: 400ms; }
+  .cs-sec,
+  .detail-bottom-nav                        { --in: 420ms; }
 
-  /* Lines draw in once their part of the page has arrived: the timeline
-     rail runs down, section dividers run across, and each number's blue
-     edge inks over a grey one */
+  /* Lines, also drawn in blue before settling to grey: the timeline rail
+     runs down and a dot appears at each role, and section dividers run
+     across. Each number's blue edge inks down; its own border takes over
+     once it's drawn. */
   .exp-list::before {
     --bp-from: scaleY(0);
     transform-origin: top;
-    animation: hero-draw 0.9s cubic-bezier(0.2, 0.75, 0.25, 1) 60ms backwards;
+    animation:
+      hero-draw 0.9s cubic-bezier(0.2, 0.75, 0.25, 1) 80ms backwards,
+      line-settle 1.3s ease-in 80ms backwards;
   }
+
+  .exp-card::before { animation: dot-in 0.3s ease-out calc(var(--in, 0s) + 0.1s) backwards; }
 
   .cs-sec::before,
   .about-block + .about-block::before {
     --bp-from: scaleX(0);
     transform-origin: left;
-    animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rise, 0s) + 0.1s) backwards;
+    animation:
+      hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--in, 0s) + 0.1s) backwards,
+      line-settle 0.9s ease-in calc(var(--in, 0s) + 0.1s) backwards;
   }
 
-  .result-stat { position: relative; border-left-color: var(--color-border); }
+  .result-stat {
+    position: relative;
+    animation:
+      frame-lines 0.55s var(--in, 0s) backwards,
+      frame-fill 0.25s ease-out calc(var(--in, 0s) + 0.25s) backwards,
+      edge-wait 0.7s var(--in, 0s) backwards;
+  }
+
   .result-stat::before {
     content: '';
     position: absolute;
     inset: -1px -1px -1px -3px;   /* the card's border box */
     border-left: 3px solid var(--color-accent);
     border-radius: inherit;
+    opacity: 0;
     pointer-events: none;
-    animation: ink-down 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rise, 0s) + 0.2s) backwards;
+    animation: ink-down 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--in, 0s) + 0.2s) backwards;
   }
 }
 
-@keyframes ink-down {
-  from { clip-path: inset(0 0 100% 0); }
-  to   { clip-path: inset(0); }
+/* The sides grow for the first 0.4s, then stay till the border covers
+   them. Every layer property is given here: the element's own background
+   has one layer, and a list set outside would be cut to that. */
+@keyframes frame-lines {
+  from {
+    background-image: var(--frame), var(--frame), var(--frame), var(--frame);
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-position: 50% 0, 50% 100%, 0 50%, 100% 50%;
+    background-size: 0 1px, 0 1px, 1px 0, 1px 0;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  72%, to {
+    background-image: var(--frame), var(--frame), var(--frame), var(--frame);
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-position: 50% 0, 50% 100%, 0 50%, 100% 50%;
+    background-size: 100% 1px, 100% 1px, 1px 100%, 1px 100%;
+  }
 }
+
+@keyframes frame-fill {
+  from { border-color: transparent; background-color: transparent; box-shadow: none; }
+}
+
+@keyframes line-settle { from, 60% { background-color: var(--color-accent-mid); } }
+
+@keyframes dot-in { from { opacity: 0; transform: scale(0.3); } }
+
+@keyframes ink-down {
+  from { opacity: 1; clip-path: inset(0 0 100% 0); }
+  to   { opacity: 1; clip-path: inset(0); }
+}
+
+/* The number card's own blue edge stays clear while the ink draws it */
+@keyframes edge-wait { from, to { border-left-color: transparent; } }
 
 /* ============================================================
    PRINT STYLES
