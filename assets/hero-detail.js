@@ -73,10 +73,9 @@
   // Each picture's frame (the front view is shifted down a little to centre it)
   var FY = 4;
   // (with room for the dimensions: overall length on top and width on the
-  // right of the section; housing height on the left and the live jaw
-  // opening above the front view)
+  // right of the section; housing height on the left of the front view)
   var VB_SECTION = [-(HL + 7), -(HW + 18), 2 * HL + 30, 2 * HW + 38].join(' ');
-  var VB_FRONT = [-(HL + 29), -88, 2 * HL + 48, 160].join(' ');
+  var VB_FRONT = [-(HL + 29), -72, 2 * HL + 48, 144].join(' ');
 
   /* ---- Small SVG helpers ---- */
   function n(v) { return Math.round(v * 100) / 100; }
@@ -217,15 +216,13 @@
     s += rect(-RO, 12.5, RO, 16.5, 'd-hid-r');                                               // pinion, edge on
     s += line(0, PADTOP - 7, 0, G.housingHeight + 6, 'd-ctr');
     s += '<g data-el="finR">' + frontFinger(1) + '</g><g data-el="finL">' + frontFinger(-1) + '</g>';
-    // Housing height (left), a leader to the guide rods, and the jaw opening
-    // (drawn by render() as the jaws move)
+    // Housing height (left) and a leader to the guide rods
     var hx = -(HL + 17);
     s += line(-HL - 2, 0, hx - 2.5, 0, 'd-ext') + line(-HL - 2, G.housingHeight, hx - 2.5, G.housingHeight, 'd-ext') +
       dimLine(hx, 0, hx, G.housingHeight) + textAt(hx - 2.2, G.housingHeight / 2, G.housingHeight, 'd-text d-text--dim', -90);
     var lx = -78, ly = 4.5, kx = -92, ky = -22;
     s += circle(lx, ly, 0.9, 'd-dot') + line(lx, ly, kx, ky, 'd-dim') + line(kx, ky, -(HL + 27), ky, 'd-dim') +
       text(-(HL + 26), ky - 2.2, 'Ø' + G.rodDia + ' ROD (2×)', 'd-text d-text--dim d-text--start');
-    s += '<g data-el="gap"></g>';
     var cy = 14.5, xe = HL + 4;
     s += line(-xe, cy, xe, cy, 'd-cut');
     [-1, 1].forEach(function (sg) {
@@ -369,10 +366,6 @@
     el.finR.setAttribute('transform', tr(s));
     el.finL.setAttribute('transform', tr(-s));
     el.obj.setAttribute('opacity', n(a));
-    // Live dimension across the pads
-    var y0 = PADTOP - 2, yd = -(G.fingerHeight + 7);
-    el.gap.innerHTML = line(-s, y0, -s, yd - 2.5, 'd-ext') + line(s, y0, s, yd - 2.5, 'd-ext') +
-      dimLine(-s, yd, s, yd) + text(0, yd - 2.2, (2 * s).toFixed(1), 'd-text d-text--dim');
   }
 
   build();
