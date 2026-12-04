@@ -36,6 +36,7 @@
     pad: 5,              // TPU pad thickness
     finger: 11,          // finger thickness behind the pad
     base: 13,            // jaw base thickness, where it rides on the rods
+    wall: 3.5,           // housing wall thickness (hatched in the section)
     jawDepth: 62,        // section view, across the gripper
     padDepth: 54
   };
@@ -71,8 +72,11 @@
 
   // Each picture's frame (the front view is shifted down a little to centre it)
   var FY = 4;
-  var VB_SECTION = [-(HL + 7), -(HW + 6), 2 * (HL + 7), 2 * HW + 26].join(' ');
-  var VB_FRONT = [-(HL + 17), -72, 2 * (HL + 17), 144].join(' ');
+  // (with room for the dimensions: overall length on top and width on the
+  // right of the section; housing height on the left and the live jaw
+  // opening above the front view)
+  var VB_SECTION = [-(HL + 7), -(HW + 18), 2 * HL + 30, 2 * HW + 38].join(' ');
+  var VB_FRONT = [-(HL + 29), -88, 2 * HL + 48, 160].join(' ');
 
   /* ---- Small SVG helpers ---- */
   function n(v) { return Math.round(v * 100) / 100; }
@@ -95,12 +99,26 @@
   }
   // TPU pad, hatched (the pattern is referenced here rather than from the stylesheet)
   var padId = 'pad-hatch-s';                    // each picture has its own pattern
+  function hatch(id, size, angle) {
+    return '<pattern id="' + id + '" width="' + size + '" height="' + size + '" patternUnits="userSpaceOnUse" patternTransform="rotate(' + angle + ')">' +
+      '<rect width="' + size + '" height="' + size + '" class="d-hatch-bg"/><line x1="0" y1="0" x2="0" y2="' + size + '" class="d-hatch"/></pattern>';
+  }
   function padPattern(id) {
-    return '<defs><pattern id="' + id + '" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-      '<rect width="2.4" height="2.4" class="d-hatch-bg"/><line x1="0" y1="0" x2="0" y2="2.4" class="d-hatch"/></pattern></defs>';
+    return '<defs>' + hatch(id, 2.4, 45) + (id === 'pad-hatch-s' ? hatch('wall-hatch', 3, -45) : '') + '</defs>';
   }
   function pad(x0, y0, x1, y1) {
     return rect(x0, y0, x1, y1, 'd-pad').replace('/>', ' fill="url(#' + padId + ')"/>');
+  }
+  function textAt(x, y, s, cls, rot) {         // text turned about its own anchor
+    return '<text class="' + cls + '" transform="translate(' + n(x) + ' ' + n(y) + ') rotate(' + rot + ')">' + s + '</text>';
+  }
+  // Dimension line between two points, arrowheads pointing out to the extension lines
+  function dimLine(x0, y0, x1, y1) {
+    return line(x0, y0, x1, y1, 'd-dim') + arrowHead(x0, y0, x0 - x1, y0 - y1) + arrowHead(x1, y1, x1 - x0, y1 - y0);
+  }
+  function stadium(hw) {                       // housing outline, rounded ends of radius hw
+    return 'M' + (-END) + ' ' + (-hw) + ' L' + END + ' ' + (-hw) + ' A' + hw + ' ' + hw + ' 0 0 1 ' + END + ' ' + hw +
+      ' L' + (-END) + ' ' + hw + ' A' + hw + ' ' + hw + ' 0 0 1 ' + (-END) + ' ' + (-hw) + ' Z';
   }
   function arrowHead(x, y, dx, dy) {           // filled arrowhead with its tip at x,y
     var l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, k = 4, w = 1.5;
@@ -166,18 +184,24 @@
   }
 
   function build() {
-    var stad = 'M' + (-END) + ' ' + (-HW) + ' L' + END + ' ' + (-HW) + ' A' + HW + ' ' + HW + ' 0 0 1 ' + END + ' ' + HW +
-      ' L' + (-END) + ' ' + HW + ' A' + HW + ' ' + HW + ' 0 0 1 ' + (-END) + ' ' + (-HW) + ' Z';
-
-    // Section A-A, cut through the pinion
+    // Section A-A, cut through the pinion: the housing wall is cut, so it is hatched
     padId = 'pad-hatch-s';
-    var s = padPattern(padId) + '<g>' + path(stad, 'd-part') + rect(-CL, -CW, CL, CW, 'd-edge');
+    var s = padPattern(padId) + '<g>' + path(stadium(HW), 'd-part') +
+      path(stadium(HW) + ' ' + stadium(HW - G.wall), 'd-wall').replace('/>', ' fill="url(#wall-hatch)" fill-rule="evenodd"/>') +
+      path(stadium(HW), 'd-outline') + path(stadium(HW - G.wall), 'd-thin') +
+      rect(-CL, -CW, CL, CW, 'd-edge');
     s += '<g data-el="pinion">' + path(pinionPath(), 'd-gear') + circle(0, 0, 3.5, 'd-thin') + '</g>';
     s += '<g data-el="rackU">' + path(rackPath(-(SMAX + 6), JAWX - 2, true), 'd-gear') + '</g>';
     s += '<g data-el="rackL">' + path(rackPath(-(JAWX - 2), SMAX + 6, false), 'd-gear') + '</g>';
     [-RODY, RODY].forEach(function (y) { s += rect(-CL, y - RODR, CL, y + RODR, 'd-part'); });
     s += '<g data-el="jawR">' + sectionJaw(1) + '</g><g data-el="jawL">' + sectionJaw(-1) + '</g>';
     s += cover(1) + cover(-1) + line(-HL - 3, 0, HL + 3, 0, 'd-ctr') + line(0, -(HW + 5), 0, HW + 5, 'd-ctr');
+    // Overall length (top) and width (right)
+    var dy = -(HW + 9), dx = HL + 6;
+    s += line(-HL, -2, -HL, dy - 2.5, 'd-ext') + line(HL, -2, HL, dy - 2.5, 'd-ext') +
+      dimLine(-HL, dy, HL, dy) + text(0, dy - 2.2, G.housingLength, 'd-text d-text--dim');
+    s += line(END + 8, -HW, dx + 2.5, -HW, 'd-ext') + line(END + 8, HW, dx + 2.5, HW, 'd-ext') +
+      dimLine(dx, -HW, dx, HW) + textAt(dx + 8.5, 0, G.housingWidth, 'd-text d-text--dim', -90);
     s += text(0, HW + 16, 'SECTION A–A', 'd-text') + '</g>';
     sectionSvg.innerHTML = s;
     sectionSvg.setAttribute('viewBox', VB_SECTION);
@@ -191,8 +215,17 @@
     s += rect(CL, -8, HL, 0, 'd-part') + rect(-CL, -8, -HL, 0, 'd-part');                       // rod covers
     [4.5, 9.5].forEach(function (y) { s += line(-RODL, y, RODL, y, 'd-hid'); });             // rods, hidden
     s += rect(-RO, 12.5, RO, 16.5, 'd-hid-r');                                               // pinion, edge on
-    s += line(0, PADTOP - 10, 0, G.housingHeight + 6, 'd-ctr');
+    s += line(0, PADTOP - 7, 0, G.housingHeight + 6, 'd-ctr');
     s += '<g data-el="finR">' + frontFinger(1) + '</g><g data-el="finL">' + frontFinger(-1) + '</g>';
+    // Housing height (left), a leader to the guide rods, and the jaw opening
+    // (drawn by render() as the jaws move)
+    var hx = -(HL + 17);
+    s += line(-HL - 2, 0, hx - 2.5, 0, 'd-ext') + line(-HL - 2, G.housingHeight, hx - 2.5, G.housingHeight, 'd-ext') +
+      dimLine(hx, 0, hx, G.housingHeight) + textAt(hx - 2.2, G.housingHeight / 2, G.housingHeight, 'd-text d-text--dim', -90);
+    var lx = -78, ly = 4.5, kx = -92, ky = -22;
+    s += circle(lx, ly, 0.9, 'd-dot') + line(lx, ly, kx, ky, 'd-dim') + line(kx, ky, -(HL + 27), ky, 'd-dim') +
+      text(-(HL + 26), ky - 2.2, 'Ø' + G.rodDia + ' ROD (2×)', 'd-text d-text--dim d-text--start');
+    s += '<g data-el="gap"></g>';
     var cy = 14.5, xe = HL + 4;
     s += line(-xe, cy, xe, cy, 'd-cut');
     [-1, 1].forEach(function (sg) {
@@ -336,6 +369,10 @@
     el.finR.setAttribute('transform', tr(s));
     el.finL.setAttribute('transform', tr(-s));
     el.obj.setAttribute('opacity', n(a));
+    // Live dimension across the pads
+    var y0 = PADTOP - 2, yd = -(G.fingerHeight + 7);
+    el.gap.innerHTML = line(-s, y0, -s, yd - 2.5, 'd-ext') + line(s, y0, s, yd - 2.5, 'd-ext') +
+      dimLine(-s, yd, s, yd) + text(0, yd - 2.2, (2 * s).toFixed(1), 'd-text d-text--dim');
   }
 
   build();
