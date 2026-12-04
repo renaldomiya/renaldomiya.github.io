@@ -501,7 +501,9 @@ p { max-width: 65ch; }
 
 /* ---- Drafting grid behind the title area of the inner pages ----
    Painted under main's content (isolation + z-index -1), fading out
-   downwards and towards the sides. */
+   downwards and towards the sides. Its lines sit where the home sheet's
+   do (that grid starts 22px down, inside the border), so the grid stays
+   put when a page transition moves between them. */
 .page-grid { position: relative; isolation: isolate; }
 
 .page-grid::before {
@@ -512,7 +514,7 @@ p { max-width: 65ch; }
   right: 0;
   height: 460px;
   z-index: -1;
-  background-position: center top;
+  background-position: center 22px;
   -webkit-mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 15%, transparent 75%);
           mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 15%, transparent 75%);
   pointer-events: none;
@@ -1041,8 +1043,10 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 .about-block { padding-block: var(--space-lg); }
 .about-block:first-child { padding-top: 0; }
 
-/* A single thin divider between sections */
-.about-block + .about-block { border-top: 1px solid var(--color-border); }
+/* A single thin divider between sections, drawn by ::before (with the
+   project pages' dividers, under PROJECT CASE-STUDY LAYOUT) so that it
+   can draw in; the transparent border keeps its 1px of height */
+.about-block + .about-block { position: relative; border-top: 1px solid transparent; }
 
 .about-block h1 { margin-bottom: var(--space-md); }
 
@@ -1365,10 +1369,13 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   text-decoration: none;
 }
 
+/* Its own top corners match the card's (which clips them anyway), so the
+   picture keeps them when it travels to its project page */
 .project-card__img-wrap {
   aspect-ratio: 16 / 10;
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
   overflow: hidden;
 }
 
@@ -1679,12 +1686,26 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 .cs-metrics .result-stat__value { font-size: 1.35rem; }
 .cs-metrics-note { margin-bottom: var(--space-sm); color: var(--color-text-muted); font-size: 0.85rem; max-width: none; }
 
-/* Sections share one reading column, centred on the page */
+/* Sections share one reading column, centred on the page. The divider
+   above each is a line of its own (::before) so that it can draw in; the
+   transparent border keeps its 1px of height. */
 .cs-sec {
+  position: relative;
   max-width: 880px;
   margin-inline: auto;
   padding-block: 2rem;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid transparent;
+}
+
+.cs-sec::before,
+.about-block + .about-block::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-border);
 }
 
 .cs-page h2 {
@@ -2090,6 +2111,163 @@ html.lightbox-open { overflow: hidden; }
 }
 
 .redirect-page p { color: var(--color-text-muted); margin-bottom: var(--space-md); }
+
+/* ============================================================
+   PAGE TRANSITIONS
+   Moving between pages cross-fades under a header and drawing grid that
+   stay where they are (cross-document view transitions). The new page's
+   content then rises into place and its lines draw in, like the home
+   page's intro. A picture shown on both pages travels between them;
+   assets/page-transitions.js picks it. Browsers without view transitions
+   just load the page, with the same entrance. Reduced motion gets neither.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+/* The header doesn't move; only its current-page highlight changes */
+.site-header { view-transition-name: site-header; }
+
+/* Pictures that can travel (the script names one pair per trip) */
+.project-card__img-wrap,
+.cs-fig--hero .cs-fig__media { view-transition-class: shot; }
+.detail-view { view-transition-class: shot drawing; }
+
+/* Each new view fades in over the old one, which stays solid underneath
+   until it is covered. (The browser's own cross-fade fades both at once,
+   and any frame where the two get out of step flashes light or dark.) */
+::view-transition-old(root),
+::view-transition-old(site-header) { animation: none; }
+
+::view-transition-new(root),
+::view-transition-new(site-header) { animation: hero-fade 0.25s ease both; }
+
+/* A travelling picture: the frame moves and resizes on the site's ease-out
+   curve, and the new picture fades in early, while it moves fastest. Both
+   pictures fill the frame, cropped to it; the old one goes once covered. */
+::view-transition-group(*.shot) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+::view-transition-image-pair(*.shot) { overflow: clip; }
+
+::view-transition-old(*.shot),
+::view-transition-new(*.shot) {
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-new(*.shot) { animation: hero-fade 0.15s ease-out both; }
+::view-transition-old(*.shot) { animation: vt-fade-out 0.1s linear 0.15s both; }
+
+/* Detail B is a line drawing: all of it stays in view as it grows, and
+   the render takes longer to fade in over it, so the drawing visibly
+   becomes the part as it lands */
+::view-transition-old(*.shot.drawing) { object-fit: contain; animation-delay: 0.3s; }
+::view-transition-new(*.shot.drawing) { animation-duration: 0.3s; }
+
+/* A picture with no partner on the other page fades with the page */
+::view-transition-old(*.shot):only-child { animation: vt-fade-out 0.25s ease both; }
+::view-transition-new(*.shot):only-child { animation: hero-fade 0.25s ease both; }
+
+@keyframes vt-fade-out { to { opacity: 0; } }
+
+/* A card or picture whose picture is travelling waits in place: rising
+   in as well would pull it away from its picture */
+.vt-still { animation: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Arriving by transition, the grid is already there */
+  .vt-arrive .page-grid::before,
+  .vt-arrive.hero-anim .sheet-page::before { opacity: 1; animation: none; }
+
+  /* The content rises in, top to bottom. The fill is only 'backwards', so
+     once it has played the cards' hover lift works again. */
+  .page-head,
+  .project-card,
+  .exp-card,
+  .about-block > h1,
+  .about-block > h2,
+  .about-split > *,
+  .contact-wrap > h1,
+  .contact-intro,
+  .contact-list > li,
+  .cs-intro .back-link,
+  .cs-intro h1,
+  .cs-lead,
+  .cs-intro__bottom,
+  .cs-fig--hero .cs-fig__media,
+  .cs-fig--hero .cs-fig__cap,
+  .result-stat,
+  .cs-metrics-note,
+  .cs-sec {
+    animation: hero-up 0.4s cubic-bezier(0.2, 0.75, 0.25, 1) var(--rise, 0s) backwards;
+  }
+
+  /* Projects and Experience: the title, then the cards */
+  .project-card:nth-child(1),
+  .exp-list > li:nth-child(1) .exp-card     { --rise: 80ms; }
+  .project-card:nth-child(2),
+  .exp-list > li:nth-child(2) .exp-card     { --rise: 140ms; }
+  .project-card:nth-child(n+3),
+  .exp-list > li:nth-child(n+3) .exp-card   { --rise: 200ms; }
+
+  /* About: the title, text and photo, then the next section */
+  .about-intro-text                         { --rise: 50ms; }
+  .about-split--intro .bp-frame             { --rise: 100ms; }
+  .about-block + .about-block               { --rise: 160ms; }
+
+  /* Contact: the title and line, then the three cards */
+  .contact-intro                            { --rise: 50ms; }
+  .contact-list > li:nth-child(1)           { --rise: 100ms; }
+  .contact-list > li:nth-child(2)           { --rise: 150ms; }
+  .contact-list > li:nth-child(n+3)         { --rise: 200ms; }
+
+  /* Project pages: back link, title, picture, text, numbers, sections */
+  .cs-intro h1                              { --rise: 40ms; }
+  .cs-fig--hero .cs-fig__media              { --rise: 60ms; }
+  .cs-lead                                  { --rise: 80ms; }
+  .cs-intro__bottom                         { --rise: 120ms; }
+  .cs-fig--hero .cs-fig__cap                { --rise: 140ms; }
+  .result-stat:nth-child(1)                 { --rise: 160ms; }
+  .result-stat:nth-child(2)                 { --rise: 200ms; }
+  .result-stat:nth-child(n+3)               { --rise: 240ms; }
+  .cs-metrics-note                          { --rise: 260ms; }
+  .cs-sec                                   { --rise: 280ms; }
+
+  /* Lines draw in once their part of the page has arrived: the timeline
+     rail runs down, section dividers run across, and each number's blue
+     edge inks over a grey one */
+  .exp-list::before {
+    --bp-from: scaleY(0);
+    transform-origin: top;
+    animation: hero-draw 0.9s cubic-bezier(0.2, 0.75, 0.25, 1) 60ms backwards;
+  }
+
+  .cs-sec::before,
+  .about-block + .about-block::before {
+    --bp-from: scaleX(0);
+    transform-origin: left;
+    animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rise, 0s) + 0.1s) backwards;
+  }
+
+  .result-stat { position: relative; border-left-color: var(--color-border); }
+  .result-stat::before {
+    content: '';
+    position: absolute;
+    inset: -1px -1px -1px -3px;   /* the card's border box */
+    border-left: 3px solid var(--color-accent);
+    border-radius: inherit;
+    pointer-events: none;
+    animation: ink-down 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rise, 0s) + 0.2s) backwards;
+  }
+}
+
+@keyframes ink-down {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0); }
+}
 
 /* ============================================================
    PRINT STYLES
