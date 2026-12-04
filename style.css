@@ -2376,8 +2376,9 @@ html.lightbox-open { overflow: hidden; }
    The clearing is a cross-document view transition: the old page fades
    out over the new one, whose entrance waits until it has gone
    (assets/page-transitions.js). A page opened directly, or in a browser
-   without view transitions, just plays its entrance. Reduced motion
-   gets neither.
+   without view transitions, just plays its entrance. Further down the
+   page, each part plays the same entrance when it's scrolled to.
+   Reduced motion gets none of this.
    ============================================================ */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
@@ -2403,13 +2404,28 @@ html.lightbox-open { overflow: hidden; }
 
 /* Set by the script: the entrance is held while the old page clears, and
    restarted when Back brings back a page the browser kept, already drawn */
-.vt-hold *,
-.vt-hold *::before,
-.vt-hold *::after { animation-play-state: paused !important; }
+.vt-hold { --hold: paused; }
 
 .vt-reset *,
 .vt-reset *::before,
 .vt-reset *::after { animation: none !important; }
+
+/* Further down a page, each part waits at the start of its entrance until
+   it's scrolled to, then plays it: the script adds .rv to the page, and
+   data-seen to each part as it comes into view (the parts on the first
+   screen at once, with the page). A part inside another waits for both.
+   (An attribute, not a class: Back finds its place on a reloaded page by
+   the class names of what was at the top, before any part is seen.) */
+.rv :is(.project-card, .exp-card, .contact-item, .about-block + .about-block,
+  .about-photo--wide, .about-feature-text, .result-stat, .cs-metrics-note,
+  .cs-sec, .cs-fig, .calc-list > li, .cs-role > div, .cs-key, .cs-bars,
+  .table-scroll, .detail-bottom-nav):not([data-seen]) { --hold: paused; }
+
+/* Whatever is held (--hold, inherited) stays at the start of its entrance.
+   It overrides the play state that each animation shorthand resets. */
+:is(.vt-hold, .rv) *,
+:is(.vt-hold, .rv) *::before,
+:is(.vt-hold, .rv) *::after { animation-play-state: var(--hold, running) !important; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Text and pictures fade in where they are, top to bottom (--in); a
@@ -2425,8 +2441,8 @@ html.lightbox-open { overflow: hidden; }
   .cs-intro__top > *,
   .cs-lead,
   .cs-intro__bottom,
-  .cs-fig--hero .cs-fig__media > *,
-  .cs-fig--hero .cs-fig__cap,
+  .cs-fig__media > *,
+  .cs-fig__cap,
   .cs-metrics-note,
   .cs-sec,
   .detail-bottom-nav,
@@ -2434,27 +2450,41 @@ html.lightbox-open { overflow: hidden; }
   .project-card__body,
   .exp-card > *,
   .contact-item > *,
-  .result-stat > * {
+  .result-stat > *,
+  .calc-list > li > *,
+  .cs-role > div > *,
+  .cs-key > *,
+  .cs-bars > * {
     animation: hero-fade 0.35s ease-out calc(var(--in, 0s) + var(--then, 0s)) backwards;
   }
 
   .project-card__img-wrap,
-  .cs-fig--hero .cs-fig__media > *  { --then: 0.3s; }
+  .cs-fig__media > *                { --then: 0.3s; }
   .project-card__body,
   .exp-card > *,
   .contact-item > *,
   .result-stat > *,
-  .cs-fig--hero .cs-fig__cap        { --then: 0.35s; }
+  .cs-fig__cap,
+  .calc-list > li > *,
+  .cs-role > div > *,
+  .cs-key > *,
+  .cs-bars > *                      { --then: 0.35s; }
   .about-feature-text               { --then: 0.1s; }
 
   /* Outlines: each side draws out from its middle in blueprint blue, then
      the card fills in (its grey border and rounded corners, white, shadow)
-     over the lines, which are background layers there only while drawing */
+     over the lines, which are background layers there only while drawing.
+     Every framed thing does this: cards, numbers, pictures, the steps of a
+     calculation, the role boxes, the FEA reading guide and the bar chart. */
   .project-card,
   .exp-card,
   .contact-item,
   .result-stat,
-  .cs-fig--hero .cs-fig__media {
+  .cs-fig__media,
+  .calc-list > li,
+  .cs-role > div,
+  .cs-key,
+  .cs-bars {
     --frame: linear-gradient(var(--color-accent-mid), var(--color-accent-mid));
     animation:
       frame-lines 0.55s var(--in, 0s) backwards,
@@ -2495,8 +2525,8 @@ html.lightbox-open { overflow: hidden; }
 
   /* Lines, also drawn in blue before settling to grey: the timeline rail
      runs down and a dot appears at each role, and section dividers run
-     across. Each number's blue edge inks down; its own border takes over
-     once it's drawn. */
+     across. The blue edge of each number and of the FEA reading guide inks
+     down; its own border takes over once it's drawn. */
   .exp-list::before {
     --bp-from: scaleY(0);
     transform-origin: top;
@@ -2516,7 +2546,8 @@ html.lightbox-open { overflow: hidden; }
       line-settle 0.9s ease-in calc(var(--in, 0s) + 0.1s) backwards;
   }
 
-  .result-stat {
+  .result-stat,
+  .cs-key {
     position: relative;
     animation:
       frame-lines 0.55s var(--in, 0s) backwards,
@@ -2524,7 +2555,8 @@ html.lightbox-open { overflow: hidden; }
       edge-wait 0.7s var(--in, 0s) backwards;
   }
 
-  .result-stat::before {
+  .result-stat::before,
+  .cs-key::before {
     content: '';
     position: absolute;
     inset: -1px -1px -1px -3px;   /* the card's border box */
@@ -2532,8 +2564,71 @@ html.lightbox-open { overflow: hidden; }
     border-radius: inherit;
     opacity: 0;
     pointer-events: none;
+    overflow-anchor: none;        /* never where Back takes its place from */
     animation: ink-down 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--in, 0s) + 0.2s) backwards;
   }
+
+  /* A calculation step's number appears once its card is drawn */
+  .calc-list > li::before { animation: dot-in 0.3s ease-out calc(var(--in, 0s) + 0.25s) backwards; }
+
+  /* The comparison bars grow out from the left, a row at a time */
+  .cs-bars__fill {
+    --bp-from: scaleX(0);
+    transform-origin: left;
+    animation: hero-draw 0.6s cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--in, 0s) + 0.5s) backwards;
+  }
+
+  .cs-bars__row + .cs-bars__row .cs-bars__fill { animation-delay: calc(var(--in, 0s) + 0.62s); }
+
+  /* Tables are drawn top to bottom: title, header, then row by row */
+  .table-scroll { animation: ink-down 0.7s cubic-bezier(0.45, 0, 0.55, 1) var(--in, 0s) backwards; }
+
+  /* The gripper's control-loop diagram draws itself inside its frame: the
+     blocks left to right, then the signal's path from the target round
+     through the sensors and back to the start, each arrowhead once its
+     line is in. Times (--at) count from the figure's --in; --len is each
+     line's length in the svg, and the children are numbered in its order. */
+  .cs-diagram > svg { animation: none; }
+  .cs-diagram :is(.dg-boxes > rect, .dg-fsr, .dg-sum) {
+    animation:
+      line-draw 0.4s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--in, 0s) + var(--at)) backwards,
+      fill-in 0.4s ease-out calc(var(--in, 0s) + var(--at)) backwards;
+  }
+  .cs-diagram .dg-arrows > path {
+    animation:
+      line-draw var(--for, 0.12s) linear calc(var(--in, 0s) + var(--at)) backwards,
+      head-wait var(--for, 0.12s) calc(var(--in, 0s) + var(--at)) backwards;
+  }
+  .cs-diagram :is(.dg-names > text, .dg-notes > text, .dg-signs > text, .dg-tap) {
+    animation: hero-fade 0.25s ease-out calc(var(--in, 0s) + var(--at)) backwards;
+  }
+  .dg-boxes > :nth-child(1)   { --at: 0.3s;  --len: 251; }
+  .dg-sum                     { --at: 0.38s; --len: 95; }
+  .dg-boxes > :nth-child(2)   { --at: 0.44s; --len: 307; }
+  .dg-boxes > :nth-child(3)   { --at: 0.52s; --len: 307; }
+  .dg-boxes > :nth-child(4)   { --at: 0.6s;  --len: 239; }
+  .dg-boxes > :nth-child(5)   { --at: 0.68s; --len: 399; }
+  .dg-fsr                     { --at: 0.76s; --len: 427; }
+  .dg-names > :nth-child(-n+2)            { --at: 0.5s; }
+  .dg-names > :nth-child(n+3):nth-child(-n+4) { --at: 0.64s; }
+  .dg-names > :nth-child(5)               { --at: 0.72s; }
+  .dg-names > :nth-child(6)               { --at: 0.8s; }
+  .dg-names > :nth-child(n+7):nth-child(-n+8) { --at: 0.88s; }
+  .dg-names > :nth-child(n+9):nth-child(-n+10) { --at: 0.96s; }
+  .dg-names > :nth-child(11),
+  .dg-signs > :nth-child(1)               { --at: 0.56s; }
+  .dg-arrows > :nth-child(1)  { --at: 0.86s; --len: 21; }
+  .dg-arrows > :nth-child(2)  { --at: 0.94s; --len: 21; }
+  .dg-arrows > :nth-child(3)  { --at: 1.02s; --len: 24; }
+  .dg-arrows > :nth-child(4)  { --at: 1.1s;  --len: 24; }
+  .dg-arrows > :nth-child(5)  { --at: 1.18s; --len: 24; }
+  .dg-arrows > :nth-child(6)  { --at: 1.26s; --len: 141; --for: 0.3s; }
+  .dg-notes > :nth-child(1)   { --at: 1.36s; }
+  .dg-tap                     { --at: 1.42s; }
+  .dg-arrows > :nth-child(7)  { --at: 1.42s; --len: 237; --for: 0.35s; }
+  .dg-arrows > :nth-child(8)  { --at: 1.72s; --len: 370; --for: 0.45s; }
+  .dg-notes > :nth-child(2)   { --at: 1.85s; }
+  .dg-signs > :nth-child(2)   { --at: 2.1s; }
 }
 
 /* The sides grow for the first 0.4s, then stay till the border covers
@@ -2573,6 +2668,9 @@ html.lightbox-open { overflow: hidden; }
 /* The number card's own blue edge stays clear while the ink draws it */
 @keyframes edge-wait { from, to { border-left-color: transparent; } }
 
+/* An arrow's head waits for its line */
+@keyframes head-wait { from, to { marker-end: none; } }
+
 /* ============================================================
    PRINT STYLES
    ============================================================ */
@@ -2584,4 +2682,11 @@ html.lightbox-open { overflow: hidden; }
   body { background: #fff; }
 
   a[href]::after { content: none; }
+
+  /* Every entrance prints as it ends, the parts not yet scrolled to
+     included. Moving the start (not removing the animation) leaves them
+     where they were once printing is over. */
+  *,
+  *::before,
+  *::after { animation-delay: -60s !important; }
 }
