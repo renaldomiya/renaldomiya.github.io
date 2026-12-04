@@ -13,21 +13,38 @@
   <script src="assets/page-transitions.js"></script>
   <!-- Hero intro animation: plays every time the home page opens (also when
        coming back with the Back button), skipped for reduced motion, and waits
-       for Inter so the letters don't change font mid-animation (900 ms at most) -->
+       for Inter so the letters don't change font mid-animation (900 ms at most).
+       The first time in a visit it is longer (.hero-long): the whole sheet is
+       drawn, and any scroll, click or key press shows the finished page. -->
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
       if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var long = false;
+      try {
+        if (!sessionStorage.getItem('sheet-drawn')) { sessionStorage.setItem('sheet-drawn', '1'); long = true; }
+      } catch (e) {}
       d.classList.add('hero-anim');
-      var go = function () { d.classList.add('hero-go'); };
+      if (long) d.classList.add('hero-long');
+      var on = true;
+      var go = function () { if (on) d.classList.add('hero-go'); };
       setTimeout(go, 900);
       if (document.fonts && document.fonts.load) document.fonts.load('700 1em Inter').then(go, go);
+      var cues = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+      var skip = function () {
+        on = false;
+        d.classList.remove('hero-anim', 'hero-go', 'hero-long');
+        cues.forEach(function (c) { window.removeEventListener(c, skip, true); });
+      };
+      if (long) cues.forEach(function (c) { window.addEventListener(c, skip, { capture: true, passive: true }); });
       // A page restored from the back/forward cache keeps its finished state:
-      // restart the intro so it plays on every visit
+      // restart the intro (the shorter one) so it plays on every visit
       window.addEventListener('pageshow', function (e) {
         if (!e.persisted) return;
-        d.classList.remove('hero-go');
+        skip();                     // stop the longer one, if it is still on
+        on = true;
+        d.classList.add('hero-anim');
         void d.offsetWidth;
         requestAnimationFrame(go);
       });
@@ -83,7 +100,7 @@
             <span class="gdt-basic gdt-basic--v">400</span>
             <span class="gdt-basic gdt-basic--h">300</span>
             <svg class="gdt-datum" viewBox="0 0 20 30" width="20" height="30"><path class="gdt-fill" d="M4 0 H16 L10 7 Z"/><path d="M10 7 V14"/><rect x="3" y="14" width="14" height="14"/><text x="10" y="25">A</text></svg>
-            <svg class="gdt-fcf" viewBox="0 0 92 38" width="92" height="38"><path d="M30 8 H18 V33"/><path class="gdt-fill" d="M18 38 L15.6 31.5 H20.4 Z"/><rect x="30" y="0" width="62" height="16"/><path d="M46 0 V16 M76 0 V16"/><path d="M34.5 12.5 L39 3.5 M39.5 12.5 L44 3.5"/><text x="61" y="11.5">0.05</text><text x="84" y="11.5">A</text></svg>
+            <svg class="gdt-fcf" viewBox="0 0 92 38" width="92" height="38"><path d="M30 8 H18 V33"/><path class="gdt-fill" d="M18 38 L15.6 31.5 H20.4 Z"/><rect x="30" y="0" width="62" height="16"/><path d="M46 0 V16"/><path d="M76 0 V16"/><path d="M34.5 12.5 L39 3.5"/><path d="M39.5 12.5 L44 3.5"/><text x="61" y="11.5">0.05</text><text x="84" y="11.5">A</text></svg>
           </div>
           <img src="images/headshot.jpg" alt="Portrait of Renaldo Miya" class="hero-photo" />
         </div>

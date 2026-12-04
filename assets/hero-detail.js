@@ -201,7 +201,7 @@
       dimLine(-HL, dy, HL, dy) + text(0, dy - 2.2, G.housingLength, 'd-text d-text--dim');
     s += line(END + 8, -HW, dx + 2.5, -HW, 'd-ext') + line(END + 8, HW, dx + 2.5, HW, 'd-ext') +
       dimLine(dx, -HW, dx, HW) + textAt(dx + 8.5, 0, G.housingWidth, 'd-text d-text--dim', -90);
-    s += text(0, HW + 16, 'SECTION A–A', 'd-text') + '</g>';
+    s += text(0, HW + 16, 'SECTION A–A', 'd-text d-label') + '</g>';
     sectionSvg.innerHTML = s;
     sectionSvg.setAttribute('viewBox', VB_SECTION);
 
@@ -225,14 +225,58 @@
       text(-(HL + 26), ky - 2.2, 'Ø' + G.rodDia + ' ROD (2×)', 'd-text d-text--dim d-text--start');
     var cy = 14.5, xe = HL + 4;
     s += line(-xe, cy, xe, cy, 'd-cut');
-    [-1, 1].forEach(function (sg) {
-      s += line(xe * sg, cy, xe * sg, cy + 7, 'd-cut-end') + arrowHead(xe * sg, cy + 11, 0, 1) +
-        text((xe + 6) * sg, cy + 3, 'A', 'd-text d-text--sm');
-    });
+    [-1, 1].forEach(function (sg) { s += line(xe * sg, cy, xe * sg, cy + 7, 'd-cut-end'); });
+    [-1, 1].forEach(function (sg) { s += arrowHead(xe * sg, cy + 11, 0, 1); });
+    [-1, 1].forEach(function (sg) { s += text((xe + 6) * sg, cy + 3, 'A', 'd-text d-text--sm'); });
     s += '<g data-el="obj" transform="translate(0 ' + n(CY) + ')"></g>';
     s += '</g>';
     frontSvg.innerHTML = s;
     frontSvg.setAttribute('viewBox', VB_FRONT);
+  }
+
+  /* ---- Longer intro (the first visit: .hero-long on <html>) ----
+     The views are drawn the way a drafter works: outlines, then centre
+     lines, hatching and dimensions, the leader and the cutting plane, and
+     last the section's label. Each piece gets its start (--at, after the
+     intro starts) and each line its length (--len); the stylesheet does the
+     drawing. Pieces of one kind in a row (a dimension's two extension
+     lines, its two arrowheads) start together, except leader lines, which
+     follow one another; the pen then moves on by that kind's STEP. */
+  var INTRO = { outlines: 800, spread: 380, hatch: 1350, notes: 1250, fade: 250 };
+  var STEP = { 'd-ctr': 80, 'd-ext': 50, 'd-dim': 100, 'd-arrow': 15, 'd-dot': 40, 'd-cut': 130, 'd-cut-end': 55, 'd-text': 80 };
+  var KINDS = Object.keys(STEP);
+
+  function drawingOrder() {
+    var latest = 0;
+    function at(e, t) { e.style.setProperty('--at', Math.round(t) + 'ms'); }
+    function len(e) {
+      try { e.style.setProperty('--len', Math.ceil(e.getTotalLength()) + 1); } catch (x) { /* drawn at once */ }
+    }
+    function grow(e) {                             // dashed lines grow out from their middle
+      e.style.setProperty('--bp-from', e.getAttribute('y1') === e.getAttribute('y2') ? 'scaleX(0)' : 'scaleY(0)');
+    }
+    [sectionSvg, frontSvg].forEach(function (svg) {
+      svg.style.setProperty('--hatch', INTRO.hatch + 'ms');
+      var lines = svg.querySelectorAll('.d-part, .d-outline, .d-thin, .d-edge, .d-gear, .d-pad, .d-hid, .d-hid-r');
+      lines.forEach(function (e, i) {
+        at(e, INTRO.outlines + INTRO.spread * i / lines.length);
+        if (e.classList.contains('d-hid')) grow(e); else if (!e.classList.contains('d-hid-r')) len(e);
+      });
+      var t = INTRO.notes, prev = null;
+      svg.querySelectorAll('.' + KINDS.join(', .')).forEach(function (e) {
+        if (e.classList.contains('d-label')) return;
+        var kind = KINDS.filter(function (k) { return e.classList.contains(k); })[0];
+        if (prev && (kind !== prev || kind === 'd-dim')) t += STEP[prev];
+        prev = kind;
+        at(e, t);
+        latest = Math.max(latest, t);
+        if (kind === 'd-ctr' || kind === 'd-cut') grow(e);
+        else if (kind === 'd-ext' || kind === 'd-dim' || kind === 'd-cut-end') len(e);
+      });
+    });
+    var label = sectionSvg.querySelector('.d-label'), labelAt = latest + STEP['d-text'];
+    at(label, labelAt);
+    frontSvg.style.setProperty('--done', labelAt + INTRO.fade + 'ms');
   }
 
   /* ---- The objects, centred on 0,0; outlines touch x = +-w/2 ---- */
@@ -378,14 +422,28 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { render(cur.w / 2, 1); return; }
   render(SMAX, 0);
 
-  // Wait for the intro to finish on a first visit
-  var clock = document.documentElement.classList.contains('hero-anim') ? -1700 : -300;
+  // Wait for the intro to finish. The longer one draws the views first: the
+  // gripper waits till the front view's timer ends, or the intro is skipped
+  // (index.html then removes .hero-long).
+  var html = document.documentElement;
+  var waiting = html.classList.contains('hero-long');
+  var clock = waiting ? 0 : html.classList.contains('hero-anim') ? -1700 : -300;
   var raf = 0, last = 0, lastDraw = 0, visible = true;
+  if (waiting) {
+    drawingOrder();
+    frontSvg.addEventListener('animationend', function (e) { if (e.target === frontSvg) waiting = false; });
+    setTimeout(function () { waiting = false; }, 6000);       // should the timer never run
+  }
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    clock += last ? Math.min(100, now - last) : 0;
+    var dt = last ? Math.min(100, now - last) : 0;
     last = now;
+    if (waiting) {
+      if (html.classList.contains('hero-long')) return;
+      waiting = false;
+    }
+    clock += dt;
     if (now - lastDraw < 33) return;              // about 30 frames a second is plenty here
     lastDraw = now;
     var len = total(phases);
