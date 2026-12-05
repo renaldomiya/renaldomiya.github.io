@@ -567,28 +567,31 @@ p { max-width: 65ch; }
   transform: none;
 }
 
-/* ---- Bottom of the sheet: the projects button, centred on the page and
-   framed by the two views of the gripper (Detail B), with the caption
-   under all three and the title block in the corner ---- */
+/* ---- Bottom of the sheet: the projects button beside the two views of
+   the gripper (Detail B), stacked as projected views, with the caption
+   under them and the title block in the corner ---- */
 .sheet-foot { padding: var(--space-sm) 0 92px; }
 
 .sheet-foot__inner {
   display: grid;
-  grid-template-columns: minmax(0, 256px) auto minmax(0, 256px);   /* equal sides keep the button centred */
-  grid-template-areas: "section button front" "caption caption caption";
+  grid-template-columns: auto minmax(0, 264px);
+  grid-template-areas: "button views" "caption caption";
   justify-content: center;
   align-items: center;
-  column-gap: 56px;
+  column-gap: 72px;
   row-gap: 18px;
   width: calc(100% - 64px);
   margin-inline: auto;
 }
 
 /* The drawings need the script; the button doesn't */
-.detail-view { display: none; text-decoration: none; }
-.js .detail-view { display: block; }
-.detail-view--section { grid-area: section; justify-self: end; width: 236px; max-width: 100%; }
-.detail-view--front { grid-area: front; justify-self: start; width: 256px; max-width: 100%; }
+.detail-stack { display: none; grid-area: views; width: 100%; }
+.js .detail-stack { display: block; }
+html:not(.js) .sheet-foot__inner { grid-template-columns: auto; grid-template-areas: "button"; }
+/* Same width and the same viewBox range, so the two views share one scale
+   and the section lines up straight above the front view */
+.detail-view { display: block; text-decoration: none; }
+.detail-view--front { margin-top: 6px; }
 .drawing { display: block; width: 100%; height: auto; }
 
 /* The main call to action: solid blue, with a thin outer frame line like a
@@ -679,9 +682,8 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 
 @media (max-width: 899px) {
   .sheet-foot__inner {
-    grid-template-columns: minmax(0, 236px) minmax(0, 256px);
-    grid-template-areas: "button button" "section front" "caption caption";
-    column-gap: 24px;
+    grid-template-columns: minmax(0, 264px);
+    grid-template-areas: "button" "views" "caption";
     row-gap: 28px;
   }
 }

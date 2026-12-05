@@ -97,8 +97,8 @@
           </div>
           <!-- GD&T callouts on the photo (decorative) -->
           <div class="gdt" aria-hidden="true">
-            <span class="gdt-basic gdt-basic--v">400</span>
-            <span class="gdt-basic gdt-basic--h">300</span>
+            <span class="gdt-basic gdt-basic--v">400 mm</span>
+            <span class="gdt-basic gdt-basic--h">300 mm</span>
             <svg class="gdt-datum" viewBox="0 0 20 30" width="20" height="30"><path class="gdt-fill" d="M4 0 H16 L10 7 Z"/><path d="M10 7 V14"/><rect x="3" y="14" width="14" height="14"/><text x="10" y="25">A</text></svg>
             <svg class="gdt-fcf" viewBox="0 0 92 38" width="92" height="38"><path d="M30 8 H18 V33"/><path class="gdt-fill" d="M18 38 L15.6 31.5 H20.4 Z"/><rect x="30" y="0" width="62" height="16"/><path d="M46 0 V16"/><path d="M76 0 V16"/><path d="M34.5 12.5 L39 3.5"/><path d="M39.5 12.5 L44 3.5"/><text x="61" y="11.5">0.05</text><text x="84" y="11.5">A</text></svg>
           </div>
@@ -123,14 +123,17 @@
          assets/hero-detail.js), the projects button and the title block -->
     <div class="sheet-foot">
       <div class="sheet-foot__inner">
-        <!-- The two views frame the button; clicking either one opens the gripper project -->
-        <a href="project-gripper.html" class="detail-view detail-view--section" tabindex="-1" aria-hidden="true">
-          <svg class="drawing drawing--section" viewBox="-102 -58 220 118" focusable="false"></svg>
-        </a>
         <a href="projects.html" class="sheet-btn">View all projects <span class="sheet-btn__arrow" aria-hidden="true">&rarr;</span></a>
-        <a href="project-gripper.html" class="detail-view detail-view--front" tabindex="-1" aria-hidden="true">
-          <svg class="drawing drawing--front" viewBox="-124 -72 238 144" focusable="false"></svg>
-        </a>
+        <!-- The two views, projected: Section A-A straight above the front
+             view at the same scale. Clicking either one opens the gripper project -->
+        <div class="detail-stack">
+          <a href="project-gripper.html" class="detail-view detail-view--section" tabindex="-1" aria-hidden="true">
+            <svg class="drawing drawing--section" viewBox="-130 -58 248 118" focusable="false"></svg>
+          </a>
+          <a href="project-gripper.html" class="detail-view detail-view--front" tabindex="-1" aria-hidden="true">
+            <svg class="drawing drawing--front" viewBox="-130 -72 248 144" focusable="false"></svg>
+          </a>
+        </div>
         <a href="project-gripper.html" class="view-label"><b>Detail B &middot; Force-feedback gripper</b> &middot; Status: design &middot; View project <span class="view-label__go" aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="title-block" aria-hidden="true">

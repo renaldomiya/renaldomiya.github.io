@@ -1,8 +1,9 @@
 /* ============================================================
    DETAIL B (home page): small animated drawing of the force-feedback
-   gripper, in two pictures either side of the projects button.
-   Section A-A (left) shows the rack-and-pinion drive; the front view
-   (right) shows the jaws closing on an everyday object, holding it and
+   gripper, in two projected views beside the projects button.
+   Section A-A (on top, looking down from the cutting plane, as third-angle
+   projection places it) shows the rack-and-pinion drive; the front view
+   (below it) shows the jaws closing on an everyday object, holding it and
    letting go. Jaw travel = pitch radius x pinion rotation, so the two
    views move together.
 
@@ -72,10 +73,15 @@
 
   // Each picture's frame (the front view is shifted down a little to centre it)
   var FY = 4;
-  // (with room for the dimensions: overall length on top and width on the
-  // right of the section; housing height on the left of the front view)
-  var VB_SECTION = [-(HL + 7), -(HW + 18), 2 * HL + 30, 2 * HW + 38].join(' ');
-  var VB_FRONT = [-(HL + 29), -72, 2 * HL + 48, 144].join(' ');
+  // Both views share one horizontal range, so at the same width on the page
+  // they are drawn at the same scale and the section projects straight up
+  // from the front view (room for the dimensions: overall length on top and
+  // width on the right of the section; housing height and the rod note on
+  // the left of the front view)
+  var VX = -(HL + 35), VW = 2 * HL + 58;
+  var VB_SECTION = [VX, -(HW + 18), VW, 2 * HW + 38].join(' ');
+  var VB_FRONT = [VX, -72, VW, 144].join(' ');
+  var MM = ' mm';
 
   /* ---- Small SVG helpers ---- */
   function n(v) { return Math.round(v * 100) / 100; }
@@ -198,9 +204,9 @@
     // Overall length (top) and width (right)
     var dy = -(HW + 9), dx = HL + 6;
     s += line(-HL, -2, -HL, dy - 2.5, 'd-ext') + line(HL, -2, HL, dy - 2.5, 'd-ext') +
-      dimLine(-HL, dy, HL, dy) + text(0, dy - 2.2, G.housingLength, 'd-text d-text--dim');
+      dimLine(-HL, dy, HL, dy) + text(0, dy - 2.2, G.housingLength + MM, 'd-text d-text--dim');
     s += line(END + 8, -HW, dx + 2.5, -HW, 'd-ext') + line(END + 8, HW, dx + 2.5, HW, 'd-ext') +
-      dimLine(dx, -HW, dx, HW) + textAt(dx + 8.5, 0, G.housingWidth, 'd-text d-text--dim', -90);
+      dimLine(dx, -HW, dx, HW) + textAt(dx + 8.5, 0, G.housingWidth + MM, 'd-text d-text--dim', -90);
     s += text(0, HW + 16, 'SECTION A–A', 'd-text d-label') + '</g>';
     sectionSvg.innerHTML = s;
     sectionSvg.setAttribute('viewBox', VB_SECTION);
@@ -219,10 +225,10 @@
     // Housing height (left) and a leader to the guide rods
     var hx = -(HL + 17);
     s += line(-HL - 2, 0, hx - 2.5, 0, 'd-ext') + line(-HL - 2, G.housingHeight, hx - 2.5, G.housingHeight, 'd-ext') +
-      dimLine(hx, 0, hx, G.housingHeight) + textAt(hx - 2.2, G.housingHeight / 2, G.housingHeight, 'd-text d-text--dim', -90);
+      dimLine(hx, 0, hx, G.housingHeight) + textAt(hx - 2.2, G.housingHeight / 2, G.housingHeight + MM, 'd-text d-text--dim', -90);
     var lx = -78, ly = 4.5, kx = -92, ky = -22;
-    s += circle(lx, ly, 0.9, 'd-dot') + line(lx, ly, kx, ky, 'd-dim') + line(kx, ky, -(HL + 27), ky, 'd-dim') +
-      text(-(HL + 26), ky - 2.2, 'Ø' + G.rodDia + ' ROD (2×)', 'd-text d-text--dim d-text--start');
+    s += circle(lx, ly, 0.9, 'd-dot') + line(lx, ly, kx, ky, 'd-dim') + line(kx, ky, -(HL + 33), ky, 'd-dim') +
+      text(-(HL + 32), ky - 2.2, 'Ø' + G.rodDia + MM + ' ROD (2×)', 'd-text d-text--dim d-text--start');
     var cy = 14.5, xe = HL + 4;
     s += line(-xe, cy, xe, cy, 'd-cut');
     [-1, 1].forEach(function (sg) { s += line(xe * sg, cy, xe * sg, cy + 7, 'd-cut-end'); });
