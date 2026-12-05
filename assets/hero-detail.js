@@ -1,6 +1,6 @@
 /* ============================================================
    DETAIL B (home page): small animated drawing of the force-feedback
-   gripper, in two projected views beside the projects button.
+   gripper, in two projected views beside the hero text.
    Section A-A (on top, looking down from the cutting plane, as third-angle
    projection places it) shows the rack-and-pinion drive; the front view
    (below it) shows the jaws closing on an everyday object, holding it and
@@ -18,7 +18,7 @@
   var sectionSvg = document.querySelector('.drawing--section');
   var frontSvg = document.querySelector('.drawing--front');
   if (!sectionSvg || !frontSvg) return;
-  var area = sectionSvg.closest('.sheet-foot__inner') || sectionSvg;
+  var area = sectionSvg.closest('.detail-b') || sectionSvg;
 
   /* ---- The gripper ---- */
   var G = {

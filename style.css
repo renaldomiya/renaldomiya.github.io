@@ -567,38 +567,33 @@ p { max-width: 65ch; }
   transform: none;
 }
 
-/* ---- Bottom of the sheet: the projects button beside the two views of
-   the gripper (Detail B), stacked as projected views, with the caption
-   under them and the title block in the corner ---- */
-.sheet-foot { padding: var(--space-sm) 0 92px; }
-
-.sheet-foot__inner {
-  display: grid;
-  grid-template-columns: auto minmax(0, 264px);
-  grid-template-areas: "button views" "caption caption";
-  justify-content: center;
-  align-items: center;
-  column-gap: 72px;
-  row-gap: 18px;
-  width: calc(100% - 64px);
-  margin-inline: auto;
+/* ---- One screen on desktop: the sheet fills the window under the
+   header, the hero row (photo, text and Detail B) is centred in it and
+   the foot keeps room for the title block ---- */
+.sheet-page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--nav-height));
 }
+.sheet-page > .hero { flex: 1; display: flex; align-items: center; }
+.sheet-foot { flex: none; height: 76px; }
 
-/* The drawings need the script; the button doesn't */
-.detail-stack { display: none; grid-area: views; width: 100%; }
-.js .detail-stack { display: block; }
-html:not(.js) .sheet-foot__inner { grid-template-columns: auto; grid-template-areas: "button"; }
-/* Same width and the same viewBox range, so the two views share one scale
-   and the section lines up straight above the front view */
+/* Detail B: the two projected views of the gripper stacked in a column
+   beside the text (Section A-A above the front view, third-angle). Same
+   width and the same viewBox range, so they share one scale and the
+   section lines up straight above the front view. The drawings need the
+   script; the button doesn't. */
+.detail-b { display: none; flex: 0 0 280px; min-width: 0; }
+.js .detail-b { display: block; }
 .detail-view { display: block; text-decoration: none; }
-.detail-view--front { margin-top: 6px; }
+.detail-view--front { margin-top: 2px; }
 .drawing { display: block; width: 100%; height: auto; }
 
 /* The main call to action: solid blue, with a thin outer frame line like a
    boxed callout on a drawing */
 .sheet-btn {
-  grid-area: button;
-  justify-self: center;
+  margin-top: var(--space-lg);
+  margin-left: 6px;                 /* the outer frame line lines up with the text */
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -650,8 +645,8 @@ html:not(.js) .sheet-foot__inner { grid-template-columns: auto; grid-template-ar
 
 /* Caption under the views, linking to the gripper write-up */
 .view-label {
-  grid-area: caption;
-  justify-self: center;
+  display: block;
+  margin-top: 8px;
   font-size: 0.62rem;
   font-weight: 500;
   line-height: 1.6;
@@ -667,25 +662,36 @@ html:not(.js) .sheet-foot__inner { grid-template-columns: auto; grid-template-ar
 .view-label:hover .view-label__go { transform: translateX(3px); }
 html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 
-/* Short laptop screens: a slightly smaller photo keeps the button on the
-   first screen */
-@media (min-width: 1040px) and (max-height: 720px) {
-  .hero { padding-block: 3.5rem 2.5rem; }
+/* Desktop: a wider row for the three columns, with room left of the
+   photo for its height dimension */
+@media (min-width: 1200px) {
+  .hero .hero-inner { max-width: 1440px; padding-inline: 48px; gap: 48px; }
+  .hero-photo-wrap { margin-left: 44px; }
+}
+/* Large screens: everything a size up */
+@media (min-width: 1600px) and (min-height: 840px) {
+  .hero .hero-inner { max-width: 1720px; gap: 72px; }
+  .hero-content { flex-basis: 700px; max-width: 700px; }
+  .hero-photo { width: 340px; }
+  .detail-b { flex-basis: 350px; }
+  .view-label { font-size: 0.68rem; }
+}
+
+/* Short laptop screens: a smaller photo and tighter spacing keep the
+   whole sheet on one screen */
+@media (min-width: 1040px) and (max-height: 760px) {
+  .hero { padding-block: 2.5rem 1rem; }
   .hero-photo { width: 255px; }
+  .detail-b { flex-basis: 250px; }
+  .hero-intro { margin-bottom: 0.75rem; }
+  .hero-eyebrow { margin-top: 1.25rem; }
+  .sheet-btn { margin-top: 1.5rem; }
 }
 
-/* Narrower screens: the button first, then the two views side by side and
-   the caption; the title block moves below everything */
-@media (max-width: 1039px) {
-  .sheet-foot { padding-bottom: 112px; }
-}
-
-@media (max-width: 899px) {
-  .sheet-foot__inner {
-    grid-template-columns: minmax(0, 264px);
-    grid-template-areas: "button" "views" "caption";
-    row-gap: 28px;
-  }
+/* Too narrow for three columns: Detail B drops under the photo and text */
+@media (max-width: 1199px) {
+  .hero-inner { flex-wrap: wrap; row-gap: 48px; }
+  .detail-b { flex: 0 0 min(300px, 100%); }
 }
 
 /* On the home page the photo's extension lines stop short of the sheet border */
@@ -885,8 +891,11 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   .hero-go .gdt { animation: hero-fade 0.6s ease-out 1.25s both; }
 
   /* Featured gripper fades in with the text; its own script then animates it */
-  .hero-anim .sheet-foot__inner { opacity: 0; }
-  .hero-go .sheet-foot__inner   { animation: hero-up 0.6s ease-out 0.9s both; }
+  .hero-anim .detail-b,
+  .hero-anim .sheet-btn { opacity: 0; }
+  .hero-go .detail-b { animation: hero-up 0.6s ease-out 0.9s both; }
+  /* (the button rises with translate, so its hover transform still works) */
+  .hero-go .sheet-btn { animation: hero-up-btn 0.6s ease-out 0.9s both; }
 
   /* Drawing lines: extension lines first, then dimensions, then centre line */
   .hero-go .bp > span     { animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s both; }
@@ -905,7 +914,7 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
    (index.html removes the classes) just shows the finished page. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-long.hero-go .gdt,
-  .hero-long.hero-go .sheet-foot__inner { opacity: 1; animation: none; }
+  .hero-long.hero-go .detail-b { opacity: 1; animation: none; }
 
   /* Border: one line along the top and one down the left, then on down
      the right and along the bottom; the inner line follows the outer */
@@ -1019,7 +1028,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
      hatching waits for --hatch) and the caption is lettered after them.
      The front view's own timer (--done) tells the script to start the
      gripper moving. */
-  .hero-long.hero-go .sheet-btn { animation: hero-up 0.6s ease-out 0.9s backwards; }
   .hero-long.hero-go .view-label { animation: hero-up 0.45s ease-out 2.05s backwards; }
   .hero-long.hero-go .drawing :is(.d-outline, .d-thin, .d-edge, .d-gear, .d-ext, .d-dim, .d-cut-end) {
     animation: line-draw 0.4s cubic-bezier(0.45, 0, 0.3, 1) var(--at) backwards;
@@ -1072,6 +1080,11 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 @keyframes hero-photo-in {
   from { opacity: 0; transform: translateY(14px) scale(0.98); }
   to   { opacity: 1; transform: none; }
+}
+
+@keyframes hero-up-btn {
+  from { opacity: 0; translate: 0 10px; }
+  to   { opacity: 1; translate: none; }
 }
 
 @keyframes hero-up {
