@@ -890,10 +890,10 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   .hero-go .title-block { animation: hero-fade 0.8s ease-out 0.1s both; }
   .hero-go .gdt { animation: hero-fade 0.6s ease-out 1.25s both; }
 
-  /* Featured gripper fades in with the text; its own script then animates it */
+  /* Detail B waits for the text, then is drawn in (see below); the button
+     rises with the text */
   .hero-anim .detail-b,
   .hero-anim .sheet-btn { opacity: 0; }
-  .hero-go .detail-b { animation: hero-up 0.6s ease-out 0.9s both; }
   /* (the button rises with translate, so its hover transform still works) */
   .hero-go .sheet-btn { animation: hero-up-btn 0.6s ease-out 0.9s both; }
 
@@ -914,7 +914,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
    (index.html removes the classes) just shows the finished page. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-long.hero-go .gdt,
-  .hero-long.hero-go .detail-b { opacity: 1; animation: none; }
 
   /* Border: one line along the top and one down the left, then on down
      the right and along the bottom; the inner line follows the outer */
@@ -1023,35 +1022,42 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   .gdt-fcf > :nth-child(8) { --at: 1.9s; }
   .gdt-fcf > :nth-child(9) { --at: 2s; }
 
-  /* Detail B: the button keeps its time; the views are drawn piece by
-     piece (each piece's --at and --len come from hero-detail.js; the
-     hatching waits for --hatch) and the caption is lettered after them.
-     The front view's own timer (--done) tells the script to start the
-     gripper moving. */
-  .hero-long.hero-go .view-label { animation: hero-up 0.45s ease-out 2.05s backwards; }
-  .hero-long.hero-go .drawing :is(.d-outline, .d-thin, .d-edge, .d-gear, .d-ext, .d-dim, .d-cut-end) {
-    animation: line-draw 0.4s cubic-bezier(0.45, 0, 0.3, 1) var(--at) backwards;
+  /* (Detail B is drawn on every intro, the shorter one too: see below) */
+}
+
+/* ---- Detail B on every intro: once the name and text have appeared,
+   the two views are drawn in slowly, piece by piece, the way a drafter
+   works (each piece's start --at and length --len come from
+   hero-detail.js; the hatching waits for --hatch), and the caption is
+   lettered after them. The front view's own timer (--done) tells the
+   script to start the gripper moving. A skipped intro (index.html
+   removes the classes) just shows the finished drawing. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-go .detail-b { opacity: 1; animation: none; }
+  .hero-go .view-label { animation: hero-up 0.6s ease-out var(--caption, 4s) backwards; }
+  .hero-go .drawing :is(.d-outline, .d-thin, .d-edge, .d-gear, .d-ext, .d-dim, .d-cut-end) {
+    animation: line-draw 0.9s cubic-bezier(0.45, 0, 0.3, 1) var(--at) backwards;
   }
-  .hero-long.hero-go .drawing .d-part {
+  .hero-go .drawing .d-part {
     animation:
-      line-draw 0.4s cubic-bezier(0.45, 0, 0.3, 1) var(--at) backwards,
-      fill-in 0.4s ease-out var(--at) backwards;
+      line-draw 0.9s cubic-bezier(0.45, 0, 0.3, 1) var(--at) backwards,
+      fill-in 0.8s ease-out var(--at) backwards;
   }
-  .hero-long.hero-go .drawing .d-pad {
+  .hero-go .drawing .d-pad {
     animation:
-      line-draw 0.4s cubic-bezier(0.45, 0, 0.3, 1) var(--at) backwards,
-      fill-in 0.35s ease-out var(--hatch) backwards;
+      line-draw 0.9s cubic-bezier(0.45, 0, 0.3, 1) var(--at) backwards,
+      fill-in 0.6s ease-out var(--hatch) backwards;
   }
-  .hero-long.hero-go .drawing .d-wall { animation: fill-in 0.35s ease-out var(--hatch) backwards; }
-  .hero-long.hero-go .drawing :is(.d-ctr, .d-cut, .d-hid) {
+  .hero-go .drawing .d-wall { animation: fill-in 0.6s ease-out var(--hatch) backwards; }
+  .hero-go .drawing :is(.d-ctr, .d-cut, .d-hid) {
     transform-box: fill-box;
     transform-origin: center;
-    animation: hero-draw 0.35s cubic-bezier(0.65, 0, 0.35, 1) var(--at) backwards;
+    animation: hero-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) var(--at) backwards;
   }
-  .hero-long.hero-go .drawing :is(.d-hid-r, .d-arrow, .d-dot, .d-text) {
-    animation: hero-fade 0.25s ease-out var(--at) backwards;
+  .hero-go .drawing :is(.d-hid-r, .d-arrow, .d-dot, .d-text) {
+    animation: hero-fade 0.5s ease-out var(--at) backwards;
   }
-  .hero-long.hero-go .drawing--front { animation: detail-wait var(--done, 2.5s) backwards; }
+  .hero-go .drawing--front { animation: detail-wait var(--done, 6s) backwards; }
 }
 
 /* Inner pages: the grid fades in and the About lines draw in, once */

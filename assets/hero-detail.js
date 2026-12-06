@@ -240,16 +240,18 @@
     frontSvg.setAttribute('viewBox', VB_FRONT);
   }
 
-  /* ---- Longer intro (the first visit: .hero-long on <html>) ----
-     The views are drawn the way a drafter works: outlines, then centre
-     lines, hatching and dimensions, the leader and the cutting plane, and
-     last the section's label. Each piece gets its start (--at, after the
-     intro starts) and each line its length (--len); the stylesheet does the
-     drawing. Pieces of one kind in a row (a dimension's two extension
+  /* ---- Intro (every load: .hero-anim on <html>) ----
+     Once the name and text have appeared (START, after the intro starts),
+     the views are drawn slowly, the way a drafter works: outlines, then
+     centre lines, hatching and dimensions, the leader and the cutting
+     plane, and last the section's label and the caption. Each piece gets
+     its start (--at) and each line its length (--len); the stylesheet does
+     the drawing. Pieces of one kind in a row (a dimension's two extension
      lines, its two arrowheads) start together, except leader lines, which
      follow one another; the pen then moves on by that kind's STEP. */
-  var INTRO = { outlines: 800, spread: 380, hatch: 1350, notes: 1250, fade: 250 };
-  var STEP = { 'd-ctr': 80, 'd-ext': 50, 'd-dim': 100, 'd-arrow': 15, 'd-dot': 40, 'd-cut': 130, 'd-cut-end': 55, 'd-text': 80 };
+  var START = 1900;                 // the name's letters, the text and the highlighter are done
+  var INTRO = { outlines: START, spread: 1500, hatch: START + 1700, notes: START + 1600, fade: 600 };
+  var STEP = { 'd-ctr': 150, 'd-ext': 90, 'd-dim': 180, 'd-arrow': 30, 'd-dot': 70, 'd-cut': 230, 'd-cut-end': 100, 'd-text': 140 };
   var KINDS = Object.keys(STEP);
 
   function drawingOrder() {
@@ -282,7 +284,9 @@
     });
     var label = sectionSvg.querySelector('.d-label'), labelAt = latest + STEP['d-text'];
     at(label, labelAt);
+    area.style.setProperty('--caption', labelAt + 200 + 'ms');
     frontSvg.style.setProperty('--done', labelAt + INTRO.fade + 'ms');
+    return labelAt + INTRO.fade;
   }
 
   /* ---- The objects, centred on 0,0; outlines touch x = +-w/2 ---- */
@@ -428,25 +432,37 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { render(cur.w / 2, 1); return; }
   render(SMAX, 0);
 
-  // Wait for the intro to finish. The longer one draws the views first: the
-  // gripper waits till the front view's timer ends, or the intro is skipped
-  // (index.html then removes .hero-long).
+  // Wait for the intro to finish: the views are drawn after the text, and
+  // the gripper waits till the front view's timer ends, or the intro is
+  // skipped (index.html then removes .hero-anim).
   var html = document.documentElement;
-  var waiting = html.classList.contains('hero-long');
-  var clock = waiting ? 0 : html.classList.contains('hero-anim') ? -1700 : -300;
-  var raf = 0, last = 0, lastDraw = 0, visible = true;
-  if (waiting) {
-    drawingOrder();
-    frontSvg.addEventListener('animationend', function (e) { if (e.target === frontSvg) waiting = false; });
-    setTimeout(function () { waiting = false; }, 6000);       // should the timer never run
+  var waiting = html.classList.contains('hero-anim');
+  var clock = waiting ? 0 : -300;
+  var raf = 0, last = 0, lastDraw = 0, visible = true, fallback = 0;
+  function wait(ms) {
+    waiting = true;
+    clock = 0;
+    clearTimeout(fallback);
+    fallback = setTimeout(function () { waiting = false; }, ms + 2500);   // should the timer never run
   }
+  if (waiting) {
+    wait(drawingOrder());
+    frontSvg.addEventListener('animationend', function (e) { if (e.target === frontSvg) waiting = false; });
+  }
+  // Back to the page from the back/forward cache: index.html restarts the
+  // intro, so the views are drawn again and the gripper waits again
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted || !html.classList.contains('hero-anim')) return;
+    render(SMAX, 0);
+    wait(drawingOrder());
+  });
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
     var dt = last ? Math.min(100, now - last) : 0;
     last = now;
     if (waiting) {
-      if (html.classList.contains('hero-long')) return;
+      if (html.classList.contains('hero-anim')) return;
       waiting = false;
     }
     clock += dt;
