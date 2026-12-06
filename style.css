@@ -770,13 +770,17 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 }
 
 /* CAD crosshair (desktop, assets/sheet-crosshair.js): faint guide lines
-   through the pointer to the sheet border, behind the content; the zone
-   marks it crosses light up and the corner reads out its position in mm
-   (1 px = 1 mm, as on the photo's dimensions), origin bottom left */
+   through the pointer to the sheet border; the zone marks it crosses
+   light up and the corner reads out its position in mm (1 px = 1 mm, as
+   on the photo's dimensions), origin bottom left. Like a CAD cursor it
+   runs over everything drawn on the sheet (the views of the gripper,
+   dimensions, lettering, title block), so they read as one drawing;
+   only the photo, a picture pinned to the sheet, and the button, a
+   control, sit above it. */
 .xhair {
   position: absolute;
   inset: 22px;
-  z-index: -1;
+  z-index: 3;
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
@@ -798,6 +802,8 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   white-space: pre;
   color: rgba(29, 78, 216, 0.6);
 }
+.hero .hero-photo,
+.hero .sheet-btn { z-index: 4; }
 .sheet__band text { transition: fill 0.2s; }
 .sheet__band text.is-zone { fill: var(--color-accent); font-weight: 700; }
 
