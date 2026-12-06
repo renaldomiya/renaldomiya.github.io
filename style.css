@@ -2482,22 +2482,11 @@ html.lightbox-open { overflow: hidden; }
 .vt-reset *::before,
 .vt-reset *::after { animation: none !important; }
 
-/* Further down a page, each part waits at the start of its entrance until
-   it's scrolled to, then plays it: the script adds .rv to the page, and
-   data-seen to each part as it comes into view (the parts on the first
-   screen at once, with the page). A part inside another waits for both.
-   (An attribute, not a class: Back finds its place on a reloaded page by
-   the class names of what was at the top, before any part is seen.) */
-.rv :is(.project-card, .exp-card, .contact-item, .about-block + .about-block,
-  .about-photo--wide, .about-feature-text, .result-stat, .cs-metrics-note,
-  .cs-sec, .cs-fig, .calc-list > li, .cs-role > div, .cs-key, .cs-bars,
-  .table-scroll, .detail-bottom-nav):not([data-seen]) { --hold: paused; }
-
 /* Whatever is held (--hold, inherited) stays at the start of its entrance.
    It overrides the play state that each animation shorthand resets. */
-:is(.vt-hold, .rv) *,
-:is(.vt-hold, .rv) *::before,
-:is(.vt-hold, .rv) *::after { animation-play-state: var(--hold, running) !important; }
+.vt-hold *,
+.vt-hold *::before,
+.vt-hold *::after { animation-play-state: var(--hold, running) !important; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Text and pictures fade in where they are, top to bottom (--in); a
