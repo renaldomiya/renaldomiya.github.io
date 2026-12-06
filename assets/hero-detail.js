@@ -241,17 +241,17 @@
   }
 
   /* ---- Intro (every load: .hero-anim on <html>) ----
-     Once the name and text have appeared (START, after the intro starts),
-     the views are drawn slowly, the way a drafter works: outlines, then
+     The views are drawn along with the name and text (from START, after
+     the intro starts), the way a drafter works: outlines, then
      centre lines, hatching and dimensions, the leader and the cutting
      plane, and last the section's label and the caption. Each piece gets
      its start (--at) and each line its length (--len); the stylesheet does
      the drawing. Pieces of one kind in a row (a dimension's two extension
      lines, its two arrowheads) start together, except leader lines, which
      follow one another; the pen then moves on by that kind's STEP. */
-  var START = 1900;                 // the name's letters, the text and the highlighter are done
-  var INTRO = { outlines: START, spread: 1500, hatch: START + 1700, notes: START + 1600, fade: 600 };
-  var STEP = { 'd-ctr': 150, 'd-ext': 90, 'd-dim': 180, 'd-arrow': 30, 'd-dot': 70, 'd-cut': 230, 'd-cut-end': 100, 'd-text': 140 };
+  var START = 450;                  // as the name's first letters rise
+  var INTRO = { outlines: START, spread: 600, hatch: START + 750, notes: START + 650, fade: 250 };
+  var STEP = { 'd-ctr': 70, 'd-ext': 45, 'd-dim': 90, 'd-arrow': 15, 'd-dot': 35, 'd-cut': 110, 'd-cut-end': 50, 'd-text': 70 };
   var KINDS = Object.keys(STEP);
 
   function drawingOrder() {
@@ -284,7 +284,7 @@
     });
     var label = sectionSvg.querySelector('.d-label'), labelAt = latest + STEP['d-text'];
     at(label, labelAt);
-    area.style.setProperty('--caption', labelAt + 200 + 'ms');
+    area.style.setProperty('--caption', labelAt + 100 + 'ms');
     frontSvg.style.setProperty('--done', labelAt + INTRO.fade + 'ms');
     return labelAt + INTRO.fade;
   }
@@ -432,8 +432,8 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { render(cur.w / 2, 1); return; }
   render(SMAX, 0);
 
-  // Wait for the intro to finish: the views are drawn after the text, and
-  // the gripper waits till the front view's timer ends, or the intro is
+  // Wait for the intro to finish: the gripper waits till the views are
+  // drawn (the front view's timer ends), or the intro is
   // skipped (index.html then removes .hero-anim).
   var html = document.documentElement;
   var waiting = html.classList.contains('hero-anim');
