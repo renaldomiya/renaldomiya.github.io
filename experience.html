@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Co-op experience of Renaldo Miya — connector design at Amphenol, accelerator lab hardware at TRIUMF, and hydroelectric construction at BC Hydro, with measured results from each role." />
+  <meta name="description" content="Co-op experience of Renaldo Miya — connector design at Amphenol, accelerator lab hardware at TRIUMF, and hydroelectric construction at BC Hydro — plus design work for UW Formula Electric." />
   <title>Experience — Renaldo Miya</title>
   <link rel="canonical" href="https://renaldomiya.com/experience.html" />
   <meta name="theme-color" content="#ffffff" />
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Renaldo Miya" />
   <meta property="og:title" content="Experience — Renaldo Miya" />
-  <meta property="og:description" content="Co-op experience of Renaldo Miya — connector design at Amphenol, accelerator lab hardware at TRIUMF, and hydroelectric construction at BC Hydro, with measured results from each role." />
+  <meta property="og:description" content="Co-op experience of Renaldo Miya — connector design at Amphenol, accelerator lab hardware at TRIUMF, and hydroelectric construction at BC Hydro — plus design work for UW Formula Electric." />
   <meta property="og:url" content="https://renaldomiya.com/experience.html" />
   <meta property="og:image" content="https://renaldomiya.com/images/share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and robotics hardware portfolio" />
+  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and hardware engineering portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,19 +52,20 @@
 
     <div class="container page-head" style="padding-top: var(--space-xl); padding-bottom: 0;">
       <h1>Experience</h1>
-      <p class="text-muted mt-sm">Internships in connector design, accelerator lab hardware, and large-scale hydroelectric construction.</p>
+      <p class="text-muted mt-sm">Internships in connector design, accelerator lab hardware, and large-scale hydroelectric construction, plus design work on a Formula Electric race car.</p>
     </div>
 
     <section class="section" aria-label="Roles, newest first">
       <div class="container exp">
 
-        <ol class="exp-list" role="list">
+        <h2 class="exp-group" id="internships">Internships</h2>
+        <ol class="exp-list" role="list" aria-labelledby="internships">
 
           <!-- Amphenol -->
           <li>
             <article class="exp-card" id="amphenol" aria-labelledby="exp-amphenol">
               <header class="exp-card__head">
-                <h2 class="exp-card__title" id="exp-amphenol">Design Engineering Intern <span class="exp-card__company">Amphenol</span></h2>
+                <h3 class="exp-card__title" id="exp-amphenol">Design Engineering Intern <span class="exp-card__company">Amphenol</span></h3>
                 <p class="exp-card__meta">
                   <span><time datetime="2026-09">Sep 2026</time> &ndash; <time datetime="2026-12">Dec 2026</time></span>
                   <span>Markham, ON</span>
@@ -90,15 +91,22 @@
 
           <!-- TRIUMF -->
           <li>
-            <article class="exp-card" id="triumf" aria-labelledby="exp-triumf">
+            <article class="exp-card exp-card--photo" id="triumf" aria-labelledby="exp-triumf">
               <header class="exp-card__head">
-                <h2 class="exp-card__title" id="exp-triumf">Mechanical Engineering Intern <span class="exp-card__company">TRIUMF</span></h2>
+                <h3 class="exp-card__title" id="exp-triumf">Mechanical Engineering Intern <span class="exp-card__company">TRIUMF</span></h3>
                 <p class="exp-card__meta">
                   <span><time datetime="2026-01">Jan 2026</time> &ndash; <time datetime="2026-04">Apr 2026</time></span>
                   <span>Vancouver, BC</span>
                 </p>
               </header>
               <p class="exp-card__context">Canada&rsquo;s national particle accelerator laboratory</p>
+              <figure class="exp-card__photo">
+                <img src="images/exp/triumf-480.webp"
+                     srcset="images/exp/triumf-480.webp 480w, images/exp/triumf-960.webp 960w"
+                     sizes="(min-width: 900px) 260px, (min-width: 641px) 200px, calc(100vw - 6rem)"
+                     width="480" height="320" loading="lazy" decoding="async"
+                     alt="A glass-fronted TRIUMF building on a rainy day, with people walking past under umbrellas" />
+              </figure>
               <ul class="cs-bullets exp-card__bullets">
                 <li>Owned the design of a wall-mounted aluminium support frame for ARIEL&rsquo;s radioactive-gas pumping manifold, from load and radiation-area requirements to fabrication-ready drawings</li>
                 <li>Iterated clamp placement in ANSYS to cut peak manifold deflection <strong>83%</strong> and peak tubing stress <strong>54%</strong>, raising the yield safety factor from <strong>1.6 to 3.4</strong>; validated against hand calcs</li>
@@ -118,15 +126,22 @@
 
           <!-- BC Hydro -->
           <li>
-            <article class="exp-card" id="bc-hydro" aria-labelledby="exp-bchydro">
+            <article class="exp-card exp-card--photo" id="bc-hydro" aria-labelledby="exp-bchydro">
               <header class="exp-card__head">
-                <h2 class="exp-card__title" id="exp-bchydro">Mechanical Engineering Intern <span class="exp-card__company">BC Hydro</span></h2>
+                <h3 class="exp-card__title" id="exp-bchydro">Mechanical Engineering Intern <span class="exp-card__company">BC Hydro</span></h3>
                 <p class="exp-card__meta">
                   <span><time datetime="2024-05">May 2024</time> &ndash; <time datetime="2024-08">Aug 2024</time></span>
                   <span>Fort St John, BC</span>
                 </p>
               </header>
               <p class="exp-card__context">Site C Clean Energy Project &mdash; hydroelectric dam and generating station</p>
+              <figure class="exp-card__photo">
+                <img src="images/exp/bchydro-480.webp"
+                     srcset="images/exp/bchydro-480.webp 480w, images/exp/bchydro-960.webp 960w"
+                     sizes="(min-width: 900px) 260px, (min-width: 641px) 200px, calc(100vw - 6rem)"
+                     width="480" height="360" loading="lazy" decoding="async"
+                     alt="Aerial view of a hydroelectric generating station under construction, with a row of large pipes running down to the powerhouse beside the river" />
+              </figure>
               <ul class="cs-bullets exp-card__bullets">
                 <li>Reviewed and redlined P&amp;IDs and mechanical layouts against applicable codes and standards, flagging constructability issues and issuing modifications adopted into the build</li>
                 <li>Conducted on-site field inspections to verify installation accuracy and code compliance, documenting discrepancies and driving corrective design changes that reduced rework</li>
@@ -136,6 +151,44 @@
                 <span class="project-card__tag">Codes &amp; Standards</span>
                 <span class="project-card__tag">Field Inspection</span>
                 <span class="project-card__tag">AutoCAD</span>
+              </p>
+            </article>
+          </li>
+
+        </ol>
+
+        <h2 class="exp-group" id="design-team">Design team</h2>
+        <ol class="exp-list" role="list" aria-labelledby="design-team">
+
+          <!-- UW Formula Electric -->
+          <li>
+            <article class="exp-card exp-card--photo" id="uw-formula-electric" aria-labelledby="exp-uwfe">
+              <header class="exp-card__head">
+                <h3 class="exp-card__title" id="exp-uwfe">Mechanical Design &amp; Composites Member <span class="exp-card__company">UW Formula Electric</span></h3>
+                <p class="exp-card__meta">
+                  <span><time datetime="2025">2025</time></span>
+                  <span>Waterloo, ON</span>
+                </p>
+              </header>
+              <p class="exp-card__context">Student design team building an electric race car</p>
+              <figure class="exp-card__photo">
+                <img src="images/exp/uwfe-480.webp"
+                     srcset="images/exp/uwfe-480.webp 480w, images/exp/uwfe-960.webp 960w"
+                     sizes="(min-width: 900px) 260px, (min-width: 641px) 200px, calc(100vw - 6rem)"
+                     width="480" height="320" loading="lazy" decoding="async"
+                     alt="Two of the team&rsquo;s yellow and black race cars on display indoors" />
+              </figure>
+              <ul class="cs-bullets exp-card__bullets">
+                <li>Designed a 3D-printed enclosure for the vehicle&rsquo;s power distribution relays in SolidWorks, cutting mass <strong>20%</strong> from the first iteration and reaching a flush fit with fixed chassis mounts and connectors in <strong>3</strong> printed iterations</li>
+                <li>Built composite parts by hand, moulding the undertray and laying up carbon fibre plating, and machined components on shop equipment</li>
+              </ul>
+              <a href="project-pdu.html" class="exp-card__project">See project: PDU Relay Enclosure &rarr;</a>
+              <p class="project-card__tags exp-card__tags">
+                <span class="project-card__tag">SolidWorks</span>
+                <span class="project-card__tag">3D Printing</span>
+                <span class="project-card__tag">Tolerance Stack-Up</span>
+                <span class="project-card__tag">Composite Layup</span>
+                <span class="project-card__tag">Machining</span>
               </p>
             </article>
           </li>

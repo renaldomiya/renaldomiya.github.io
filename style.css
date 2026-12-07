@@ -503,6 +503,7 @@ p { max-width: 65ch; }
 .hero-seeking {
   color: var(--color-text-muted);
   font-size: 1.05rem;
+  text-wrap: balance;
 }
 
 /* Headshot */
@@ -1660,6 +1661,53 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 
 .exp-card .exp-card__tags { margin-top: var(--space-md); max-width: none; }
 
+/* Internships, then the design team: small labels on the title's edge */
+.exp-group {
+  margin-bottom: var(--space-md);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.exp-list + .exp-group { margin-top: var(--space-xl); }
+
+/* A photo of the place, beside the bullets in cards that have one */
+.exp-card__photo { margin: var(--space-md) 0 0; }
+
+.exp-card__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 641px) {
+  .exp-card--photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    column-gap: var(--space-lg);
+    align-content: start;
+  }
+  .exp-card--photo > * { grid-column: 1; }
+  .exp-card--photo > .exp-card__head { grid-column: 1 / -1; }
+  .exp-card--photo > .exp-card__project { justify-self: start; }
+  .exp-card--photo > .exp-card__photo {
+    grid-column: 2;
+    grid-row: 3 / span 3;
+    align-self: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .exp-card--photo { grid-template-columns: minmax(0, 1fr) 260px; }
+}
+
 
 @media (max-width: 640px) {
   /* No rail on phones: the width goes to the text instead */
@@ -2149,16 +2197,22 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 .cs-metrics .result-stat__value { font-size: 1.35rem; }
 .cs-metrics-note { margin-bottom: var(--space-sm); color: var(--color-text-muted); font-size: 0.85rem; max-width: none; }
 
-/* Sections share one reading column, centred on the page. The divider
-   above each is a line of its own (::before) so that it can draw in; the
-   transparent border keeps its 1px of height. */
+/* Sections span the container, so their dividers run as wide as the
+   headline above; what is inside keeps to an 880px reading column that
+   starts on the same left edge as the title. The divider above each is a
+   line of its own (::before) so that it can draw in; the transparent
+   border keeps its 1px of height. */
 .cs-sec {
   position: relative;
-  max-width: 880px;
-  margin-inline: auto;
   padding-block: 2rem;
   border-top: 1px solid transparent;
 }
+
+.cs-sec > * { max-width: 880px; }
+
+/* Text beside a picture: the picture goes to the right edge, like the
+   headline's, and the text keeps its own measure */
+.cs-sec > .cs-split { max-width: none; }
 
 .cs-sec::before,
 .about-block + .about-block::before {
@@ -2238,6 +2292,19 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 .cs-fig { margin: 0; }
 .cs-fig + .cs-fig { margin-top: 2.5rem; }
 .cs-key + .cs-fig { margin-top: 2rem; }
+
+/* Baseline and optimized side by side on wide screens, so each pair
+   compares at a glance; stacked on narrower ones, where a plot needs the
+   whole width for its legend to stay readable */
+.cs-pair { display: grid; gap: 2rem; align-items: start; }
+.cs-pair > .cs-fig + .cs-fig { margin-top: 0; }
+.cs-pair + .cs-pair { margin-top: 2.5rem; }
+.cs-key + .cs-pair { margin-top: 2rem; }
+
+@media (min-width: 1024px) {
+  .cs-sec > .cs-pair { max-width: none; }
+  .cs-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); }
+}
 
 .cs-fig__media {
   display: block;
@@ -2442,9 +2509,26 @@ a.cs-fig__media:focus-visible { outline: 3px solid var(--color-accent); outline-
 }
 
 .cs-page .detail-bottom-nav {
+  display: block;
   max-width: 880px;
-  margin-inline: auto;
   padding-top: var(--space-lg);
+}
+
+/* End of a case study: the next project, all projects and contact,
+   lettered like the links on the home page */
+.cs-end .home-links {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: none;
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .cs-end .home-links { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A photo beside a short list (the PDU page's role) */
+@media (max-width: 899px) {
+  .cs-split--photo .cs-fig { max-width: 480px; }
 }
 
 @media (max-width: 899px) {

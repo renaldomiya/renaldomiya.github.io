@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://renaldomiya.com/images/share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and robotics hardware portfolio" />
+  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and hardware engineering portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -246,104 +246,110 @@
           </ul>
         </aside>
 
-        <!-- Supports -->
-        <figure class="cs-fig cs-fig--fea">
-          <a class="cs-fig__media" href="images/manifold/fea-baseline-setup-full.webp" data-lightbox>
-            <img src="images/manifold/fea-baseline-setup-1200.webp"
-                 srcset="images/manifold/fea-baseline-setup-1200.webp 1200w, images/manifold/fea-baseline-setup-full.webp 2363w"
-                 sizes="(max-width: 943px) calc(100vw - 4rem), 880px"
-                 width="1200" height="989" loading="lazy" decoding="async"
-                 alt="ANSYS setup for the baseline run. Legend: A gravity 9.8066 m/s², B KF25 angle valves 78.4 N, C KF50 angle valves 27.44 N, D KF40 3-way valve 16.66 N, E fixed support. Blue fixed-support bands sit on the two upper side pipes and the four bottom legs; the top riser has none." />
-            <span class="visually-hidden">(opens full-size image)</span>
-          </a>
-          <figcaption class="cs-fig__cap">
-            <span class="cs-badge">Baseline</span>
-            <h3 class="cs-fig__title">Loads and clamps, before</h3>
-            <p class="cs-fig__note">Arrows A&ndash;D are gravity and the valve weights. Blue bands (E) are the clamps: upper side pipes and the four bottom legs only.</p>
-          </figcaption>
-        </figure>
+        <!-- Supports: before and after -->
+        <div class="cs-pair">
+          <figure class="cs-fig cs-fig--fea">
+            <a class="cs-fig__media" href="images/manifold/fea-baseline-setup-full.webp" data-lightbox>
+              <img src="images/manifold/fea-baseline-setup-1200.webp"
+                   srcset="images/manifold/fea-baseline-setup-1200.webp 1200w, images/manifold/fea-baseline-setup-full.webp 2363w"
+                   sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
+                   width="1200" height="989" loading="lazy" decoding="async"
+                   alt="ANSYS setup for the baseline run. Legend: A gravity 9.8066 m/s², B KF25 angle valves 78.4 N, C KF50 angle valves 27.44 N, D KF40 3-way valve 16.66 N, E fixed support. Blue fixed-support bands sit on the two upper side pipes and the four bottom legs; the top riser has none." />
+              <span class="visually-hidden">(opens full-size image)</span>
+            </a>
+            <figcaption class="cs-fig__cap">
+              <span class="cs-badge">Baseline</span>
+              <h3 class="cs-fig__title">Loads and clamps, before</h3>
+              <p class="cs-fig__note">Arrows A&ndash;D are gravity and the valve weights. Blue bands (E) are the clamps: upper side pipes and the four bottom legs only.</p>
+            </figcaption>
+          </figure>
 
-        <figure class="cs-fig cs-fig--fea">
-          <a class="cs-fig__media" href="images/manifold/fea-optimized-setup-full.webp" data-lightbox>
-            <img src="images/manifold/fea-optimized-setup-1200.webp"
-                 srcset="images/manifold/fea-optimized-setup-1200.webp 1200w, images/manifold/fea-optimized-setup-full.webp 2314w"
-                 sizes="(max-width: 943px) calc(100vw - 4rem), 880px"
-                 width="1200" height="1028" loading="lazy" decoding="async"
-                 alt="ANSYS setup for the optimized run, with the same loads A to D. Fixed-support bands now also appear on the top riser and on the central horizontal header, in addition to the upper side pipes and bottom legs." />
-            <span class="visually-hidden">(opens full-size image)</span>
-          </a>
-          <figcaption class="cs-fig__cap">
-            <span class="cs-badge cs-badge--after">Optimized</span>
-            <h3 class="cs-fig__title">Loads and clamps, after: two clamps added</h3>
-            <p class="cs-fig__note">Same loads. New clamps on the top riser, where the baseline moved most, and on the central header.</p>
-          </figcaption>
-        </figure>
+          <figure class="cs-fig cs-fig--fea">
+            <a class="cs-fig__media" href="images/manifold/fea-optimized-setup-full.webp" data-lightbox>
+              <img src="images/manifold/fea-optimized-setup-1200.webp"
+                   srcset="images/manifold/fea-optimized-setup-1200.webp 1200w, images/manifold/fea-optimized-setup-full.webp 2314w"
+                   sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
+                   width="1200" height="1028" loading="lazy" decoding="async"
+                   alt="ANSYS setup for the optimized run, with the same loads A to D. Fixed-support bands now also appear on the top riser and on the central horizontal header, in addition to the upper side pipes and bottom legs." />
+              <span class="visually-hidden">(opens full-size image)</span>
+            </a>
+            <figcaption class="cs-fig__cap">
+              <span class="cs-badge cs-badge--after">Optimized</span>
+              <h3 class="cs-fig__title">Loads and clamps, after: two clamps added</h3>
+              <p class="cs-fig__note">Same loads. New clamps on the top riser, where the baseline moved most, and on the central header.</p>
+            </figcaption>
+          </figure>
+        </div>
 
-        <!-- Deflection -->
-        <figure class="cs-fig cs-fig--fea">
-          <a class="cs-fig__media" href="images/manifold/fea-baseline-deformation-full.webp" data-lightbox>
-            <img src="images/manifold/fea-baseline-deformation-1200.webp"
-                 srcset="images/manifold/fea-baseline-deformation-1200.webp 1200w, images/manifold/fea-baseline-deformation-full.webp 1926w"
-                 sizes="(max-width: 943px) calc(100vw - 4rem), 880px"
-                 width="1200" height="1205" loading="lazy" decoding="async"
-                 alt="Baseline total deformation, isometric view, legend 0 to 0.006504 m. The top riser and its elbow are red, marked Max; a long header across the middle is green to yellow; most of the lower grid is blue." />
-            <span class="visually-hidden">(opens full-size image)</span>
-          </a>
-          <figcaption class="cs-fig__cap">
-            <span class="cs-badge">Baseline</span>
-            <h3 class="cs-fig__title">Deflection before: 6.5&nbsp;mm peak at the top riser</h3>
-            <p class="cs-fig__note">The top riser carries the KF40 3-way valve and had no clamp near it, so it moved the most.</p>
-          </figcaption>
-        </figure>
+        <!-- Deflection: before and after -->
+        <div class="cs-pair">
+          <figure class="cs-fig cs-fig--fea">
+            <a class="cs-fig__media" href="images/manifold/fea-baseline-deformation-full.webp" data-lightbox>
+              <img src="images/manifold/fea-baseline-deformation-1200.webp"
+                   srcset="images/manifold/fea-baseline-deformation-1200.webp 1200w, images/manifold/fea-baseline-deformation-full.webp 1926w"
+                   sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
+                   width="1200" height="1205" loading="lazy" decoding="async"
+                   alt="Baseline total deformation, isometric view, legend 0 to 0.006504 m. The top riser and its elbow are red, marked Max; a long header across the middle is green to yellow; most of the lower grid is blue." />
+              <span class="visually-hidden">(opens full-size image)</span>
+            </a>
+            <figcaption class="cs-fig__cap">
+              <span class="cs-badge">Baseline</span>
+              <h3 class="cs-fig__title">Deflection before: 6.5&nbsp;mm peak at the top riser</h3>
+              <p class="cs-fig__note">The top riser carries the KF40 3-way valve and had no clamp near it, so it moved the most.</p>
+            </figcaption>
+          </figure>
 
-        <figure class="cs-fig cs-fig--fea">
-          <a class="cs-fig__media" href="images/manifold/fea-optimized-deformation-full.webp" data-lightbox>
-            <img src="images/manifold/fea-optimized-deformation-1200.webp"
-                 srcset="images/manifold/fea-optimized-deformation-1200.webp 1200w, images/manifold/fea-optimized-deformation-full.webp 2025w"
-                 sizes="(max-width: 943px) calc(100vw - 4rem), 880px"
-                 width="1200" height="1215" loading="lazy" decoding="async"
-                 alt="Optimized total deformation, same isometric view, legend 0 to 0.001127 m. The top riser is now blue, marked Min; the peak, marked Max, is on the lower-left branch, which shows yellow and orange." />
-            <span class="visually-hidden">(opens full-size image)</span>
-          </a>
-          <figcaption class="cs-fig__cap">
-            <span class="cs-badge cs-badge--after">Optimized</span>
-            <h3 class="cs-fig__title">Deflection after: 1.13&nbsp;mm peak, moved to the lower-left branch</h3>
-            <p class="cs-fig__note">With the riser clamped, the top barely moves. The largest remaining movement is 83% smaller.</p>
-          </figcaption>
-        </figure>
+          <figure class="cs-fig cs-fig--fea">
+            <a class="cs-fig__media" href="images/manifold/fea-optimized-deformation-full.webp" data-lightbox>
+              <img src="images/manifold/fea-optimized-deformation-1200.webp"
+                   srcset="images/manifold/fea-optimized-deformation-1200.webp 1200w, images/manifold/fea-optimized-deformation-full.webp 2025w"
+                   sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
+                   width="1200" height="1215" loading="lazy" decoding="async"
+                   alt="Optimized total deformation, same isometric view, legend 0 to 0.001127 m. The top riser is now blue, marked Min; the peak, marked Max, is on the lower-left branch, which shows yellow and orange." />
+              <span class="visually-hidden">(opens full-size image)</span>
+            </a>
+            <figcaption class="cs-fig__cap">
+              <span class="cs-badge cs-badge--after">Optimized</span>
+              <h3 class="cs-fig__title">Deflection after: 1.13&nbsp;mm peak, moved to the lower-left branch</h3>
+              <p class="cs-fig__note">With the riser clamped, the top barely moves. The largest remaining movement is 83% smaller.</p>
+            </figcaption>
+          </figure>
+        </div>
 
-        <!-- Stress -->
-        <figure class="cs-fig cs-fig--fea">
-          <a class="cs-fig__media" href="images/manifold/fea-baseline-stress-full.webp" data-lightbox>
-            <img src="images/manifold/fea-baseline-stress-1200.webp"
-                 srcset="images/manifold/fea-baseline-stress-1200.webp 1200w, images/manifold/fea-baseline-stress-full.webp 2025w"
-                 sizes="(max-width: 943px) calc(100vw - 4rem), 880px"
-                 width="1200" height="1166" loading="lazy" decoding="async"
-                 alt="Baseline von Mises stress, front view, legend 145.53 Pa to 1.071e8 Pa. Almost the whole manifold is blue; the Max flag sits where a vertical tube on the right meets the main horizontal header, with light-blue patches on the lower branches." />
-            <span class="visually-hidden">(opens full-size image)</span>
-          </a>
-          <figcaption class="cs-fig__cap">
-            <span class="cs-badge">Baseline</span>
-            <h3 class="cs-fig__title">Stress before: 107&nbsp;MPa peak at a junction on the main header</h3>
-            <p class="cs-fig__note">Most of the manifold is lightly stressed. The peak is local, where a vertical tube meets the header.</p>
-          </figcaption>
-        </figure>
+        <!-- Stress: before and after -->
+        <div class="cs-pair">
+          <figure class="cs-fig cs-fig--fea">
+            <a class="cs-fig__media" href="images/manifold/fea-baseline-stress-full.webp" data-lightbox>
+              <img src="images/manifold/fea-baseline-stress-1200.webp"
+                   srcset="images/manifold/fea-baseline-stress-1200.webp 1200w, images/manifold/fea-baseline-stress-full.webp 2025w"
+                   sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
+                   width="1200" height="1166" loading="lazy" decoding="async"
+                   alt="Baseline von Mises stress, front view, legend 145.53 Pa to 1.071e8 Pa. Almost the whole manifold is blue; the Max flag sits where a vertical tube on the right meets the main horizontal header, with light-blue patches on the lower branches." />
+              <span class="visually-hidden">(opens full-size image)</span>
+            </a>
+            <figcaption class="cs-fig__cap">
+              <span class="cs-badge">Baseline</span>
+              <h3 class="cs-fig__title">Stress before: 107&nbsp;MPa peak at a junction on the main header</h3>
+              <p class="cs-fig__note">Most of the manifold is lightly stressed. The peak is local, where a vertical tube meets the header.</p>
+            </figcaption>
+          </figure>
 
-        <figure class="cs-fig cs-fig--fea">
-          <a class="cs-fig__media" href="images/manifold/fea-optimized-stress-full.webp" data-lightbox>
-            <img src="images/manifold/fea-optimized-stress-1200.webp"
-                 srcset="images/manifold/fea-optimized-stress-1200.webp 1200w, images/manifold/fea-optimized-stress-full.webp 1982w"
-                 sizes="(max-width: 943px) calc(100vw - 4rem), 880px"
-                 width="1200" height="1248" loading="lazy" decoding="async"
-                 alt="Optimized von Mises stress, same front view, legend 145.53 Pa to 4.9569e7 Pa. The manifold is almost entirely blue; the Max flag sits on a bend in the lower-left branch above the bottom legs." />
-            <span class="visually-hidden">(opens full-size image)</span>
-          </a>
-          <figcaption class="cs-fig__cap">
-            <span class="cs-badge cs-badge--after">Optimized</span>
-            <h3 class="cs-fig__title">Stress after: 49.6&nbsp;MPa peak at a lower-left bend</h3>
-            <p class="cs-fig__note">Less than half the baseline: a safety factor of 3.4 on the 304L yield strength (170&nbsp;MPa), up from 1.6.</p>
-          </figcaption>
-        </figure>
+          <figure class="cs-fig cs-fig--fea">
+            <a class="cs-fig__media" href="images/manifold/fea-optimized-stress-full.webp" data-lightbox>
+              <img src="images/manifold/fea-optimized-stress-1200.webp"
+                   srcset="images/manifold/fea-optimized-stress-1200.webp 1200w, images/manifold/fea-optimized-stress-full.webp 1982w"
+                   sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
+                   width="1200" height="1248" loading="lazy" decoding="async"
+                   alt="Optimized von Mises stress, same front view, legend 145.53 Pa to 4.9569e7 Pa. The manifold is almost entirely blue; the Max flag sits on a bend in the lower-left branch above the bottom legs." />
+              <span class="visually-hidden">(opens full-size image)</span>
+            </a>
+            <figcaption class="cs-fig__cap">
+              <span class="cs-badge cs-badge--after">Optimized</span>
+              <h3 class="cs-fig__title">Stress after: 49.6&nbsp;MPa peak at a lower-left bend</h3>
+              <p class="cs-fig__note">Less than half the baseline: a safety factor of 3.4 on the 304L yield strength (170&nbsp;MPa), up from 1.6.</p>
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <!-- 6. THE FRAME -->
@@ -381,12 +387,13 @@
       </section>
 
 
-      <div class="detail-bottom-nav">
-        <a href="projects.html" class="back-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          Back to Projects
-        </a>
-      </div>
+      <nav class="detail-bottom-nav cs-end" aria-label="More">
+        <ul class="home-links" role="list">
+          <li><a href="project-pdu.html"><b>Next project <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">PDU Relay Enclosure</span></a></li>
+          <li><a href="projects.html"><b>All projects <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Gripper, support frame and enclosure</span></a></li>
+          <li><a href="contact.html"><b>Contact <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Seeking a Summer 2027 internship</span></a></li>
+        </ul>
+      </nav>
 
     </div>
   </main>

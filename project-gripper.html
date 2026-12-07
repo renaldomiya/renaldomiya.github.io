@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://renaldomiya.com/images/share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and robotics hardware portfolio" />
+  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and hardware engineering portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,7 +61,7 @@
           </a>
           <h1>Force-Feedback Robotic Gripper</h1>
         </div>
-        <p class="cs-lead">A two-finger gripper that closes until it feels a target grip force, not to a fixed position, so the same gripper can hold an egg or a rock without retuning. I designed the mechanism, chose the sensors and electronics, and wrote the control loop.</p>
+        <p class="cs-lead">A two-finger gripper that closes until it feels a target grip force, so the same gripper can hold an egg or a rock without retuning. I designed the mechanism, chose the sensors and electronics, and wrote the control loop.</p>
         <div class="cs-intro__bottom">
           <p class="cs-meta">Personal project &middot; Fall 2026 &ndash; present</p>
           <div class="skill-tags">
@@ -149,11 +149,11 @@
         <h2 id="cs-approach">Approach: the key design decisions</h2>
         <ol class="calc-list cs-steps" role="list">
           <li>
-            <p class="calc-step__name">Rack and pinion, not a linkage</p>
+            <p class="calc-step__name">Drive the jaws with a rack and pinion</p>
             <p class="calc-step__body">A linkage puts several pivots between the servo and the jaw, and their tolerances stack up. A rack moves exactly r&middot;&theta; for a servo angle &theta;, so jaw position is a simple, linear function of servo angle. One pinion drives two opposed racks, which keeps both jaws parallel and symmetric with a single actuator.</p>
           </li>
           <li>
-            <p class="calc-step__name">Steel guide rods, not printed slides</p>
+            <p class="calc-step__name">Run the jaws on steel rods</p>
             <p class="calc-step__body">Printed slide guides would have the jaws rubbing plastic on plastic, which slows them down and wastes servo torque as friction. Instead, both jaws ride on two &Oslash;5&nbsp;mm steel rods, 34&nbsp;mm apart. Two rods also share the load, which keeps stress in the printed jaws low.</p>
           </li>
           <li>
@@ -264,7 +264,7 @@
             </svg>
           </div>
           <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">Control loop: the measured force, not the servo angle, decides when to stop</h3>
+            <h3 class="cs-fig__title">Control loop: the jaws stop when the measured force reaches the setpoint</h3>
             <p class="cs-fig__note">The loop is written; the gain and sensor calibration happen on the built prototype.</p>
           </figcaption>
         </figure>
@@ -313,12 +313,13 @@
       </section>
 
 
-      <div class="detail-bottom-nav">
-        <a href="projects.html" class="back-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          Back to Projects
-        </a>
-      </div>
+      <nav class="detail-bottom-nav cs-end" aria-label="More">
+        <ul class="home-links" role="list">
+          <li><a href="project-manifold.html"><b>Next project <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Pumping Manifold Support Structure</span></a></li>
+          <li><a href="projects.html"><b>All projects <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Gripper, support frame and enclosure</span></a></li>
+          <li><a href="contact.html"><b>Contact <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Seeking a Summer 2027 internship</span></a></li>
+        </ul>
+      </nav>
 
     </div>
   </main>
