@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://renaldomiya.com/images/share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and robotics hardware portfolio" />
+  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and hardware engineering portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -112,7 +112,7 @@
             <p>The PDU board needs an enclosure to protect it on the car. Everything the enclosure touches was already decided: the board&rsquo;s outline, where its main connector sits, and the mounting points on the car. My job was to design a box that fits all of them at once, without adding mass the car doesn&rsquo;t need.</p>
             <h3 class="cs-h3">Constraints</h3>
             <ul class="spec-list" role="list">
-              <li><span class="spec-name">Fixed interfaces</span><span class="spec-value">Board outline, connector position and mounting points could not move; the enclosure had to fit them, not the other way round.</span></li>
+              <li><span class="spec-name">Fixed interfaces</span><span class="spec-value">Board outline, connector position and mounting points could not move, so the enclosure had to fit around them.</span></li>
               <li><span class="spec-name">Flush fit</span><span class="spec-value">The board seats fully and the connector lines up with its cut-out, with no interference.</span></li>
               <li><span class="spec-name">Light</span><span class="spec-value">Every gram counts on a race car, so no material beyond what the structure needs.</span></li>
               <li><span class="spec-name">Printable</span><span class="spec-value">FDM-printed in PETG, quick to reprint between fit checks.</span></li>
@@ -135,10 +135,24 @@
       <!-- 3. ROLE -->
       <section class="cs-sec" aria-labelledby="cs-role">
         <h2 id="cs-role">My role</h2>
-        <ul class="cs-bullets">
-          <li>Mechanical member on the firmware subteam, Fall 2025.</li>
-          <li>Owned the enclosure: requirements, parametric CAD in SolidWorks, slicing and printing, fit checks against the real board, and every revision.</li>
-        </ul>
+        <div class="cs-split cs-split--photo">
+          <ul class="cs-bullets">
+            <li>Mechanical member on the firmware subteam, Fall 2025.</li>
+            <li>Owned the enclosure: requirements, parametric CAD in SolidWorks, slicing and printing, fit checks against the real board, and every revision.</li>
+          </ul>
+          <figure class="cs-fig">
+            <div class="cs-fig__media">
+              <img src="images/exp/uwfe-480.webp"
+                   srcset="images/exp/uwfe-480.webp 480w, images/exp/uwfe-960.webp 960w"
+                   sizes="(max-width: 899px) min(calc(100vw - 4rem), 480px), 300px"
+                   width="480" height="320" loading="lazy" decoding="async"
+                   alt="Two of UW Formula Electric&rsquo;s yellow and black race cars on display indoors" />
+            </div>
+            <figcaption class="cs-fig__cap">
+              <h3 class="cs-fig__title">UW Formula Electric&rsquo;s race cars</h3>
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <!-- 4. APPROACH -->
@@ -147,7 +161,7 @@
         <ol class="calc-list cs-steps" role="list">
           <li>
             <p class="calc-step__name">Drive the CAD from the fixed interfaces</p>
-            <p class="calc-step__body">Built the enclosure as a parametric SolidWorks model, with the board outline, connector cut-out and mounting holes as the driving dimensions. A fit problem then means changing one dimension, not remodelling the part.</p>
+            <p class="calc-step__body">Built the enclosure as a parametric SolidWorks model, with the board outline, connector cut-out and mounting holes as the driving dimensions. A fit problem then takes one dimension change to fix.</p>
           </li>
           <li>
             <p class="calc-step__name">Find the stack-up the CAD didn&rsquo;t show</p>
@@ -155,7 +169,7 @@
           </li>
           <li>
             <p class="calc-step__name">Check every change against the real hardware</p>
-            <p class="calc-step__body">Each print was fit-tested with the actual PDU board and connector, not just measured. The third print seated flush with no interference.</p>
+            <p class="calc-step__body">Each print was measured, then fit-tested with the actual PDU board and connector. The third print seated flush with no interference.</p>
           </li>
           <li>
             <p class="calc-step__name">Take out what the structure doesn&rsquo;t need</p>
@@ -199,19 +213,20 @@
       <section class="cs-sec" aria-labelledby="cs-learned">
         <h2 id="cs-learned">What I took from it</h2>
         <ul class="cs-bullets">
-          <li><strong>Fits fail at the stack-up, not the nominal.</strong> Each dimension was fine on its own; the sum of small tolerances stopped the board seating. Clearances have to come from the stack-up, not the nominal sizes.</li>
+          <li><strong>Fits fail at the stack-up, not the nominal.</strong> Each dimension was fine on its own; the sum of small tolerances stopped the board seating. Clearances have to come from the stack-up.</li>
           <li><strong>Parametric models make iteration cheap.</strong> Driving the model from the interfaces meant each fix was one dimension change and a reprint.</li>
           <li><strong>Also on the team:</strong> I hand-built composite parts, moulding the undertray and laying up carbon fibre plating, and machined components on the team&rsquo;s shop equipment.</li>
         </ul>
       </section>
 
 
-      <div class="detail-bottom-nav">
-        <a href="projects.html" class="back-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          Back to Projects
-        </a>
-      </div>
+      <nav class="detail-bottom-nav cs-end" aria-label="More">
+        <ul class="home-links" role="list">
+          <li><a href="project-gripper.html"><b>Next project <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Force-Feedback Robotic Gripper</span></a></li>
+          <li><a href="projects.html"><b>All projects <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Gripper, support frame and enclosure</span></a></li>
+          <li><a href="contact.html"><b>Contact <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Seeking a Summer 2027 internship</span></a></li>
+        </ul>
+      </nav>
 
     </div>
   </main>
