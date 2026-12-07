@@ -1687,23 +1687,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   margin-bottom: var(--space-xl);
 }
 
-.contact-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0 auto var(--space-md);
-  max-width: none;
-  padding: 0.35rem 0.9rem 0.35rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--color-text);
-  box-shadow: var(--shadow-sm);
-}
-
 /* A green "available" light with a slow ring */
 .status-dot {
   position: relative;
@@ -1739,10 +1722,10 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 
 .contact-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: var(--space-lg);
   align-items: start;
-  max-width: 1000px;
+  max-width: 960px;
   margin-inline: auto;
 }
 
@@ -1842,47 +1825,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 }
 .msg-error[hidden] { display: none; }
 
-/* Topic: a row of pill-shaped choices */
-.msg-topics { border: 0; min-width: 0; }
-.msg-topics legend { margin-bottom: 0.55rem; padding: 0; }
-
-.topic-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.topic-chip { position: relative; cursor: pointer; }
-.topic-chip input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-.topic-chip span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 0.4rem 0.95rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface);
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
-}
-.topic-chip:hover span { border-color: var(--color-accent-mid); color: var(--color-text); }
-.topic-chip input:checked + span {
-  background: var(--color-accent-light);
-  border-color: var(--color-accent);
-  color: var(--color-accent-dark);
-  font-weight: 600;
-}
-.topic-chip input:focus-visible + span {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
 /* Spam trap, off-screen */
 .msg-honey {
   position: absolute;
@@ -1957,15 +1899,20 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 }
 .msg-again:hover { border-color: var(--color-accent); background: var(--color-accent-light); }
 
-/* ---- Direct details ---- */
+/* ---- Direct links: two square buttons, then availability ---- */
 .reach {
+  display: grid;
+  gap: 1rem;
+  position: sticky;
+  top: calc(var(--nav-height) + 1.5rem);
+}
+
+.reach-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  padding: 1.35rem 1.25rem 1.5rem;
-  position: sticky;
-  top: calc(var(--nav-height) + 1.5rem);
+  padding: 1.25rem;
 }
 
 .reach__title {
@@ -1974,111 +1921,56 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text-muted);
-  padding-inline: 0.5rem;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.85rem;
 }
 
-.reach-list { display: grid; gap: 0.25rem; }
-
-.reach-item {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  border-radius: var(--radius-md);
-  transition: background 0.15s;
-}
-.reach-item:hover { background: var(--color-bg); }
-
-.reach-link {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  flex: 1;
-  min-width: 0;
-  padding: 0.7rem 0.5rem;
-  border-radius: var(--radius-md);
-  color: inherit;
-}
-.reach-link:hover { text-decoration: none; color: inherit; }
-
-.reach-ico {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+.reach-btns {
   display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  background: var(--color-accent-light);
-  color: var(--color-accent);
-  transition: background 0.15s, color 0.15s;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
 }
-.reach-link:hover .reach-ico { background: var(--color-accent); color: #fff; }
 
-.reach-text { display: grid; min-width: 0; flex: 1; }
-.reach-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-.reach-value {
-  font-size: 0.95rem;
-  font-weight: 600;
+.reach-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 104px;
+  padding: 1rem 0.5rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
   color: var(--color-text);
-  overflow-wrap: anywhere;
-  line-height: 1.45;
-}
-.reach-value .nowrap { white-space: nowrap; }
-
-.reach-arrow {
-  flex-shrink: 0;
-  margin-right: 0.35rem;
-  color: #94a3b8;
-  transition: color 0.15s, transform 0.15s;
-}
-.reach-link:hover .reach-arrow { color: var(--color-accent); transform: translate(2px, -2px); }
-
-.reach-copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  flex-shrink: 0;
-  margin-right: 0.4rem;
-  min-height: 34px;
-  padding: 0.3rem 0.65rem;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s, background 0.15s;
-}
-.reach-copy:hover { color: var(--color-accent); border-color: var(--color-accent-mid); }
-.reach-copy.is-copied { color: #15803d; border-color: #86efac; background: #f0fdf4; }
-
-/* Short facts, ruled off below the links */
-.reach-facts {
-  display: grid;
-  gap: 0.9rem;
-  margin-top: 1rem;
-  padding: 1.1rem 0.5rem 0;
-  border-top: 1px dashed #cbd5e1;
-}
-.reach-facts dt {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-.reach-facts dd {
   font-size: 0.92rem;
+  font-weight: 600;
+  transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.reach-btn svg { color: var(--color-accent); transition: color 0.15s; }
+.reach-btn:hover {
+  text-decoration: none;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.reach-btn:hover svg { color: #fff; }
+
+.reach-status__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 600;
   color: var(--color-text);
-  line-height: 1.5;
+}
+.reach-status__head .status-dot { margin-top: 0.5em; }
+.reach-status__text {
+  margin-top: 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
 }
 
 @media (max-width: 860px) {
@@ -2093,7 +1985,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   .msg-form { padding-inline: 1.15rem; }
   .msg-input { font-size: 1rem; }     /* no zoom-in on focus in iOS Safari */
   .msg-submit { width: 100%; justify-content: center; }
-  .reach { padding-inline: 0.75rem; }
 }
 
 /* ============================================================
@@ -2954,7 +2845,7 @@ html.lightbox-open { overflow: hidden; }
   .project-card__body,
   .exp-card > *,
   .msg-card > *,
-  .reach > *,
+  .reach-card > *,
   .result-stat > *,
   .calc-list > li > *,
   .cs-role > div > *,
@@ -2968,7 +2859,7 @@ html.lightbox-open { overflow: hidden; }
   .project-card__body,
   .exp-card > *,
   .msg-card > *,
-  .reach > *,
+  .reach-card > *,
   .result-stat > *,
   .cs-fig__cap,
   .calc-list > li > *,
@@ -2985,7 +2876,7 @@ html.lightbox-open { overflow: hidden; }
   .project-card,
   .exp-card,
   .msg-card,
-  .reach,
+  .reach-card,
   .result-stat,
   .cs-fig__media,
   .calc-list > li,
@@ -3013,11 +2904,11 @@ html.lightbox-open { overflow: hidden; }
   .about-split--intro .bp-frame             { --in: 120ms; }
   .about-block + .about-block               { --in: 200ms; }
 
-  /* Contact: the badge, title and line, then the form and the details */
-  .contact-head > :nth-child(2)             { --in: 40ms; }
-  .contact-head > :nth-child(3)             { --in: 80ms; }
-  .msg-card                                 { --in: 120ms; }
-  .reach                                    { --in: 200ms; }
+  /* Contact: the title and line, then the form and the side cards */
+  .contact-head > :nth-child(2)             { --in: 60ms; }
+  .msg-card                                 { --in: 100ms; }
+  .reach-card:nth-child(1)                  { --in: 170ms; }
+  .reach-card:nth-child(2)                  { --in: 240ms; }
 
   /* Project pages: title, picture, text, numbers, then the sections */
   .cs-fig--hero                             { --in: 60ms; }

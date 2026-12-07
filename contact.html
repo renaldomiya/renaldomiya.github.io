@@ -54,9 +54,8 @@
       <div class="container">
 
         <header class="contact-head">
-          <p class="contact-eyebrow"><span class="status-dot" aria-hidden="true"></span>Open to Summer 2027 internships</p>
           <h1>Get in Touch</h1>
-          <p class="contact-intro">Hiring for a mechanical design or robotics hardware role, curious about one of my projects, or just want to say hi? Send a note below and it goes straight to my inbox. Prefer to reach out directly? My email, phone and LinkedIn are right here too.</p>
+          <p class="contact-intro">Hiring for a mechanical design or robotics hardware role, curious about a project, or just want to say hi? Drop me a message and it goes straight to my inbox.</p>
         </header>
 
         <div class="contact-layout">
@@ -71,24 +70,6 @@
             <form id="contact-form" class="msg-form"
                   action="https://formsubmit.co/renaldo.miya@uwaterloo.ca" method="POST">
 
-              <fieldset class="msg-topics">
-                <legend class="msg-label">What's it about?</legend>
-                <div class="topic-chips">
-                  <label class="topic-chip">
-                    <input type="radio" name="topic" value="Internship / opportunity" checked />
-                    <span>Internship or role</span>
-                  </label>
-                  <label class="topic-chip">
-                    <input type="radio" name="topic" value="Project question" />
-                    <span>A project</span>
-                  </label>
-                  <label class="topic-chip">
-                    <input type="radio" name="topic" value="Just saying hi" />
-                    <span>Just saying hi</span>
-                  </label>
-                </div>
-              </fieldset>
-
               <div class="msg-row">
                 <div class="msg-field">
                   <label class="msg-label" for="f-name">Name</label>
@@ -102,15 +83,10 @@
                 </div>
               </div>
 
-              <div class="msg-field" data-show-for="Internship / opportunity">
-                <label class="msg-label" for="f-company">Company <span class="msg-optional">optional</span></label>
-                <input class="msg-input" id="f-company" name="company" type="text" autocomplete="organization" maxlength="160" />
-              </div>
-
               <div class="msg-field">
                 <label class="msg-label" for="f-message">Message</label>
                 <textarea class="msg-input msg-textarea" id="f-message" name="message" rows="6" required maxlength="5000"
-                          placeholder="Tell me a little about the role and team, and the best way to follow up." aria-describedby="f-message-err"></textarea>
+                          placeholder="What would you like to talk about?" aria-describedby="f-message-err"></textarea>
                 <p class="msg-error" id="f-message-err" hidden></p>
               </div>
 
@@ -143,62 +119,26 @@
             </div>
           </section>
 
-          <!-- DIRECT DETAILS -->
-          <aside class="reach" aria-labelledby="reach-title">
-            <h2 id="reach-title" class="reach__title">Reach me directly</h2>
-
-            <ul class="reach-list" role="list">
-              <li class="reach-item">
-                <a class="reach-link" href="mailto:renaldo.miya@uwaterloo.ca">
-                  <span class="reach-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg></span>
-                  <span class="reach-text">
-                    <span class="reach-label">Email</span>
-                    <span class="reach-value">renaldo.miya@<wbr>uwaterloo.ca</span>
-                  </span>
+          <!-- DIRECT LINKS -->
+          <aside class="reach" aria-label="Other ways to reach me">
+            <div class="reach-card">
+              <h2 class="reach__title">Or find me here</h2>
+              <div class="reach-btns">
+                <a class="reach-btn" href="mailto:renaldo.miya@uwaterloo.ca">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+                  <span>Email</span>
                 </a>
-                <button class="reach-copy" type="button" data-copy="renaldo.miya@uwaterloo.ca" aria-label="Copy email address">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span class="reach-copy__label">Copy</span>
-                </button>
-              </li>
-
-              <li class="reach-item">
-                <a class="reach-link" href="tel:+12365916492">
-                  <span class="reach-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></span>
-                  <span class="reach-text">
-                    <span class="reach-label">Phone</span>
-                    <span class="reach-value">+1 236-591-6492</span>
-                  </span>
+                <a class="reach-btn" href="https://www.linkedin.com/in/renaldo-miya/" target="_blank" rel="noopener noreferrer">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                  <span>LinkedIn</span>
                 </a>
-              </li>
+              </div>
+            </div>
 
-              <li class="reach-item">
-                <a class="reach-link" href="https://www.linkedin.com/in/renaldo-miya/" target="_blank" rel="noopener noreferrer">
-                  <span class="reach-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></span>
-                  <span class="reach-text">
-                    <span class="reach-label">LinkedIn</span>
-                    <span class="reach-value">linkedin.com/in/<wbr><span class="nowrap">renaldo-miya</span></span>
-                  </span>
-                  <svg class="reach-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                </a>
-              </li>
-
-              <li class="reach-item">
-                <a class="reach-link" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">
-                  <span class="reach-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-8 10v-6m-3 3l3 3l3-3"/></svg></span>
-                  <span class="reach-text">
-                    <span class="reach-label">Resume</span>
-                    <span class="reach-value">Download PDF</span>
-                  </span>
-                  <svg class="reach-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                </a>
-              </li>
-            </ul>
-
-            <dl class="reach-facts">
-              <div><dt>Studying</dt><dd>Mechanical Engineering, University of Waterloo</dd></div>
-              <div><dt>Looking for</dt><dd>Summer 2027 co-op in mechanical design or robotics hardware</dd></div>
-            </dl>
+            <div class="reach-card reach-status">
+              <p class="reach-status__head"><span class="status-dot" aria-hidden="true"></span>Open to Summer 2027 internships</p>
+              <p class="reach-status__text">Mechanical design or robotics hardware. Mechanical Engineering at the University of Waterloo.</p>
+            </div>
           </aside>
 
         </div>

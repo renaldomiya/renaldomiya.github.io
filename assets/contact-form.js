@@ -29,25 +29,6 @@
   // Our own messages replace the browser's validation bubbles
   form.noValidate = true;
 
-  var PLACEHOLDERS = {
-    'Internship / opportunity': 'Tell me a little about the role and team, and the best way to follow up.',
-    'Project question': 'Which project caught your eye, and what would you like to know?',
-    'Just saying hi': 'Say hello, share an idea, or tell me what brought you here.'
-  };
-
-  // ---- Topic: swap the prompt, and show Company only for roles ----
-  function syncTopic() {
-    var topic = form.elements.topic.value;
-    if (PLACEHOLDERS[topic]) message.placeholder = PLACEHOLDERS[topic];
-    form.querySelectorAll('[data-show-for]').forEach(function (el) {
-      el.hidden = el.getAttribute('data-show-for') !== topic;
-    });
-  }
-  form.addEventListener('change', function (e) {
-    if (e.target.name === 'topic') syncTopic();
-  });
-  syncTopic();
-
   // ---- Validation ----
   var CHECKS = {
     name: function (v) { return v ? '' : 'Please add your name.'; },
@@ -84,9 +65,9 @@
   }
 
   function mailtoFallback(data) {
-    var body = data.message + '\n\n— ' + data.name + (data.company ? ', ' + data.company : '');
+    var body = data.message + '\n\n— ' + data.name;
     return 'mailto:' + TO +
-      '?subject=' + encodeURIComponent(data.topic + ' — from ' + data.name) +
+      '?subject=' + encodeURIComponent('Hello from ' + data.name) +
       '&body=' + encodeURIComponent(body);
   }
 
@@ -111,16 +92,13 @@
     var data = {
       name: form.elements.name.value.trim(),
       email: form.elements.email.value.trim(),
-      company: form.querySelector('[data-show-for]').hidden ? '' : form.elements.company.value.trim(),
-      topic: form.elements.topic.value,
       message: message.value.trim(),
       _honey: form.elements._honey.value,
       _template: 'table',
       _captcha: 'false'
     };
-    data._subject = data.topic + ' — ' + data.name + (data.company ? ' (' + data.company + ')' : '') + ' via renaldomiya.com';
+    data._subject = 'New message from ' + data.name + ' via renaldomiya.com';
     data._replyto = data.email;
-    if (!data.company) delete data.company;
 
     setBusy(true);
     fetch(ENDPOINT, {
@@ -132,7 +110,6 @@
       .then(function (json) {
         if (String(json.success) !== 'true') throw new Error(json.message || 'Send failed');
         form.reset();
-        syncTopic();
         showSent(data.name);
       })
       .catch(function () {
@@ -160,24 +137,4 @@
     history.replaceState(null, '', location.pathname);
   }
 
-  // ---- Copy the email address ----
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    var label = btn.querySelector('.reach-copy__label');
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy');
-      var done = function () {
-        label.textContent = 'Copied';
-        btn.classList.add('is-copied');
-        setTimeout(function () {
-          label.textContent = 'Copy';
-          btn.classList.remove('is-copied');
-        }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { location.href = 'mailto:' + text; });
-      } else {
-        location.href = 'mailto:' + text;
-      }
-    });
-  });
 })();
