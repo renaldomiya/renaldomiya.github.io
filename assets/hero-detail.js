@@ -473,8 +473,30 @@
     var st = stateAt(cur, phases, clock);
     render(st[0], st[1]);
   }
-  function start() { if (!raf && visible) { last = 0; raf = requestAnimationFrame(frame); } }
+  function start() { if (!raf && visible && !paused) { last = 0; raf = requestAnimationFrame(frame); } }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+  // Pause / play: the motion loops for as long as the page is open, so a
+  // small button under the caption stops it (and starts it again)
+  var paused = false;
+  var ICON = {
+    pause: '<svg viewBox="0 0 8 9" aria-hidden="true" focusable="false"><rect width="2.6" height="9"/><rect x="5.4" width="2.6" height="9"/></svg>',
+    play: '<svg viewBox="0 0 8 9" aria-hidden="true" focusable="false"><path d="M0 0L8 4.5L0 9Z"/></svg>'
+  };
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'detail-pause';
+  function label() {
+    btn.innerHTML = paused ? ICON.play + 'Play' : ICON.pause + 'Pause';
+    btn.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' the gripper animation');
+  }
+  btn.addEventListener('click', function () {
+    paused = !paused;
+    if (paused) stop(); else start();
+    label();
+  });
+  label();
+  area.appendChild(btn);
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(area);

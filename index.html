@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Renaldo Miya — mechanical engineering student at the University of Waterloo. Mechanical design and robotics hardware projects, seeking a Summer 2027 internship." />
   <title>Renaldo Miya — Mechanical Design &amp; Robotics Hardware</title>
+  <link rel="canonical" href="https://renaldomiya.com/" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <!-- Link previews (LinkedIn, iMessage, Slack...) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Renaldo Miya" />
+  <meta property="og:title" content="Renaldo Miya — Mechanical Design &amp; Robotics Hardware" />
+  <meta property="og:description" content="Renaldo Miya — mechanical engineering student at the University of Waterloo. Mechanical design and robotics hardware projects, seeking a Summer 2027 internship." />
+  <meta property="og:url" content="https://renaldomiya.com/" />
+  <meta property="og:image" content="https://renaldomiya.com/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and robotics hardware portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -53,23 +69,25 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- HEADER -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="nav-logo" href="index.html">Renaldo Miya</a>
-      <nav aria-label="Main">
+      <a class="nav-logo" href="index.html"><span class="nav-mark" aria-hidden="true">RM</span>Renaldo Miya</a>
+      <nav class="nav-main" aria-label="Main">
         <ul class="nav-links" role="list">
           <li><a href="projects.html">Projects</a></li>
           <li><a href="experience.html">Experience</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
         </ul>
       </nav>
+      <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-8 10v-6m-3 3l3 3l3-3"/></svg>Resume</a>
     </div>
   </header>
 
-  <main class="sheet-page">
+  <main id="main" class="sheet-page">
 
     <!-- The whole page is one drawing sheet: border with zone markers,
          graph-paper grid and a title block (decorative) -->
@@ -106,7 +124,11 @@
             <svg class="gdt-datum" viewBox="0 0 20 30" width="20" height="30"><path class="gdt-fill" d="M4 0 H16 L10 7 Z"/><path d="M10 7 V14"/><rect x="3" y="14" width="14" height="14"/><text x="10" y="25">A</text></svg>
             <svg class="gdt-fcf" viewBox="0 0 92 38" width="92" height="38"><path d="M30 8 H18 V33"/><path class="gdt-fill" d="M18 38 L15.6 31.5 H20.4 Z"/><rect x="30" y="0" width="62" height="16"/><path d="M46 0 V16"/><path d="M76 0 V16"/><path d="M34.5 12.5 L39 3.5"/><path d="M39.5 12.5 L44 3.5"/><text x="61" y="11.5">0.05</text><text x="84" y="11.5">A</text></svg>
           </div>
-          <img src="images/headshot.jpg" alt="Portrait of Renaldo Miya" class="hero-photo" />
+          <img src="images/headshot-400.webp"
+               srcset="images/headshot-400.webp 400w, images/headshot-800.webp 800w"
+               sizes="(max-width: 767px) min(64vw, 320px), (min-width: 1600px) and (min-height: 840px) 363px, 320px"
+               width="400" height="500" fetchpriority="high"
+               alt="Portrait of Renaldo Miya" class="hero-photo" />
         </div>
 
         <div class="hero-content">
@@ -119,7 +141,13 @@
             Seeking a <strong>Summer 2027 internship</strong> in mechanical design or robotics hardware.
           </p>
           <p class="hero-eyebrow">Mechanical Engineering <span class="hero-eyebrow__school"><span class="hero-eyebrow__sep" aria-hidden="true">&middot; </span>University of Waterloo</span></p>
-          <a href="projects.html" class="sheet-btn">View projects <span class="sheet-btn__arrow" aria-hidden="true">&rarr;</span></a>
+          <!-- One plain link to each page, with what is on it -->
+          <ul class="home-links" role="list">
+            <li><a href="projects.html"><b>Projects <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Gripper, support frame and enclosure</span></a></li>
+            <li><a href="experience.html"><b>Experience <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Amphenol, TRIUMF and BC Hydro</span></a></li>
+            <li><a href="about.html"><b>About <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Background and varsity ultimate</span></a></li>
+            <li><a href="contact.html"><b>Contact <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Email, phone and LinkedIn</span></a></li>
+          </ul>
         </div>
 
         <!-- Detail B: the gripper, drawn and animated by assets/hero-detail.js.
