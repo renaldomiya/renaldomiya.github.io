@@ -123,14 +123,20 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     })
-      .then(function (res) { return res.json().catch(function () { return {}; }); })
+      .then(function (res) {
+        return res.json().catch(function () { return { message: 'HTTP ' + res.status }; });
+      })
       .then(function (json) {
-        if (String(json.success) !== 'true') throw new Error(json.message || 'Send failed');
+        if (String(json.success) !== 'true') {
+          var err = new Error(json.message || 'Send failed');
+          err.reply = json.message;               // the service's own words
+          throw err;
+        }
         form.reset();
         syncTopic();
         showSent(data.name);
       })
-      .catch(function () {
+      .catch(function (err) {
         status.className = 'msg-status msg-status--error';
         status.innerHTML = '';
         status.appendChild(document.createTextNode('Sorry, that didn’t send. '));
@@ -139,6 +145,12 @@
         a.textContent = 'Open it in your email app instead';
         status.appendChild(a);
         status.appendChild(document.createTextNode(' — your message is already filled in.'));
+        // What the mail service said (or that it couldn't be reached), small,
+        // so a failed send can be diagnosed from the page itself
+        var why = document.createElement('small');
+        why.className = 'msg-status__why';
+        why.textContent = 'Details: ' + (err && err.reply ? err.reply : 'the mail service couldn\u2019t be reached.');
+        status.appendChild(why);
       })
       .then(function () { setBusy(false); });
   });
