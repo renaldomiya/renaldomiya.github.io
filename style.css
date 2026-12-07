@@ -1740,11 +1740,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 
 /* Header strip, ruled off like a drawing's title row */
 .msg-card__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
   padding: 1.35rem 1.75rem 1.1rem;
   border-bottom: 1px solid var(--color-border);
   background:
@@ -1753,13 +1748,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
     #fbfcfe;
 }
 .msg-card__head h2 { font-size: 1.25rem; }
-.msg-card__note {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
 
 .msg-form,
 .msg-sent { padding: 1.5rem 1.75rem 1.75rem; }
@@ -1824,6 +1812,47 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   color: #b91c1c;
 }
 .msg-error[hidden] { display: none; }
+
+/* Topic: a row of pill-shaped choices */
+.msg-topics { border: 0; min-width: 0; }
+.msg-topics legend { margin-bottom: 0.55rem; padding: 0; }
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.topic-chip { position: relative; cursor: pointer; }
+.topic-chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.topic-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.topic-chip:hover span { border-color: var(--color-accent-mid); color: var(--color-text); }
+.topic-chip input:checked + span {
+  background: var(--color-accent-light);
+  border-color: var(--color-accent);
+  color: var(--color-accent-dark);
+  font-weight: 600;
+}
+.topic-chip input:focus-visible + span {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
 
 /* Spam trap, off-screen */
 .msg-honey {
@@ -1956,6 +1985,43 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   box-shadow: var(--shadow-md);
 }
 .reach-btn:hover svg { color: #fff; }
+
+/* The address itself, for anyone who'd rather copy it */
+.reach-addr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed #cbd5e1;
+}
+.reach-addr__text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.reach-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0.25rem 0.6rem;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.reach-copy:hover { color: var(--color-accent); border-color: var(--color-accent-mid); }
+.reach-copy.is-copied { color: #15803d; border-color: #86efac; background: #f0fdf4; }
 
 .reach-status__head {
   display: flex;

@@ -64,11 +64,28 @@
           <section class="msg-card" aria-labelledby="msg-title">
             <div class="msg-card__head">
               <h2 id="msg-title">Send a message</h2>
-              <p class="msg-card__note">Replies go to the email you give</p>
             </div>
 
             <form id="contact-form" class="msg-form"
                   action="https://formsubmit.co/renaldo.miya@uwaterloo.ca" method="POST">
+
+              <fieldset class="msg-topics">
+                <legend class="msg-label">What's it about?</legend>
+                <div class="topic-chips">
+                  <label class="topic-chip">
+                    <input type="radio" name="topic" value="Internship / opportunity" checked />
+                    <span>Internship or role</span>
+                  </label>
+                  <label class="topic-chip">
+                    <input type="radio" name="topic" value="Project question" />
+                    <span>A project</span>
+                  </label>
+                  <label class="topic-chip">
+                    <input type="radio" name="topic" value="Just saying hi" />
+                    <span>Just saying hi</span>
+                  </label>
+                </div>
+              </fieldset>
 
               <div class="msg-row">
                 <div class="msg-field">
@@ -86,7 +103,7 @@
               <div class="msg-field">
                 <label class="msg-label" for="f-message">Message</label>
                 <textarea class="msg-input msg-textarea" id="f-message" name="message" rows="6" required maxlength="5000"
-                          placeholder="What would you like to talk about?" aria-describedby="f-message-err"></textarea>
+                          placeholder="Tell me a little about the role and team, and the best way to follow up." aria-describedby="f-message-err"></textarea>
                 <p class="msg-error" id="f-message-err" hidden></p>
               </div>
 
@@ -132,6 +149,13 @@
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
                   <span>LinkedIn</span>
                 </a>
+              </div>
+              <div class="reach-addr">
+                <span class="reach-addr__text">renaldo.miya@<wbr>uwaterloo.ca</span>
+                <button class="reach-copy" type="button" data-copy="renaldo.miya@uwaterloo.ca" aria-label="Copy email address">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span class="reach-copy__label">Copy</span>
+                </button>
               </div>
             </div>
 
