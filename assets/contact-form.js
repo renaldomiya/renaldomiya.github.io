@@ -1,7 +1,8 @@
 /* ============================================================
    CONTACT FORM
    Sends the message through FormSubmit (formsubmit.co), which emails it
-   to the address in the form's action. With JavaScript the page stays
+   to the address in the form's action. The address shown to visitors
+   (and used if sending fails) is the form's data-mailto. With JavaScript the page stays
    put: fields are checked first, the message is posted in the
    background, and a "sent" panel replaces the form. Without JavaScript
    the form still posts normally and comes back to ?sent=1.
@@ -17,6 +18,8 @@
 
   var TO = form.action.replace(/^.*formsubmit\.co\//, '');
   var ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
+  // The address visitors see; the form itself delivers to TO
+  var SHOWN = form.getAttribute('data-mailto') || TO;
 
   var sentPanel = document.getElementById('msg-sent');
   var sentText = document.getElementById('msg-sent-text');
@@ -82,7 +85,7 @@
 
   function mailtoFallback(data) {
     var body = data.message + '\n\n— ' + data.name;
-    return 'mailto:' + TO +
+    return 'mailto:' + SHOWN +
       '?subject=' + encodeURIComponent(data.topic + ' — from ' + data.name) +
       '&body=' + encodeURIComponent(body);
   }
