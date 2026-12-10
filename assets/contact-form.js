@@ -29,6 +29,11 @@
   var submitLabel = form.querySelector('.msg-submit__label');
   var message = form.elements.message;
 
+  // Analytics events (assets/analytics.js); nothing is sent when it is off
+  function track(name, params) {
+    if (window.rmTrack) window.rmTrack(name, params);
+  }
+
   // Our own messages replace the browser's validation bubbles
   form.noValidate = true;
 
@@ -135,11 +140,13 @@
           err.reply = json.message;               // the service's own words
           throw err;
         }
+        track('contact_form_submit', { topic: data.topic });
         form.reset();
         syncTopic();
         showSent(data.name);
       })
       .catch(function (err) {
+        track('contact_form_error', { topic: data.topic });
         status.className = 'msg-status msg-status--error';
         status.innerHTML = '';
         status.appendChild(document.createTextNode('Sorry, that didn’t send. '));
@@ -176,6 +183,7 @@
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
       var done = function () {
+        track('email_copy');
         label.textContent = 'Copied';
         btn.classList.add('is-copied');
         setTimeout(function () {
