@@ -21,7 +21,7 @@
 (function () {
   'use strict';
 
-  var GA_ID = 'G-XXXXXXXXXX';
+  var GA_ID = 'G-3MWZEVM0ZB';
 
   var HOSTS = ['renaldomiya.com', 'www.renaldomiya.com'];
 
