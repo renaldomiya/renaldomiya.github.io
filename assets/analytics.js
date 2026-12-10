@@ -17,6 +17,13 @@
 
    Other scripts send events through window.rmTrack(name, params); it
    does nothing when analytics is off.
+
+   NOT COUNTING YOUR OWN VISITS
+   Open any page with ?notrack on the end (renaldomiya.com/?notrack) and
+   that browser is no longer counted, from then on: the choice is saved
+   in the browser, so it lasts after closing the page or the browser.
+   Do it once on each browser and device you use. ?track undoes it.
+   A private window, or clearing the site's data, forgets the choice.
    ============================================================ */
 (function () {
   'use strict';
@@ -26,6 +33,26 @@
   var HOSTS = ['renaldomiya.com', 'www.renaldomiya.com'];
 
   window.rmTrack = function () {};
+
+  // ---- Opt-out switch (?notrack / ?track), saved in this browser ----
+  var OPT_OUT = 'rm-notrack';
+  var optedOut = false;
+  try {
+    var q = location.search;
+    var turnOff = /[?&]notrack\b/.test(q);
+    var turnOn = /[?&]track\b/.test(q);
+    if (turnOff) localStorage.setItem(OPT_OUT, '1');
+    if (turnOn) localStorage.removeItem(OPT_OUT);
+    optedOut = localStorage.getItem(OPT_OUT) === '1';
+    if (turnOff || turnOn) {
+      // Tidy the address bar and say what changed
+      history.replaceState(null, '', location.pathname + location.hash);
+      note(optedOut
+        ? 'Analytics off: this browser won\u2019t be counted.'
+        : 'Analytics on: this browser is counted again.');
+    }
+  } catch (e) { /* storage blocked: nothing to remember */ }
+  if (optedOut) return;
 
   if (!/^G-[A-Z0-9]+$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
   if (HOSTS.indexOf(location.hostname) === -1) return;
@@ -64,4 +91,21 @@
       window.rmTrack('email_click', { where: where(a) });
     }
   }, true);
+
+  // A small message at the bottom of the page for a few seconds
+  // (declared as a function, so it can be used above)
+  function note(text) {
+    function show() {
+      var el = document.createElement('div');
+      el.setAttribute('role', 'status');
+      el.textContent = text;
+      el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);' +
+        'z-index:9999;padding:10px 16px;border-radius:8px;background:#111;color:#fff;' +
+        'font:500 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2)';
+      document.body.appendChild(el);
+      setTimeout(function () { el.remove(); }, 4000);
+    }
+    if (document.body) show();
+    else document.addEventListener('DOMContentLoaded', show);
+  }
 })();
