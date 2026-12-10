@@ -50,6 +50,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-height) + 16px);   /* anchors clear the sticky header */
   -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;   /* short pages (e.g. Projects) keep the header in the same place as pages that scroll */
 }
 
 @media (prefers-reduced-motion: reduce) {
