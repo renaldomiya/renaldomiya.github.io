@@ -75,10 +75,10 @@
           </div>
         </div>
 
-        <figure class="cs-fig cs-fig--hero">
+        <figure class="cs-fig cs-fig--hero cs-fig--bare">
           <div class="cs-fig__media">
-            <img src="images/hybrid/hybrid-hero-944.webp"
-                 srcset="images/hybrid/hybrid-hero-600.webp 600w, images/hybrid/hybrid-hero-944.webp 944w"
+            <img src="images/hybrid/hybrid-hero-cut-944.webp"
+                 srcset="images/hybrid/hybrid-hero-cut-600.webp 600w, images/hybrid/hybrid-hero-cut-944.webp 944w"
                  sizes="(max-width: 899px) calc(100vw - 4rem), 560px"
                  width="944" height="386" fetchpriority="high"
                  alt="CAD render of the hybrid plug latched into a panel-mount receptacle: two LC fibre connectors with orange fibres on top, a dark moulded body below with two power wires, and a light grey cap over the LCs." />
@@ -125,7 +125,8 @@
       <!-- 3. DESIGN -->
       <section class="cs-sec" aria-labelledby="cs-design">
         <h2 id="cs-design">The design</h2>
-        <div class="cs-prose">
+        <div class="hc-row">
+          <div class="cs-prose">
           <p>Two moulded parts and a few purchased ones make the plug.</p>
           <ul class="cs-bullets">
             <li><strong>Body.</strong> I merged the power plug into the moulded body, so the keyed power nose and the cradles that locate both LC connectors mould as one part. The key lets it mate only one way.</li>
@@ -134,18 +135,19 @@
             <li><strong>Assembly, no fasteners.</strong> Power terminals push into the body from the rear, the LCs drop into their cradles, and the cap snaps on.</li>
           </ul>
         </div>
-        <figure class="cs-fig cs-fig--wide hc-fig">
-          <div class="cs-fig__media">
-            <img src="images/hybrid/hybrid-exploded-955.webp"
-                 srcset="images/hybrid/hybrid-exploded-600.webp 600w, images/hybrid/hybrid-exploded-955.webp 955w"
-                 sizes="(max-width: 623px) calc(100vw - 4rem), 560px"
-                 width="955" height="495" loading="lazy" decoding="async"
-                 alt="Exploded CAD render: the light grey cap lifted above the dark moulded body, which has the keyed power nose at its front, with two crimped power terminals and their wires behind it." />
-          </div>
-          <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">The two moulded parts: cap above, body with the power nose below</h3>
-          </figcaption>
-        </figure>
+          <figure class="cs-fig cs-fig--bare hc-row__fig">
+            <div class="cs-fig__media">
+              <img src="images/hybrid/hybrid-exploded-cut-955.webp"
+                   srcset="images/hybrid/hybrid-exploded-cut-600.webp 600w, images/hybrid/hybrid-exploded-cut-955.webp 955w"
+                   sizes="(max-width: 899px) calc(100vw - 4rem), 460px"
+                   width="955" height="495" loading="lazy" decoding="async"
+                   alt="Exploded CAD render: the light grey cap lifted above the dark moulded body, which has the keyed power nose at its front, with two crimped power terminals and their wires behind it." />
+            </div>
+            <figcaption class="cs-fig__cap">
+              <p class="cs-fig__note">Cap above, body with the moulded-in power nose below, terminals behind.</p>
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <!-- 4. TARGETS -->
@@ -170,22 +172,45 @@
 
       <!-- 5. SNAP-FIT FEA -->
       <section class="cs-sec" aria-labelledby="cs-fea">
-        <h2 id="cs-fea">Snap-fit FEA</h2>
-        <div class="cs-split hc-split">
-          <ul class="cs-bullets">
-            <li>SolidWorks FEA on the cap&rsquo;s snap hook at full deflection gives the 2.1% peak strain going on and ~25&nbsp;N push-on, cross-checked by hand calculations.</li>
-            <li>Retention is taken at first yield (~12&nbsp;N per hook), the cautious limit: a hook that has yielded no longer holds reliably.</li>
-            <li>Back-angled hook faces lock the cap, so a 30&deg; lead-in would halve push-on to ~13&nbsp;N with no loss of retention.</li>
-          </ul>
-          <figure class="cs-fig hc-fea">
+        <h2 id="cs-fea">Snap-fit FEA: the cap holds about 24&nbsp;N</h2>
+        <div class="hc-fea-row">
+          <figure class="cs-fig hc-fea-fig">
             <div class="cs-fig__media">
-              <img src="images/hybrid/hybrid-fea-hook-370.webp" width="370" height="540" loading="lazy" decoding="async"
-                   alt="SolidWorks FEA stress plot of one cap hook: a T-shaped slice of the cap wall fixed along its top edge, coloured blue to red, with the highest stress where the hook joins its arm." />
+              <svg class="hc-diagram hc-fea-svg" viewBox="0 0 640 520" role="img" aria-labelledby="hc-fea-title">
+                <title id="hc-fea-title">SolidWorks FEA stress plot of one cap hook: a T-shaped slice of the cap wall, held fixed along its top edge, with a 10 N pull on the hook. Colour runs from blue (low stress) to red (high); the highest stress is where the hook joins its arm.</title>
+                <image href="images/hybrid/hybrid-fea-hook-cut-369.webp" x="10" y="10" width="339" height="496" />
+                <defs><linearGradient id="hc-stress" x1="0" x2="1"><stop offset="0" stop-color="#0016ff"/><stop offset=".3" stop-color="#00e5ff"/><stop offset=".5" stop-color="#00e600"/><stop offset=".75" stop-color="#ffee00"/><stop offset="1" stop-color="#ff1a00"/></linearGradient></defs>
+                <g font-size="15" fill="#1e293b">
+                  <text x="384" y="36" font-weight="700" font-size="14">Stress</text>
+                  <rect x="384" y="46" width="230" height="16" fill="url(#hc-stress)"/>
+                  <text x="384" y="82" font-size="13" fill="#475569">Low</text>
+                  <text x="614" y="82" font-size="13" fill="#475569" text-anchor="end">High</text>
+                </g>
+                <g class="hc-callouts" font-size="18" fill="#1e293b">
+                  <polyline points="157,97 376,145" /><circle cx="157" cy="97" r="5.5" />
+                <text x="384" y="150"><tspan x="384" dy="0">Cap wall, held fixed</tspan></text>
+                  <polyline points="272,405 376,367" /><circle cx="272" cy="405" r="5.5" />
+                <text x="384" y="372"><tspan x="384" dy="0">10 N pull on one hook</tspan></text>
+                  <polyline points="217,435 376,435" /><circle cx="217" cy="435" r="5.5" />
+                <text x="384" y="440"><tspan x="384" dy="0">Highest stress: where</tspan><tspan x="384" dy="22">the hook joins its arm</tspan></text>
+                </g>
+              </svg>
             </div>
-            <figcaption class="cs-fig__cap">
-              <p class="cs-fig__note">One hook, cap wall held fixed. Stress peaks where the hook joins its arm.</p>
-            </figcaption>
           </figure>
+          <div class="hc-fea-text">
+            <div class="hc-bigstat">
+              <p class="hc-bigstat__value">&asymp;&nbsp;24&nbsp;N <span>about 2.4&nbsp;kg (5&nbsp;lb) of pull</span></p>
+              <p class="hc-bigstat__label">What the cap holds before its two hooks start to deform (about 12&nbsp;N per hook)</p>
+            </div>
+            <h3 class="cs-h3">What it means</h3>
+            <ul class="cs-bullets">
+              <li>The two hooks lock the cap onto the body, and their back-angled faces stop it sliding off.</li>
+              <li>24&nbsp;N is a cautious figure: it&rsquo;s where the plastic first starts to give, not where it breaks.</li>
+              <li>Going on, peak strain is 2.1% with ~25&nbsp;N push-on. A 30&deg; lead-in would halve that to ~13&nbsp;N with no loss of hold.</li>
+            </ul>
+            <h3 class="cs-h3">How I found it</h3>
+            <p class="hc-fea-how">SolidWorks FEA: one hook pulled with 10&nbsp;N, then scaled up to the plastic&rsquo;s strength limit, and cross-checked by hand calculations.</p>
+          </div>
         </div>
       </section>
 
@@ -255,7 +280,7 @@
       <nav class="detail-bottom-nav cs-end" aria-label="More">
         <ul class="home-links" role="list">
           <li><a href="project-manifold.html"><b>Next project <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Pumping Manifold Support Structure</span></a></li>
-          <li><a href="projects.html"><b>All projects <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Gripper, connector, support frame and enclosure</span></a></li>
+          <li><a href="projects.html"><b>All projects <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Robotic gripper, connector design, support frame and enclosure</span></a></li>
           <li><a href="contact.html"><b>Contact <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Seeking a Summer 2027 internship</span></a></li>
         </ul>
       </nav>
