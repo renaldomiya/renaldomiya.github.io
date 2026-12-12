@@ -2630,6 +2630,8 @@ a.cs-fig__media:focus-visible { outline: 3px solid var(--color-accent); outline-
    parts fill the width and the labels become numbered pins and a key.
    ============================================================ */
 .xv { position: relative; }
+/* The parts sit straight on the page: no card behind them */
+.cs-fig__media.xv { background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
 .xv__canvas { position: relative; container: xv / inline-size; }
 .xv__stage { position: relative; width: 100%; container-type: inline-size; transform-origin: 0 0; }
 .xv-js .xv__stage { transform: var(--zoom, none); }   /* starts close in on the assembly */
@@ -2661,7 +2663,7 @@ a.cs-fig__media:focus-visible { outline: 3px solid var(--color-accent); outline-
   pointer-events: none;
 }
 .xv__leaders polyline { fill: none; stroke: var(--color-text); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-.xv__leaders circle { fill: #fff; stroke: var(--color-text); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+.xv__leaders circle { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
 
 .xv__labels { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .xv__label {
@@ -2708,6 +2710,59 @@ a.cs-fig__media:focus-visible { outline: 3px solid var(--color-accent); outline-
 .xv__replay:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 .xv__replay[hidden] { display: none; }
 .xv__replay svg { width: 14px; height: 14px; }
+
+/* Pinned while the scroll takes it apart (wide screens; set by the script) */
+.xv-scrub .xv {
+  position: sticky;
+  top: calc(var(--nav-height) + 0.75rem);
+  max-width: calc((100vh - var(--nav-height) - 5.5rem) * 2134 / 1855);
+  margin-inline: auto;
+}
+.xv-spacer { height: 140vh; }
+
+/* Scrub bar and hint */
+.xv__bar {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 420px;
+  margin: 0.5rem auto 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.xv-js .xv__bar { display: flex; }
+.xv__bar { position: relative; padding-inline: 1rem; }
+.xv__slider { flex: 1; accent-color: var(--color-accent); cursor: pointer; }
+.xv__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 3.25rem;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-nav-bg);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  animation: xv-nudge 1.6s ease-in-out infinite;
+}
+.xv__hint:empty, .xv.is-started .xv__hint { opacity: 0; animation: none; }
+@keyframes xv-nudge { 50% { transform: translate(-50%, 4px); } }
+
+/* Point at a label to pick out its part */
+.xv-js .xv.is-done .xv__label { pointer-events: auto; cursor: default; border-radius: 4px; }
+.xv__label:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.xv__label.is-hl strong { color: var(--color-accent); }
+.xv__stage .xv__part { transition: filter 0.25s; }
+.xv.is-focus .xv__part:not(.is-hl) { filter: grayscale(1) opacity(0.22); }
+.xv.is-focus .xv__part.is-hl { filter: drop-shadow(0 6px 14px rgba(29, 78, 216, 0.35)); }
 
 @container xv (max-width: 559px) {
   /* Crop the label columns away, keeping 40 px either side of the parts
@@ -3410,3 +3465,4 @@ html.lightbox-open { overflow: hidden; }
 .hc-stack__rule { margin: var(--space-sm) 0 0; text-align: center; font-weight: 700; font-size: 0.9rem; color: var(--color-text); max-width: none; }
 .hc-fea .cs-fig__media { padding: var(--space-sm); }
 .hc-after-table { margin-top: var(--space-md); margin-bottom: 0; }
+@media (max-width: 480px) { .xv__bar { gap: 0.5rem; font-size: 0.62rem; } }
