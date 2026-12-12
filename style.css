@@ -828,7 +828,13 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
    photo for its height dimension */
 @media (min-width: 1200px) {
   .hero .hero-inner { max-width: 1440px; padding-inline: 48px; gap: 48px; }
-  .hero-photo-wrap { margin-left: 44px; }
+  /* margin-right: room for datum A, which sits right of the photo */
+  .hero-photo-wrap { margin-left: 44px; margin-right: 28px; }
+}
+/* Short laptops: tighter columns pay for that room, so the sheet still
+   fits one screen */
+@media (min-width: 1200px) and (max-height: 760px) {
+  .hero .hero-inner { gap: 32px; }
 }
 /* Large screens: everything a size up */
 @media (min-width: 1600px) and (min-height: 840px) {
