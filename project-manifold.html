@@ -182,7 +182,7 @@
           </li>
           <li>
             <p class="calc-step__name">Build the frame around the clamps, then check it</p>
-            <p class="calc-step__body">An anodized 6063 aluminum frame, with steel Unistrut posts (standard slotted channel that bolts together with off-the-shelf fittings) placed exactly at the final clamp positions. I then ran FEA on the frame itself and sized it so the clamp points barely move, which is the rigid-support assumption the manifold model relies on.</p>
+            <p class="calc-step__body">An anodized 6063 aluminum frame, with steel Unistrut posts (standard slotted channel that bolts together with off-the-shelf fittings) under the upper clamps and one shared rail carrying the four bottom-leg clamps, all at the final clamp positions. I then ran FEA on the frame itself and sized it so the clamp points barely move, which is the rigid-support assumption the manifold model relies on.</p>
           </li>
         </ol>
       </section>
@@ -374,8 +374,8 @@
           </li>
           <li class="mf-path__step">
             <span class="mf-path__n" aria-hidden="true">3</span>
-            <p class="mf-path__name">Unistrut posts</p>
-            <p class="mf-path__what">Steel slotted channel under the clamps</p>
+            <p class="mf-path__name">Unistrut posts and leg rail</p>
+            <p class="mf-path__what">Steel slotted channel under the upper clamps; one rail under the four leg clamps</p>
             <p class="mf-path__why">A short, direct path from each clamp into the frame</p>
           </li>
           <li class="mf-path__step">
@@ -401,10 +401,10 @@
                  srcset="images/manifold/manifold-frame-800.webp 800w, images/manifold/manifold-frame-1242.webp 1242w"
                  sizes="(max-width: 943px) calc(100vw - 4rem), 880px"
                  width="1242" height="833" loading="lazy" decoding="async"
-                 alt="CAD render of the support frame on its own: a rectangular frame of aluminum extrusion with a centre cross-member, triangular gusset plates at the joints, flat plates at the corners, upright slotted steel posts carrying pipe clamps, and a row of four small clamps along one long side." />
+                 alt="CAD render of the support frame on its own: a rectangular frame of aluminum extrusion with a centre cross-member, triangular gusset plates at the joints, flat plates at the corners, upright slotted steel posts carrying pipe clamps, and a rail along one long side carrying a row of four small clamps." />
           </div>
           <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">Support frame: Unistrut posts at the FEA clamp locations</h3>
+            <h3 class="cs-fig__title">Support frame: Unistrut posts and a leg rail at the FEA clamp locations</h3>
             <p class="cs-fig__note">Numbers match the load path above.</p>
           </figcaption>
         </figure>
