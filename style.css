@@ -2711,7 +2711,7 @@ a.cs-fig__media:focus-visible { outline: 3px solid var(--color-accent); outline-
   pointer-events: none;
 }
 .xv__stage .xv__part--pre { opacity: 0; }       /* stand-ins for the first part of a move */
-.xv-js .xv__stage .xv__part { transform: none; }
+.xv-js .xv__stage .xv__part { transform: none; will-change: transform; backface-visibility: hidden; }
 .xv-js .xv__stage .xv__part--pre { opacity: 1; }
 .xv-js .xv__stage .xv__part--post { opacity: 0; }
 

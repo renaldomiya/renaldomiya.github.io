@@ -104,9 +104,11 @@
       progress = Math.max(0, Math.min(1, p));
       var t = progress * duration;
       anims.forEach(function (a) { a.currentTime = t; });
-      slider.value = Math.round(progress * 1000);
-      root.classList.toggle('is-done', progress >= 0.985);
-      root.classList.toggle('is-started', progress > 0.02);
+      var v = Math.round(progress * 1000);
+      if (Number(slider.value) !== v) slider.value = v;
+      var done = progress >= 0.985, started = progress > 0.02;
+      if (done !== root.classList.contains('is-done')) root.classList.toggle('is-done', done);
+      if (started !== root.classList.contains('is-started')) root.classList.toggle('is-started', started);
     }
 
     /* ---- Pick out a part from its label ---- */
@@ -149,13 +151,22 @@
       var r = track.getBoundingClientRect();
       return { start: window.scrollY + r.top - top, travel: Math.max(1, spacer.offsetHeight * DWELL) };
     }
+    // The scroll sets a target; each frame the parts glide part of the way
+    // to it (about 100 ms to settle), so a mouse wheel's coarse steps turn
+    // into one smooth motion instead of jumps.
+    var target = 0, last = 0;
+    function follow(now) {
+      var dt = Math.min(64, now - (last || now));
+      last = now;
+      var d = target - progress;
+      if (Math.abs(d) < 0.0008) { render(target); raf = 0; last = 0; return; }
+      render(progress + d * (1 - Math.exp(-dt / 100)));
+      raf = requestAnimationFrame(follow);
+    }
     function onScroll() {
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = 0;
-        var s = scrubRange();
-        render((window.scrollY - s.start) / s.travel);
-      });
+      var s = scrubRange();
+      target = Math.max(0, Math.min(1, (window.scrollY - s.start) / s.travel));
+      if (!raf) raf = requestAnimationFrame(follow);
     }
 
     /* ---- Narrow screens: it plays once in view ---- */
@@ -175,6 +186,7 @@
     function mode() {
       if (playing) { cancelAnimationFrame(playing); playing = null; }
       if (io) { io.disconnect(); io = null; }
+      if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       if (WIDE.matches) {
@@ -186,7 +198,9 @@
         if (replay) replay.hidden = true;
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll);
-        onScroll();
+        var s0 = scrubRange();
+        render((window.scrollY - s0.start) / s0.travel);
+        target = progress;
       } else {
         figure.classList.remove('xv-scrub');
         if (track.parentNode) {
@@ -214,6 +228,8 @@
         var s = scrubRange();
         window.scrollTo(0, s.start + p * s.travel);
       }
+      if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
+      target = p;
       render(p);
     });
     if (replay) replay.addEventListener('click', function () { render(0); play(0); });
