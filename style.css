@@ -3398,3 +3398,7 @@ html.lightbox-open { overflow: hidden; }
   *::before,
   *::after { animation-delay: -60s !important; }
 }
+
+/* Hybrid connector page: schematic hero and the note under its target table */
+.hc-diagram { display: block; width: 100%; height: auto; font-family: inherit; }
+.hc-after-table { margin-top: var(--space-md); margin-bottom: 0; }
