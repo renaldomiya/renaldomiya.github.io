@@ -73,6 +73,9 @@ img { display: block; max-width: 100%; height: auto; }
 
 a { color: var(--color-accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links inside running text are underlined, so they don't rely on colour alone (WCAG 1.4.1) */
+main p a:not([class]), main td a:not([class]) { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+
 
 ul, ol { list-style: none; }
 
@@ -2644,6 +2647,8 @@ a.cs-fig__media:focus-visible { outline: 3px solid var(--color-accent); outline-
 .xv { position: relative; }
 /* The parts sit straight on the page: no card behind them */
 .cs-fig__media.xv { background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+/* The zoomed-in start overhangs the column on phones; clip it sideways so the page doesn't scroll */
+.cs-fig__media.xv { overflow-x: clip; }
 .xv__canvas { position: relative; container: xv / inline-size; }
 .xv__stage { position: relative; width: 100%; container-type: inline-size; transform-origin: 0 0; }
 .xv-js .xv__stage { transform: var(--zoom, none); }   /* starts close in on the assembly */
