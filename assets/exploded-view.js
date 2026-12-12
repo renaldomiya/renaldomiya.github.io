@@ -7,10 +7,14 @@
    order mid-move is two images, one above and one below its neighbour).
 
    Without JavaScript, or with reduced motion, the CSS draws the finished
-   exploded view with its labels. Otherwise this script shows the assembly,
-   takes it apart once the figure scrolls into view (pulling back from a
-   close view of the assembly, set by --zoom on the stage), then brings in
-   the labels. "Replay" runs it again.
+   exploded view with its labels. Otherwise the view starts close in on the
+   assembled gripper and:
+   - on wide screens, the figure holds still while the page scrolls past
+     it, and the scroll takes the gripper apart (scroll back to put it
+     together again);
+   - on narrow screens, it comes apart once it scrolls into view.
+   A slider under it scrubs the same motion either way. Once apart, the
+   labels come in; pointing at (or focusing) a label picks out its part.
 
    Load it with a plain <script> in the <head>, so the assembled view is
    what is first drawn. */
@@ -22,6 +26,14 @@
   document.documentElement.classList.add('xv-js');
 
   var EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
+  var WIDE = window.matchMedia('(min-width: 900px) and (min-height: 620px)');
+
+  // Which images belong to each numbered label (by file name)
+  var GROUPS = {
+    1: /\/fsr-/, 2: /\/jaw-/, 3: /\/rod-/, 4: /\/rack-/, 5: /\/housing-/,
+    6: /\/servo/, 7: /screws-/, 8: /\/cover-/, 9: /\/pad-/, 10: /\/pinion/,
+    11: /\/back-housing-/
+  };
 
   function shift(p) { return 'translate(' + p[1] + 'cqw, ' + p[2] + 'cqw)'; }
 
@@ -44,10 +56,13 @@
 
   function setup(root) {
     var duration = Number(root.getAttribute('data-duration')) || 3600;
+    var figure = root.closest('figure') || root.parentNode;
     var replay = root.querySelector('[data-xv-replay]');
+    var stage = root.querySelector('.xv__stage');
+    var parts = Array.prototype.slice.call(root.querySelectorAll('.xv__part'));
     var anims = [];
 
-    Array.prototype.forEach.call(root.querySelectorAll('.xv__part'), function (img) {
+    parts.forEach(function (img) {
       var k = JSON.parse(img.getAttribute('data-k'));
       var opts = { duration: duration, fill: 'both' };
       anims.push(img.animate(moveFrames(k), opts));
@@ -58,7 +73,6 @@
       }
     });
     // Start close in on the assembly, then pull back as it comes apart
-    var stage = root.querySelector('.xv__stage');
     var zoom = getComputedStyle(stage).getPropertyValue('--zoom').trim();
     if (zoom) {
       anims.push(stage.animate([
@@ -68,33 +82,145 @@
         { offset: 1, transform: 'none' }
       ], { duration: duration, fill: 'both' }));
     }
-    anims.forEach(function (a) { a.pause(); });
+    anims.forEach(function (a) { a.pause(); a.currentTime = 0; });
 
-    var running = false;
-    function play() {
-      root.classList.remove('is-done');
-      running = true;
-      anims.forEach(function (a) { a.currentTime = 0; a.play(); });
-      anims[0].finished.then(function () {
-        running = false;
-        root.classList.add('is-done');
-      }, function () {});
+    /* ---- Controls: a hint and a slider under the stage ---- */
+    var bar = document.createElement('div');
+    bar.className = 'xv__bar';
+    bar.innerHTML =
+      '<span class="xv__end" aria-hidden="true">Assembled</span>' +
+      '<input class="xv__slider" type="range" min="0" max="1000" step="1" value="0" aria-label="Take the gripper apart: assembled to exploded" />' +
+      '<span class="xv__end" aria-hidden="true">Exploded</span>';
+    var key = root.querySelector('.xv__labels');
+    if (key) key.parentNode.insertBefore(bar, key); else root.appendChild(bar);
+    var slider = bar.querySelector('input');
+    var hint = document.createElement('p');
+    hint.className = 'xv__hint';
+    hint.setAttribute('aria-hidden', 'true');
+    root.appendChild(hint);
+
+    var progress = 0;
+    function render(p) {
+      progress = Math.max(0, Math.min(1, p));
+      var t = progress * duration;
+      anims.forEach(function (a) { a.currentTime = t; });
+      slider.value = Math.round(progress * 1000);
+      root.classList.toggle('is-done', progress >= 0.985);
+      root.classList.toggle('is-started', progress > 0.02);
     }
 
-    if (replay) {
-      replay.hidden = false;
-      replay.addEventListener('click', function () { if (!running) play(); });
+    /* ---- Pick out a part from its label ---- */
+    var labels = root.querySelectorAll('.xv__label');
+    Array.prototype.forEach.call(labels, function (li) {
+      var i = Number(getComputedStyle(li).getPropertyValue('--i'));
+      var re = GROUPS[i];
+      if (!re) return;
+      var mine = parts.filter(function (img) { return re.test(img.getAttribute('src')); });
+      li.tabIndex = 0;
+      function on() {
+        if (!root.classList.contains('is-done')) return;
+        mine.forEach(function (img) { img.classList.add('is-hl'); });
+        li.classList.add('is-hl');
+        root.classList.add('is-focus');
+      }
+      function off() {
+        mine.forEach(function (img) { img.classList.remove('is-hl'); });
+        li.classList.remove('is-hl');
+        root.classList.remove('is-focus');
+      }
+      li.addEventListener('pointerenter', on);
+      li.addEventListener('pointerleave', off);
+      li.addEventListener('focus', on);
+      li.addEventListener('blur', off);
+    });
+
+    /* ---- Wide screens: the scroll drives it ---- */
+    var raf = 0;
+    // While the figure is pinned, the page scrolls through this spacer.
+    // The track holds both, so the figure lets go when the spacer ends.
+    var track = document.createElement('div');
+    track.className = 'xv-track';
+    var spacer = document.createElement('div');
+    spacer.className = 'xv-spacer';
+    spacer.setAttribute('aria-hidden', 'true');
+    var DWELL = 0.82;   // the last stretch of scroll holds the finished view
+    function scrubRange() {
+      var top = parseFloat(getComputedStyle(root).top) || 0;
+      var r = track.getBoundingClientRect();
+      return { start: window.scrollY + r.top - top, travel: Math.max(1, spacer.offsetHeight * DWELL) };
+    }
+    function onScroll() {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        var s = scrubRange();
+        render((window.scrollY - s.start) / s.travel);
+      });
     }
 
-    if (!('IntersectionObserver' in window)) { play(); return; }
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      io.disconnect();
-      setTimeout(play, 250);
-    }, { threshold: 0.45 });
-    // Watch the figure's frame: the stage itself is drawn larger than it
-    // shows (zoomed in, and cropped on narrow screens)
-    io.observe(root);
+    /* ---- Narrow screens: it plays once in view ---- */
+    var playing = null;
+    function play(from) {
+      if (playing) cancelAnimationFrame(playing);
+      var t0 = performance.now();
+      var p0 = from || 0;
+      var len = duration * (1 - p0);
+      (function step(now) {
+        render(p0 + (1 - p0) * Math.min(1, (now - t0) / len));
+        playing = progress < 1 ? requestAnimationFrame(step) : null;
+      })(t0);
+    }
+    var io = null;
+
+    function mode() {
+      if (playing) { cancelAnimationFrame(playing); playing = null; }
+      if (io) { io.disconnect(); io = null; }
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (WIDE.matches) {
+        figure.classList.add('xv-scrub');
+        root.parentNode.insertBefore(track, root);
+        track.appendChild(root);
+        track.appendChild(spacer);
+        hint.textContent = 'Scroll to take it apart';
+        if (replay) replay.hidden = true;
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        onScroll();
+      } else {
+        figure.classList.remove('xv-scrub');
+        if (track.parentNode) {
+          track.parentNode.insertBefore(root, track);
+          track.parentNode.removeChild(track);
+        }
+        hint.textContent = '';
+        if (replay) replay.hidden = false;
+        render(progress);
+        if (progress === 0 && 'IntersectionObserver' in window) {
+          io = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            io.disconnect(); io = null;
+            setTimeout(play, 300);
+          }, { threshold: 0.45 });
+          io.observe(root);
+        } else if (progress === 0) play();
+      }
+    }
+
+    slider.addEventListener('input', function () {
+      var p = slider.value / 1000;
+      if (playing) { cancelAnimationFrame(playing); playing = null; }
+      if (figure.classList.contains('xv-scrub')) {
+        var s = scrubRange();
+        window.scrollTo(0, s.start + p * s.travel);
+      }
+      render(p);
+    });
+    if (replay) replay.addEventListener('click', function () { render(0); play(0); });
+
+    if (WIDE.addEventListener) WIDE.addEventListener('change', mode);
+    else if (WIDE.addListener) WIDE.addListener(mode);
+    mode();
   }
 
   function init() {
