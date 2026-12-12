@@ -3401,6 +3401,12 @@ html.lightbox-open { overflow: hidden; }
 
 /* Hybrid connector page: figures and the note under its target table */
 .hc-fig { margin-top: var(--space-lg); max-width: 560px; }
-.hc-fea { max-width: 220px; margin-top: var(--space-md); }
+.hc-fea { max-width: 220px; }
+.hc-split { grid-template-columns: minmax(0, 1fr) 220px; }
+@media (max-width: 899px) { .hc-split { grid-template-columns: 1fr; } }
+.hc-diagram { display: block; width: 100%; height: auto; font-family: inherit; }
+.hc-stack .cs-fig__media { padding: var(--space-md); }
+.hc-stack__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-md); }
+.hc-stack__rule { margin: var(--space-sm) 0 0; text-align: center; font-weight: 700; font-size: 0.9rem; color: var(--color-text); max-width: none; }
 .hc-fea .cs-fig__media { padding: var(--space-sm); }
 .hc-after-table { margin-top: var(--space-md); margin-bottom: 0; }
