@@ -12,6 +12,7 @@
 
   var stage = dialog.querySelector('.lightbox__stage');
   var img = stage.appendChild(document.createElement('img'));
+  img.alt = '';
   var title = dialog.querySelector('.lightbox__title');
   var zoomBtn = dialog.querySelector('[data-lightbox-zoom]');
   var closeBtn = dialog.querySelector('[data-lightbox-close]');
