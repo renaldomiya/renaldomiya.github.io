@@ -604,6 +604,9 @@ p { max-width: 65ch; }
 .bp-ext--left  { left: 0; }
 .bp-ext--right { left: calc(100% - 1px); }
 
+/* Home photo: the centre line stops short of the width dimension's box */
+.hero .bp > .bp-cl { height: calc(100% + 44px); }
+
 /* Extension line off the bottom edge to the right, carrying datum A */
 .bp > .bp-ext--datum { left: calc(100% + 4px); top: calc(100% - 1px); width: 24px; height: 1px; transform-origin: left; --bp-from: scaleX(0); }
 
@@ -631,7 +634,7 @@ p { max-width: 65ch; }
   left: 50%;
   top: -26px;
   width: 1px;
-  height: calc(100% + 44px);
+  height: calc(100% + 52px);
   background: repeating-linear-gradient(to bottom,
     var(--bp) 0 12px, transparent 12px 16px, var(--bp) 16px 19px, transparent 19px 23px);
   --bp-from: scaleY(0);
@@ -2768,6 +2771,15 @@ a.cs-fig__media:focus-visible { outline: 3px solid var(--color-accent); outline-
 .xv__replay:hover { color: var(--color-accent); border-color: var(--color-accent-mid); }
 .xv__replay:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 .xv__replay[hidden] { display: none; }
+
+/* Phones: links and controls outside running text get a 44px tap target */
+@media (pointer: coarse) {
+  .back-link,
+  .exp-card__project { display: inline-flex; align-items: center; min-height: 44px; }
+  .exp-card__project { margin-top: calc(var(--space-md) - 10px); }
+  .xv__replay { min-height: 44px; padding-inline: 0.9rem; }
+  .xv__slider { min-height: 44px; }
+}
 .xv__replay svg { width: 14px; height: 14px; }
 
 /* Pinned while the scroll takes it apart (wide screens; set by the script) */

@@ -100,7 +100,7 @@
         </div>
         <div class="result-stat">
           <p class="result-stat__value">0.5&ndash;2&nbsp;N</p>
-          <p class="result-stat__label">Grip setpoints, closed on measured force, not jaw position</p>
+          <p class="result-stat__label">Grip setpoints, held by closing the loop on measured jaw force</p>
         </div>
       </div>
       <p class="cs-metrics-note">All three are calculated from datasheets and geometry. They get measured once the prototype is built.</p>
@@ -172,7 +172,7 @@
           <ul class="cs-bullets">
             <li><strong>Stroke.</strong> Each jaw moves r&middot;&theta;. With a 25.4&nbsp;mm pinion radius and 90&deg; of servo travel: 2 &times; 25.4&nbsp;mm &times; &pi;/2 &asymp; 80&nbsp;mm total opening.</li>
             <li><strong>Grip force.</strong> The MG90S servo&rsquo;s datasheet stall torque, divided by the pinion radius and shared between the two racks, gives 3.6&nbsp;N per jaw. That ideal figure ignores friction in the gears and rods; the design target is 2&nbsp;N.</li>
-            <li><strong>Trade-off.</strong> A smaller pinion would give more force but less stroke. That is the first lever if testing shows 2&nbsp;N isn&rsquo;t enough.</li>
+            <li><strong>Trade-off.</strong> A smaller pinion would give more force but less stroke. That is the first lever if testing calls for more than 2&nbsp;N.</li>
           </ul>
         </aside>
 
@@ -261,7 +261,7 @@
             <li class="xv__label xv__label--right" style="--y:8.016%;--lx:80.037%;--lw:19.119%;--i:7"><strong>M3 button-head screws</strong> <span>6×, clamp the rod covers</span></li>
             <li class="xv__label xv__label--right" style="--y:18.395%;--lx:80.037%;--lw:19.119%;--i:8"><strong>Rod cover</strong> <span>PLA, 2×, open-stop for the jaws</span></li>
             <li class="xv__label xv__label--right" style="--y:32.308%;--lx:80.037%;--lw:19.119%;--i:9"><strong>Finger pad</strong> <span>TPU, 2×</span></li>
-            <li class="xv__label xv__label--right" style="--y:53.422%;--lx:80.037%;--lw:19.119%;--i:10"><strong>Pinion</strong> <span>48 T, 24 DP, Ø50.8 mm pitch</span></li>
+            <li class="xv__label xv__label--right" style="--y:53.422%;--lx:80.037%;--lw:19.119%;--i:10"><strong>Pinion</strong> <span>48 T, 24 DP, Ø50.8&nbsp;mm pitch</span></li>
             <li class="xv__label xv__label--right" style="--y:89.829%;--lx:80.037%;--lw:19.119%;--i:11"><strong>Back housing</strong> <span>PLA, encloses the servo</span></li>
             </ol>
             </div>
@@ -360,7 +360,7 @@
       <section class="cs-sec" aria-labelledby="cs-tests">
         <div class="cs-head">
           <h2 id="cs-tests">How I&rsquo;ll know it works</h2>
-          <span class="status-badge">Planned, not yet run</span>
+          <span class="status-badge">Planned</span>
         </div>
         <div class="table-scroll">
           <table class="data-table cs-table">
@@ -386,7 +386,7 @@
       <section class="cs-sec" aria-labelledby="cs-limits">
         <h2 id="cs-limits">Assumptions and next steps</h2>
         <ul class="cs-bullets">
-          <li><strong>Calculated, not measured.</strong> Force, stroke and speed come from the servo datasheet and the geometry. The prototype will show how much friction takes off the 3.6&nbsp;N.</li>
+          <li><strong>Calculated values.</strong> Force, stroke and speed come from the servo datasheet and the geometry. The prototype will show how much friction takes off the 3.6&nbsp;N.</li>
           <li><strong>FSRs are not load cells.</strong> They are thin enough to sit behind a pad, but they drift and are nonlinear, so their readings need calibrating to force before the loop can be tuned.</li>
           <li><strong>Backlash.</strong> Any play in the gears becomes force error, which is why the gear profile was chosen to minimize it and backlash is on the test list.</li>
         </ul>
