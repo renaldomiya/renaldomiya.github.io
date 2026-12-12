@@ -21,9 +21,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Renaldo Miya, mechanical design and robotics hardware portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
   <!-- Page transitions: must run before the page is first drawn -->
   <script src="assets/page-transitions.js"></script>
@@ -142,6 +140,12 @@
           <p class="hero-seeking">
             Seeking a <strong>Summer 2027 internship</strong> in&nbsp;product design, mechanical design and robotics hardware.
           </p>
+          <!-- Headline results, one per project, each against its target -->
+          <ul class="hero-results" role="list" aria-label="Headline results">
+            <li><a href="project-gripper.html"><b>3.6&nbsp;N</b> gripper force per jaw, 1.8&times; its 2&nbsp;N target</a></li>
+            <li><a href="project-hybrid-connector.html"><b>Cpk&nbsp;1.47</b> connector panel fit, vs a 1.33 target</a></li>
+            <li><a href="project-manifold.html"><b>49.6&nbsp;MPa</b> manifold stress, vs a 107&nbsp;MPa allowable</a></li>
+          </ul>
           <p class="hero-eyebrow">Mechanical Engineering <span class="hero-eyebrow__school"><span class="hero-eyebrow__sep" aria-hidden="true">&middot; </span>University of Waterloo</span></p>
           <!-- One plain link to each page, with what is on it -->
           <ul class="home-links" role="list">

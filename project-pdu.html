@@ -16,14 +16,12 @@
   <meta property="og:title" content="PDU Relay Enclosure — Renaldo Miya" />
   <meta property="og:description" content="A 3D-printed PETG enclosure for UW Formula Electric's power distribution unit: a flush fit around fixed hardware in three prints, 20% lighter than the first." />
   <meta property="og:url" content="https://renaldomiya.com/project-pdu.html" />
-  <meta property="og:image" content="https://renaldomiya.com/images/share.jpg" />
+  <meta property="og:image" content="https://renaldomiya.com/images/share/share-pdu.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and robotics hardware portfolio" />
+  <meta property="og:image:alt" content="PDU Relay Enclosure by Renaldo Miya: photo of the printed enclosure, with 0 interference, 20% less mass and 3 prints" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
   <!-- Page transitions: must run before the page is first drawn -->
   <script src="assets/page-transitions.js"></script>
@@ -79,6 +77,8 @@
         <figure class="cs-fig cs-fig--hero">
           <a class="cs-fig__media" href="images/pdu/pdu-build-704.webp" data-lightbox>
             <img src="images/pdu/pdu-build-704.webp"
+                 srcset="images/pdu/pdu-build-480.webp 480w, images/pdu/pdu-build-704.webp 704w"
+                 sizes="(max-width: 899px) calc(100vw - 4rem), 560px"
                  width="704" height="599" fetchpriority="high"
                  alt="Photo of the white printed enclosure on a workbench with the green PDU board seated inside: rows of colour-coded blade fuses along one side, and the black main connector passing through a cut-out in the end wall. Mounting tabs with holes stick out from the corners." />
             <span class="visually-hidden">(opens full-size image)</span>
