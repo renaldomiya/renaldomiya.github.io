@@ -100,8 +100,8 @@
           <p class="result-stat__label">Peak sag, 2.2&times; under the 2.5&nbsp;mm piping sag limit</p>
         </div>
         <div class="result-stat">
-          <p class="result-stat__value">2 clamps added</p>
-          <p class="result-stat__label">The fewest that met both limits, to keep install time and dose low</p>
+          <p class="result-stat__value">1 post per clamp</p>
+          <p class="result-stat__label">Every clamp the FEA placed gets its own Unistrut post, a direct path into the frame</p>
         </div>
       </div>
 
@@ -144,7 +144,7 @@
             <ul class="cs-bullets">
               <li>Built the simplified FEA model, loads and boundary conditions in ANSYS.</li>
               <li>Set the stress and sag limits from material data and piping practice.</li>
-              <li>Ran the baseline and iterated clamp placement until both limits were met.</li>
+              <li>Iterated clamp placement in the FEA until both limits were met.</li>
               <li>Designed the support frame in SolidWorks and sized its members.</li>
               <li>Produced the GD&amp;T manufacturing drawings.</li>
             </ul>
@@ -173,7 +173,7 @@
             <p class="calc-step__body">Each clamp location is held rigidly in the model. That assumes the frame is much stiffer than the tubing, which then becomes a requirement on the frame design.</p>
           </li>
           <li>
-            <p class="calc-step__name">Run a baseline with the fewest clamps</p>
+            <p class="calc-step__name">Start the FEA with the fewest clamps</p>
             <p class="calc-step__body">Supports on the two upper side pipes and the four bottom legs only. It fails: 6.5&nbsp;mm of sag at the top riser, 2.6&times; over the 2.5&nbsp;mm limit, and 107&nbsp;MPa at a tube junction on the main header, right at the allowable with no margin left.</p>
           </li>
           <li>
@@ -243,12 +243,12 @@
           <ul class="cs-bullets">
             <li><strong>Colour is magnitude.</strong> Blue is lowest, red is highest. The red <em>Max</em> flag marks the peak value.</li>
             <li><strong>Units.</strong> ANSYS reports deflection in metres and stress in pascals: 0.001127&nbsp;m = 1.13&nbsp;mm, and 4.9569e7&nbsp;Pa = 49.6&nbsp;MPa. <dfn>Von Mises stress</dfn> combines all stress components into one number you compare against the material&rsquo;s strength.</li>
-            <li><strong>Compare numbers, not colours.</strong> Each legend is scaled to its own run, so red means 6.5&nbsp;mm in the first layout but 1.13&nbsp;mm in the final one.</li>
+            <li><strong>Compare numbers, not colours.</strong> Each legend is scaled to its own run, so red means 6.5&nbsp;mm in the first FEA run but 1.13&nbsp;mm in the final one.</li>
             <li><strong>Select any plot</strong> to open it full size.</li>
           </ul>
         </aside>
 
-        <h3 class="cs-h3 mf-plots-title">Why two clamps were added: the first layout failed the sag limit</h3>
+        <h3 class="cs-h3 mf-plots-title">Why the riser and header clamps: the first FEA run failed the sag limit</h3>
         <!-- Supports: before and after -->
         <div class="cs-pair">
           <figure class="cs-fig cs-fig--fea">
@@ -257,12 +257,12 @@
                    srcset="images/manifold/fea-baseline-setup-1200.webp 1200w, images/manifold/fea-baseline-setup-full.webp 2363w"
                    sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
                    width="1200" height="989" loading="lazy" decoding="async"
-                   alt="ANSYS setup for the first layout. Legend: A gravity 9.8066 m/s², B KF25 angle valves 78.4 N, C KF50 angle valves 27.44 N, D KF40 3-way valve 16.66 N, E fixed support. Blue fixed-support bands sit on the two upper side pipes and the four bottom legs; the top riser has none." />
+                   alt="ANSYS setup for the first FEA run. Legend: A gravity 9.8066 m/s², B KF25 angle valves 78.4 N, C KF50 angle valves 27.44 N, D KF40 3-way valve 16.66 N, E fixed support. Blue fixed-support bands sit on the two upper side pipes and the four bottom legs; the top riser has none." />
               <span class="visually-hidden">(opens full-size image)</span>
             </a>
             <figcaption class="cs-fig__cap">
-              <span class="cs-badge">First layout</span>
-              <h3 class="cs-fig__title">Loads and clamps, first layout</h3>
+              <span class="cs-badge">First FEA run</span>
+              <h3 class="cs-fig__title">Loads and clamps, first FEA run</h3>
               <p class="cs-fig__note">Arrows A&ndash;D are gravity and the valve weights. Blue bands (E) are the clamps: upper side pipes and the four bottom legs only.</p>
             </figcaption>
           </figure>
@@ -278,8 +278,8 @@
             </a>
             <figcaption class="cs-fig__cap">
               <span class="cs-badge cs-badge--after">Final</span>
-              <h3 class="cs-fig__title">Loads and clamps, final: two clamps added</h3>
-              <p class="cs-fig__note">Same loads. New clamps on the top riser, where the first layout sagged most, and on the central header.</p>
+              <h3 class="cs-fig__title">Loads and clamps, final: riser and header clamped</h3>
+              <p class="cs-fig__note">Same loads. Clamps now also on the top riser, where the first run sagged most, and on the central header.</p>
             </figcaption>
           </figure>
         </div>
@@ -292,12 +292,12 @@
                    srcset="images/manifold/fea-baseline-deformation-1200.webp 1200w, images/manifold/fea-baseline-deformation-full.webp 1926w"
                    sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
                    width="1200" height="1205" loading="lazy" decoding="async"
-                   alt="First-layout total deformation, isometric view, legend 0 to 0.006504 m. The top riser and its elbow are red, marked Max; a long header across the middle is green to yellow; most of the lower grid is blue." />
+                   alt="First-run total deformation, isometric view, legend 0 to 0.006504 m. The top riser and its elbow are red, marked Max; a long header across the middle is green to yellow; most of the lower grid is blue." />
               <span class="visually-hidden">(opens full-size image)</span>
             </a>
             <figcaption class="cs-fig__cap">
-              <span class="cs-badge">First layout</span>
-              <h3 class="cs-fig__title">Sag, first layout: 6.5&nbsp;mm, 2.6&times; over the 2.5&nbsp;mm limit</h3>
+              <span class="cs-badge">First FEA run</span>
+              <h3 class="cs-fig__title">Sag, first FEA run: 6.5&nbsp;mm, 2.6&times; over the 2.5&nbsp;mm limit</h3>
               <p class="cs-fig__note">The peak is at the top riser, which carries the KF40 3-way valve and had no clamp near it.</p>
             </figcaption>
           </figure>
@@ -327,12 +327,12 @@
                    srcset="images/manifold/fea-baseline-stress-1200.webp 1200w, images/manifold/fea-baseline-stress-full.webp 2025w"
                    sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
                    width="1200" height="1166" loading="lazy" decoding="async"
-                   alt="First-layout von Mises stress, front view, legend 145.53 Pa to 1.071e8 Pa. Almost the whole manifold is blue; the Max flag sits where a vertical tube on the right meets the main horizontal header, with light-blue patches on the lower branches." />
+                   alt="First-run von Mises stress, front view, legend 145.53 Pa to 1.071e8 Pa. Almost the whole manifold is blue; the Max flag sits where a vertical tube on the right meets the main horizontal header, with light-blue patches on the lower branches." />
               <span class="visually-hidden">(opens full-size image)</span>
             </a>
             <figcaption class="cs-fig__cap">
-              <span class="cs-badge">First layout</span>
-              <h3 class="cs-fig__title">Stress, first layout: 107&nbsp;MPa, right at the allowable</h3>
+              <span class="cs-badge">First FEA run</span>
+              <h3 class="cs-fig__title">Stress, first FEA run: 107&nbsp;MPa, right at the allowable</h3>
               <p class="cs-fig__note">Most of the manifold is lightly stressed. The peak is local, where a vertical tube meets the header, and leaves no margin.</p>
             </figcaption>
           </figure>
