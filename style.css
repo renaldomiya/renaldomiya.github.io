@@ -3455,14 +3455,31 @@ html.lightbox-open { overflow: hidden; }
 }
 
 /* Hybrid connector page: figures and the note under its target table */
-.hc-fig { margin-top: var(--space-lg); max-width: 560px; }
-.hc-fea { max-width: 220px; }
-.hc-split { grid-template-columns: minmax(0, 1fr) 220px; }
-@media (max-width: 899px) { .hc-split { grid-template-columns: 1fr; } }
+/* Renders cut out from their white backgrounds sit straight on the page */
+.cs-fig--bare .cs-fig__media { background: none; border: 0; border-radius: 0; box-shadow: none; }
+.cs-intro .cs-fig--hero.cs-fig--bare { align-self: center; margin-top: 0; }
+/* Text beside its picture, both centred on each other, within the reading column */
+.hc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-lg); align-items: center; }
+.cs-sec > .hc-row { max-width: none; }
+.hc-row__fig .cs-fig__cap { text-align: center; }
+/* Snap-fit FEA: annotated plot beside the headline number, like the review slide */
+.cs-sec > .hc-fea-row { max-width: none; }
+.hc-fea-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-lg); align-items: center; }
+.hc-fea-fig .cs-fig__media { padding: var(--space-md); }
+.hc-fea-svg .hc-callouts polyline { fill: none; stroke: #1e293b; stroke-width: 1.5; }
+.hc-fea-svg .hc-callouts circle { fill: #1e293b; stroke: #fff; stroke-width: 2; }
+.hc-bigstat { padding: 1rem 1.25rem; border-radius: var(--radius-md); background: var(--color-accent-light); }
+.hc-bigstat__value { margin: 0; font-size: 2.4rem; font-weight: 700; line-height: 1.1; color: var(--color-accent); }
+.hc-bigstat__value span { display: inline-block; margin-left: 0.5rem; font-size: 0.95rem; font-weight: 600; color: var(--color-text); vertical-align: middle; }
+.hc-bigstat__label { margin: 0.4rem 0 0; color: var(--color-text-muted); font-size: 0.9rem; }
+.hc-fea-text .cs-h3 { margin-top: var(--space-md); }
+.hc-fea-how { margin: 0.35rem 0 0; }
+@media (max-width: 899px) {
+  .hc-row, .hc-fea-row { grid-template-columns: 1fr; }
+}
 .hc-diagram { display: block; width: 100%; height: auto; font-family: inherit; }
 .hc-stack .cs-fig__media { padding: var(--space-md); }
 .hc-stack__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-md); }
 .hc-stack__rule { margin: var(--space-sm) 0 0; text-align: center; font-weight: 700; font-size: 0.9rem; color: var(--color-text); max-width: none; }
-.hc-fea .cs-fig__media { padding: var(--space-sm); }
 .hc-after-table { margin-top: var(--space-md); margin-bottom: 0; }
 @media (max-width: 480px) { .xv__bar { gap: 0.5rem; font-size: 0.62rem; } }
