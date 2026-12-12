@@ -3483,3 +3483,7 @@ html.lightbox-open { overflow: hidden; }
 .hc-stack__rule { margin: var(--space-sm) 0 0; text-align: center; font-weight: 700; font-size: 0.9rem; color: var(--color-text); max-width: none; }
 .hc-after-table { margin-top: var(--space-md); margin-bottom: 0; }
 @media (max-width: 480px) { .xv__bar { gap: 0.5rem; font-size: 0.62rem; } }
+.cs-fig--bare a.cs-fig__media { transition: transform 0.2s; }
+.cs-fig--bare a.cs-fig__media:hover { box-shadow: none; transform: scale(1.015); }
+.cs-fig--portrait.cs-fig--bare .cs-fig__media { padding: 0; }
+@media (prefers-reduced-motion: reduce) { .cs-fig--bare a.cs-fig__media:hover { transform: none; } }
