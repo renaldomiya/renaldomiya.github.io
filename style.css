@@ -531,38 +531,6 @@ p { max-width: 65ch; }
   text-wrap: balance;
 }
 
-/* Headline results under the seeking line: big number + what it beats */
-.hero-results {
-  list-style: none;
-  margin: var(--space-md) 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-  gap: 0.75rem 1.25rem;
-  max-width: 38rem;
-}
-.hero-results a {
-  display: block;
-  border-left: 3px solid var(--color-accent);
-  padding-left: 0.6rem;
-  color: var(--color-text-muted);
-  font-size: 0.85rem;
-  line-height: 1.35;
-  text-decoration: none;
-}
-.hero-results a:hover { color: var(--color-accent); }
-@media (max-width: 600px) {
-  .hero-results { grid-template-columns: 1fr; max-width: none; }
-  .hero-results a { display: flex; align-items: baseline; gap: 0.6rem; }
-  .hero-results b { display: inline; flex-shrink: 0; font-size: 1.1rem; }
-}
-.hero-results b {
-  display: block;
-  color: var(--color-text);
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
 /* Headshot */
 .hero-photo-wrap { flex-shrink: 0; position: relative; }
 
@@ -1093,7 +1061,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   .hero-anim .hero-photo,
   .hero-anim .hero-intro,
   .hero-anim .hero-seeking,
-  .hero-anim .hero-results,
   .hero-anim .hero-eyebrow,
   .hero-anim .sheet-page::before { opacity: 0; }
   .hero-anim .bp > span { transform: var(--bp-from); }
@@ -1112,7 +1079,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   /* Supporting text fades up in order */
   .hero-go .hero-intro   { animation: hero-up 0.6s ease-out 0.45s both; }
   .hero-go .hero-seeking { animation: hero-up 0.6s ease-out 0.6s both; }
-  .hero-go .hero-results { animation: hero-up 0.6s ease-out 0.68s both; }
   .hero-go .hero-eyebrow { animation: hero-up 0.6s ease-out 0.75s both; }
 
   /* Highlighter sweeps left to right behind the key phrase */
