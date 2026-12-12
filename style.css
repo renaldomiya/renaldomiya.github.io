@@ -3399,6 +3399,8 @@ html.lightbox-open { overflow: hidden; }
   *::after { animation-delay: -60s !important; }
 }
 
-/* Hybrid connector page: schematic hero and the note under its target table */
-.hc-diagram { display: block; width: 100%; height: auto; font-family: inherit; }
+/* Hybrid connector page: figures and the note under its target table */
+.hc-fig { margin-top: var(--space-lg); max-width: 560px; }
+.hc-fea { max-width: 220px; margin-top: var(--space-md); }
+.hc-fea .cs-fig__media { padding: var(--space-sm); }
 .hc-after-table { margin-top: var(--space-md); margin-bottom: 0; }

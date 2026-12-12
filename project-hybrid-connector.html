@@ -77,42 +77,14 @@
 
         <figure class="cs-fig cs-fig--hero">
           <div class="cs-fig__media">
-            <svg class="hc-diagram" viewBox="0 0 560 300" role="img" aria-labelledby="hc-diagram-title hc-diagram-desc">
-              <title id="hc-diagram-title">Two connectors become one plug</title>
-              <desc id="hc-diagram-desc">Schematic, not to scale. Left: a separate fibre plug and power plug, needing two pushes and two latches. Right: one plug carrying the fibre pair above two power contacts, mated in one push and released with one trigger.</desc>
-              <rect width="560" height="300" fill="#ffffff"/>
-              <!-- Before -->
-              <text x="135" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#475569" letter-spacing=".06em">TYPICAL: TWO CONNECTORS</text>
-              <rect x="55" y="70" width="160" height="62" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
-              <circle cx="110" cy="101" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-              <circle cx="160" cy="101" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-              <text x="135" y="152" text-anchor="middle" font-size="12" fill="#475569">Fibre plug</text>
-              <rect x="80" y="172" width="110" height="50" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
-              <rect x="103" y="188" width="18" height="18" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-              <rect x="149" y="188" width="18" height="18" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-              <text x="135" y="242" text-anchor="middle" font-size="12" fill="#475569">Power plug</text>
-              <text x="135" y="276" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">2 pushes &#183; 2 latches</text>
-              <!-- Arrow -->
-              <path d="M262 150 H300" stroke="#1d4ed8" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M294 141 L305 150 L294 159" stroke="#1d4ed8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- After -->
-              <text x="425" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8" letter-spacing=".06em">THIS DESIGN: ONE PLUG</text>
-              <rect x="345" y="70" width="160" height="152" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
-              <rect x="345" y="70" width="160" height="26" rx="10" fill="#1d4ed8"/>
-              <rect x="345" y="86" width="160" height="10" fill="#1d4ed8"/>
-              <text x="425" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Cap and trigger</text>
-              <circle cx="400" cy="128" r="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
-              <circle cx="450" cy="128" r="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
-              <rect x="391" y="172" width="18" height="18" rx="3" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
-              <rect x="441" y="172" width="18" height="18" rx="3" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
-              <text x="425" y="152" text-anchor="middle" font-size="11" fill="#1e40af">Fibre pair</text>
-              <text x="425" y="210" text-anchor="middle" font-size="11" fill="#1e40af">Power contacts</text>
-              <text x="425" y="242" text-anchor="middle" font-size="12" fill="#475569">Moulded body</text>
-              <text x="425" y="276" text-anchor="middle" font-size="14" font-weight="600" fill="#1d4ed8">1 push &#183; 1 trigger</text>
-            </svg>
+            <img src="images/hybrid/hybrid-hero-944.webp"
+                 srcset="images/hybrid/hybrid-hero-600.webp 600w, images/hybrid/hybrid-hero-944.webp 944w"
+                 sizes="(max-width: 899px) calc(100vw - 4rem), 560px"
+                 width="944" height="386" fetchpriority="high"
+                 alt="CAD render of the hybrid plug latched into a panel-mount receptacle: two LC fibre connectors with orange fibres on top, a dark moulded body below with two power wires, and a light grey cap over the LCs." />
           </div>
           <figcaption class="cs-fig__cap">
-            <h2 class="cs-fig__title">Two connectors become one plug (schematic, not to scale)</h2>
+            <h2 class="cs-fig__title">One plug: fibre pair on top, power below, mated in one push</h2>
           </figcaption>
         </figure>
       </div>
@@ -162,6 +134,18 @@
             <li><strong>Assembly, no fasteners.</strong> Power terminals push into the body from the rear, the LCs drop into their cradles, and the cap snaps on.</li>
           </ul>
         </div>
+        <figure class="cs-fig cs-fig--wide hc-fig">
+          <div class="cs-fig__media">
+            <img src="images/hybrid/hybrid-exploded-955.webp"
+                 srcset="images/hybrid/hybrid-exploded-600.webp 600w, images/hybrid/hybrid-exploded-955.webp 955w"
+                 sizes="(max-width: 623px) calc(100vw - 4rem), 560px"
+                 width="955" height="495" loading="lazy" decoding="async"
+                 alt="Exploded CAD render: the light grey cap lifted above the dark moulded body, which has the keyed power nose at its front, with two crimped power terminals and their wires behind it." />
+          </div>
+          <figcaption class="cs-fig__cap">
+            <h3 class="cs-fig__title">The two moulded parts: cap above, body with the power nose below</h3>
+          </figcaption>
+        </figure>
       </section>
 
       <!-- 4. TARGETS -->
@@ -195,6 +179,15 @@
               <li>Retention is taken at first yield (~12&nbsp;N per hook), the cautious limit: a hook that has yielded no longer holds reliably.</li>
               <li>Back-angled hook faces lock the cap, so a 30&deg; lead-in would halve push-on to ~13&nbsp;N with no loss of retention.</li>
             </ul>
+            <figure class="cs-fig hc-fea">
+              <div class="cs-fig__media">
+                <img src="images/hybrid/hybrid-fea-hook-370.webp" width="370" height="540" loading="lazy" decoding="async"
+                     alt="SolidWorks FEA stress plot of one cap hook: a T-shaped slice of the cap wall fixed along its top edge, coloured blue to red, with the highest stress where the hook joins its arm." />
+              </div>
+              <figcaption class="cs-fig__cap">
+                <p class="cs-fig__note">One hook, cap wall held fixed. Stress peaks where the hook joins its arm.</p>
+              </figcaption>
+            </figure>
           </div>
           <div>
             <h3 class="cs-h3">Tolerance stack-up</h3>
