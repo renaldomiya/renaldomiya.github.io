@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A wall-mounted aluminum support frame for a radioactive-gas pumping manifold at TRIUMF. FEA-placed clamps keep peak tubing stress at 49.6 MPa against a 107 MPa allowable, and peak sag at 1.13 mm against a 2.5 mm limit." />
+  <meta name="description" content="Support frame for a radioactive-gas manifold at TRIUMF. FEA-placed clamps hold tubing stress at 49.6 MPa vs a 107 MPa allowable and sag at 1.13 mm vs 2.5 mm." />
   <title>Pumping Manifold Support Structure — Renaldo Miya</title>
   <link rel="canonical" href="https://renaldomiya.com/project-manifold.html" />
   <meta name="theme-color" content="#ffffff" />
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Renaldo Miya" />
   <meta property="og:title" content="Pumping Manifold Support Structure — Renaldo Miya" />
-  <meta property="og:description" content="A wall-mounted aluminum support frame for a radioactive-gas pumping manifold at TRIUMF. FEA-placed clamps keep peak tubing stress at 49.6 MPa against a 107 MPa allowable, and peak sag at 1.13 mm against a 2.5 mm limit." />
+  <meta property="og:description" content="Support frame for a radioactive-gas manifold at TRIUMF. FEA-placed clamps hold tubing stress at 49.6 MPa vs a 107 MPa allowable and sag at 1.13 mm vs 2.5 mm." />
   <meta property="og:url" content="https://renaldomiya.com/project-manifold.html" />
   <meta property="og:image" content="https://renaldomiya.com/images/share.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -182,7 +182,7 @@
           </li>
           <li>
             <p class="calc-step__name">Build the frame around the clamps, then check it</p>
-            <p class="calc-step__body">An anodized 6063 aluminum frame, with steel Unistrut posts (standard slotted channel that bolts together with off-the-shelf fittings) placed exactly at the final clamp positions. I then ran FEA on the frame itself and sized it so the clamp points barely move, which is the rigid-support assumption the manifold model relies on.</p>
+            <p class="calc-step__body">An anodized 6063 aluminum frame, with steel Unistrut posts (standard slotted channel that bolts together with off-the-shelf fittings) under the upper clamps and one shared rail carrying the four bottom-leg clamps, all at the final clamp positions. I then ran FEA on the frame itself and sized it so the clamp points barely move, which is the rigid-support assumption the manifold model relies on.</p>
           </li>
         </ol>
       </section>
@@ -374,8 +374,8 @@
           </li>
           <li class="mf-path__step">
             <span class="mf-path__n" aria-hidden="true">3</span>
-            <p class="mf-path__name">Unistrut posts</p>
-            <p class="mf-path__what">Steel slotted channel under the clamps</p>
+            <p class="mf-path__name">Unistrut posts and leg rail</p>
+            <p class="mf-path__what">Steel slotted channel under the upper clamps; one rail under the four leg clamps</p>
             <p class="mf-path__why">A short, direct path from each clamp into the frame</p>
           </li>
           <li class="mf-path__step">
@@ -401,10 +401,10 @@
                  srcset="images/manifold/manifold-frame-800.webp 800w, images/manifold/manifold-frame-1242.webp 1242w"
                  sizes="(max-width: 943px) calc(100vw - 4rem), 880px"
                  width="1242" height="833" loading="lazy" decoding="async"
-                 alt="CAD render of the support frame on its own: a rectangular frame of aluminum extrusion with a centre cross-member, triangular gusset plates at the joints, flat plates at the corners, upright slotted steel posts carrying pipe clamps, and a row of four small clamps along one long side." />
+                 alt="CAD render of the support frame on its own: a rectangular frame of aluminum extrusion with a centre cross-member, triangular gusset plates at the joints, flat plates at the corners, upright slotted steel posts carrying pipe clamps, and a rail along one long side carrying a row of four small clamps." />
           </div>
           <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">Support frame: Unistrut posts at the FEA clamp locations</h3>
+            <h3 class="cs-fig__title">Support frame: Unistrut posts and a leg rail at the FEA clamp locations</h3>
             <p class="cs-fig__note">Numbers match the load path above.</p>
           </figcaption>
         </figure>

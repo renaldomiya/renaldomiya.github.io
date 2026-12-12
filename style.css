@@ -73,6 +73,9 @@ img { display: block; max-width: 100%; height: auto; }
 
 a { color: var(--color-accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links inside running text are underlined, so they don't rely on colour alone (WCAG 1.4.1) */
+main p a:not([class]), main td a:not([class]) { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+
 
 ul, ol { list-style: none; }
 
@@ -1675,6 +1678,18 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
 
 .exp-list + .exp-group { margin-top: var(--space-xl); }
 
+/* Skills summary under the roles */
+.exp-skills { margin-left: var(--exp-rail); }
+.exp-skills::before { display: none; }
+.exp-skills__list { display: grid; gap: var(--space-sm); margin: 0; }
+.exp-skills__list > div { display: grid; grid-template-columns: 13rem 1fr; gap: var(--space-md); }
+.exp-skills__list dt { font-weight: 600; color: var(--color-text); }
+.exp-skills__list dd { margin: 0; color: var(--color-text-muted, inherit); }
+.exp-skills__note { white-space: nowrap; }
+@media (max-width: 640px) {
+  .exp-skills__list > div { grid-template-columns: 1fr; gap: 0.125rem; }
+}
+
 /* A photo of the place, beside the bullets in cards that have one */
 .exp-card__photo { margin: var(--space-md) 0 0; }
 
@@ -2632,6 +2647,8 @@ a.cs-fig__media:focus-visible { outline: 3px solid var(--color-accent); outline-
 .xv { position: relative; }
 /* The parts sit straight on the page: no card behind them */
 .cs-fig__media.xv { background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+/* The zoomed-in start overhangs the column on phones; clip it sideways so the page doesn't scroll */
+.cs-fig__media.xv { overflow-x: clip; }
 .xv__canvas { position: relative; container: xv / inline-size; }
 .xv__stage { position: relative; width: 100%; container-type: inline-size; transform-origin: 0 0; }
 .xv-js .xv__stage { transform: var(--zoom, none); }   /* starts close in on the assembly */
