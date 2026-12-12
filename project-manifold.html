@@ -100,8 +100,8 @@
           <p class="result-stat__label">Peak sag, 2.2&times; under the 2.5&nbsp;mm piping sag limit</p>
         </div>
         <div class="result-stat">
-          <p class="result-stat__value">1 post per clamp</p>
-          <p class="result-stat__label">Every clamp the FEA placed gets its own Unistrut post, a direct path into the frame</p>
+          <p class="result-stat__value">8 clamp points</p>
+          <p class="result-stat__label">All placed from the FEA, the fewest that met both limits</p>
         </div>
       </div>
 
@@ -248,7 +248,7 @@
           </ul>
         </aside>
 
-        <h3 class="cs-h3 mf-plots-title">Why the riser and header clamps: the first FEA run failed the sag limit</h3>
+        <h3 class="cs-h3 mf-plots-title">How the FEA placed the clamps</h3>
         <!-- Supports: before and after -->
         <div class="cs-pair">
           <figure class="cs-fig cs-fig--fea">
@@ -262,7 +262,7 @@
             </a>
             <figcaption class="cs-fig__cap">
               <span class="cs-badge">First FEA run</span>
-              <h3 class="cs-fig__title">Loads and clamps, first FEA run</h3>
+              <h3 class="cs-fig__title">Loads and clamps, first FEA run: side pipes and legs only</h3>
               <p class="cs-fig__note">Arrows A&ndash;D are gravity and the valve weights. Blue bands (E) are the clamps: upper side pipes and the four bottom legs only.</p>
             </figcaption>
           </figure>
@@ -278,8 +278,8 @@
             </a>
             <figcaption class="cs-fig__cap">
               <span class="cs-badge cs-badge--after">Final</span>
-              <h3 class="cs-fig__title">Loads and clamps, final: riser and header clamped</h3>
-              <p class="cs-fig__note">Same loads. Clamps now also on the top riser, where the first run sagged most, and on the central header.</p>
+              <h3 class="cs-fig__title">Loads and clamps, final: all 8 clamp points</h3>
+              <p class="cs-fig__note">Same loads. Clamps on both upper side pipes, the top riser, the central header and the four bottom legs.</p>
             </figcaption>
           </figure>
         </div>
@@ -358,7 +358,7 @@
       <!-- 6. LOAD PATH -->
       <section class="cs-sec" aria-labelledby="cs-frame">
         <h2 id="cs-frame">Load path: from the manifold to the wall</h2>
-        <p class="cs-prose-line">The frame follows the analysis. Every clamp the FEA called for gets its own post, and every part of the path is there to carry that load to the wall.</p>
+        <p class="cs-prose-line">The frame follows the analysis. Every clamp sits where the FEA called for one, and every part of the path is there to carry that load to the wall.</p>
         <ol class="mf-path" role="list">
           <li class="mf-path__step">
             <span class="mf-path__n" aria-hidden="true">1</span>
@@ -368,14 +368,14 @@
           </li>
           <li class="mf-path__step">
             <span class="mf-path__n" aria-hidden="true">2</span>
-            <p class="mf-path__name">Pipe clamps</p>
-            <p class="mf-path__what">Side pipes, bottom legs, top riser, central header</p>
+            <p class="mf-path__name">8 pipe clamps</p>
+            <p class="mf-path__what">Two side pipes, top riser, central header, four bottom legs</p>
             <p class="mf-path__why">Placed where the FEA showed the sag and stress peaks</p>
           </li>
           <li class="mf-path__step">
             <span class="mf-path__n" aria-hidden="true">3</span>
             <p class="mf-path__name">Unistrut posts</p>
-            <p class="mf-path__what">Steel slotted channel, one at each clamp</p>
+            <p class="mf-path__what">Steel slotted channel under the clamps</p>
             <p class="mf-path__why">A short, direct path from each clamp into the frame</p>
           </li>
           <li class="mf-path__step">
@@ -404,7 +404,7 @@
                  alt="CAD render of the support frame on its own: a rectangular frame of aluminum extrusion with a centre cross-member, triangular gusset plates at the joints, flat plates at the corners, upright slotted steel posts carrying pipe clamps, and a row of four small clamps along one long side." />
           </div>
           <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">Support frame: a Unistrut post at every FEA clamp location</h3>
+            <h3 class="cs-fig__title">Support frame: Unistrut posts at the FEA clamp locations</h3>
             <p class="cs-fig__note">Numbers match the load path above.</p>
           </figcaption>
         </figure>
