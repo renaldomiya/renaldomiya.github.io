@@ -604,6 +604,9 @@ p { max-width: 65ch; }
 .bp-ext--left  { left: 0; }
 .bp-ext--right { left: calc(100% - 1px); }
 
+/* Extension line off the bottom edge to the right, carrying datum A */
+.bp > .bp-ext--datum { left: calc(100% + 4px); top: calc(100% - 1px); width: 24px; height: 1px; transform-origin: left; --bp-from: scaleX(0); }
+
 /* Dimension lines, drawn out from their middle */
 .bp-dim--v { left: -32px; top: 0; width: 1px; height: 100%; --bp-from: scaleY(0); }
 .bp-dim--h { top: calc(100% + 30px); left: 0; width: 100%; height: 1px; --bp-from: scaleX(0); }
@@ -628,7 +631,7 @@ p { max-width: 65ch; }
   left: 50%;
   top: -26px;
   width: 1px;
-  height: calc(100% + 52px);
+  height: calc(100% + 44px);
   background: repeating-linear-gradient(to bottom,
     var(--bp) 0 12px, transparent 12px 16px, var(--bp) 16px 19px, transparent 19px 23px);
   --bp-from: scaleY(0);
@@ -1014,8 +1017,11 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   .tb-title { letter-spacing: 0.02em; }
 }
 
-/* ---- GD&T callouts on the photo: basic dimensions, datum A and a
-   parallelism control frame on the top edge ---- */
+/* ---- GD&T callouts on the photo: basic dimensions, datum A on the
+   bottom edge and a parallelism-to-A frame on the top edge, refined by a
+   flatness row. Datum A sits on an extension line off the bottom edge,
+   right of the photo, so it stays clear of the width dimension below and
+   shows on phones too (the frame refers to it). ---- */
 .gdt { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .gdt-basic {
   position: absolute;
@@ -1043,13 +1049,18 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   font-weight: 700;
   text-anchor: middle;
 }
-.gdt-datum { left: 72%; top: 100%; margin-left: -10px; }
+.gdt-datum { left: calc(100% + 6px); top: calc(100% - 30px); }
+
+/* Where the photo heads a stacked layout, give the two-row control frame
+   above it room under the sheet border */
+@media (max-width: 1199px) {
+  .hero .hero-photo-wrap { margin-top: 10px; }
+}
 .gdt-fcf { right: 0; bottom: 100%; }
 
 @media (max-width: 767px) {
   /* The name sits right under the photo on phones: no room below it */
-  .gdt-basic--h,
-  .gdt-datum { display: none; }
+  .gdt-basic--h { display: none; }
 }
 
 /* ---- Intro animation (home page only) ----
@@ -1210,13 +1221,17 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   }
   .hero-long.hero-go .gdt svg > :is(.gdt-fill, text) { animation: hero-fade 0.25s ease-out var(--at) backwards; }
   .gdt-datum > :nth-child(1) { --at: 1.45s; }
-  .gdt-datum > :nth-child(2) { --at: 1.5s; --len: 7; }
+  .gdt-datum > :nth-child(2) { --at: 1.5s; --len: 9; }
   .gdt-datum > :nth-child(3) { --at: 1.6s; --len: 56; }
   .gdt-datum > :nth-child(4) { --at: 1.9s; }
   .gdt-fcf > :nth-child(3) { --at: 1.35s; --len: 156; }
+  .gdt-fcf > :nth-child(10) { --at: 1.5s; --len: 124; }
+  .gdt-fcf > :nth-child(11) { --at: 1.7s; --len: 16; }
+  .gdt-fcf > :nth-child(12) { --at: 1.86s; --len: 28; }
+  .gdt-fcf > :nth-child(13) { --at: 2.06s; }
   .gdt-fcf > :nth-child(4) { --at: 1.62s; --len: 16; }
   .gdt-fcf > :nth-child(5) { --at: 1.68s; --len: 16; }
-  .gdt-fcf > :nth-child(1) { --at: 1.7s; --len: 37; }
+  .gdt-fcf > :nth-child(1) { --at: 1.7s; --len: 33; }
   .gdt-fcf > :nth-child(2) { --at: 1.98s; }
   .gdt-fcf > :nth-child(6) { --at: 1.78s; --len: 10.1; }
   .gdt-fcf > :nth-child(7) { --at: 1.84s; --len: 10.1; }
