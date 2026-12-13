@@ -3648,3 +3648,197 @@ html.lightbox-open { overflow: hidden; }
   .mf-pin { padding: 0.1rem; }
   .mf-pin i { display: none; }
 }
+
+/* ============================================================
+   EASY-READ PROJECT PAGES (Dec 2026)
+   Each project page reads problem → requirements → design → analysis →
+   result: a jump menu that sticks under the header, short sections led by
+   a picture, requirement tiles, and the deep detail (calcs, tables,
+   sources) folded into <details class="cs-more">. Image placeholders
+   (.cs-ph) mark pictures still to come from the CAD.
+   ============================================================ */
+:root { --toc-h: 0px; }
+html:has(.cs-toc) { --toc-h: 50px; scroll-padding-top: calc(var(--nav-height) + var(--toc-h) + 16px); }
+@media (max-width: 700px) {
+  html:has(.cs-toc) { scroll-padding-top: calc(104px + var(--toc-h) + 12px); }
+}
+
+/* "My role" line under the lead */
+.cs-roleline {
+  margin-top: 0.75rem;
+  max-width: 60ch;
+  padding: 0.6rem 0.85rem;
+  background: var(--color-accent-light);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+.cs-roleline strong { color: var(--color-accent-dark); }
+
+/* Jump menu */
+.cs-toc {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 50;
+  margin: var(--space-lg) calc(-1 * var(--space-md)) 0;
+  padding: 0 var(--space-md);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+@media (max-width: 700px) { .cs-toc { top: var(--hdr-h, 104px); } }
+.cs-toc ol {
+  list-style: none;
+  display: flex;
+  gap: 0.25rem;
+  height: var(--toc-h);
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cs-toc ol::-webkit-scrollbar { display: none; }
+.cs-toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.cs-toc a span { font-size: 0.75rem; font-weight: 700; color: var(--color-accent-mid); font-variant-numeric: tabular-nums; }
+.cs-toc a:hover { color: var(--color-accent-dark); background: var(--color-accent-light); }
+.cs-toc a[aria-current="true"] { color: #fff; background: var(--color-accent); }
+.cs-toc a[aria-current="true"] span { color: var(--color-accent-light); }
+.cs-toc + .cs-sec::before { display: none; }
+
+/* Step number above each section heading, matching the menu */
+.cs-step {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.cs-sum { font-size: 1.05rem; line-height: 1.65; max-width: 66ch; margin-bottom: var(--space-md); }
+
+/* Requirement tiles */
+.cs-reqs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-md);
+}
+.cs-sec > .cs-reqs { max-width: none; }
+.cs-reqs li {
+  padding: 0.9rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.cs-reqs b { display: block; font-size: 1.1rem; line-height: 1.3; color: var(--color-text); }
+.cs-reqs small { display: block; margin-top: 0.3rem; font-size: 0.85rem; line-height: 1.45; color: var(--color-text-muted); }
+.cs-reqs li > span { display: block; margin-bottom: 0.35rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent); }
+
+/* Pass/fail check tiles: my number vs the target */
+.cs-checks .cs-reqs li { border-left: 3px solid var(--color-accent); }
+.cs-reqs .cs-pass { display: inline-block; font-style: normal; margin-top: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--color-accent-light); color: var(--color-accent-dark); font-size: 0.78rem; font-weight: 700; }
+
+/* Picture beside a short text block */
+.cs-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space-lg); align-items: center; }
+.cs-sec > .cs-duo { max-width: none; }
+.cs-duo--flip > :first-child { order: 2; }
+@media (max-width: 899px) {
+  .cs-duo { grid-template-columns: minmax(0, 1fr); }
+  .cs-duo--flip > :first-child { order: 0; }
+}
+.cs-duo + .cs-duo, .cs-duo + .cs-fig, .cs-fig + .cs-duo, .cs-reqs + .cs-duo, .cs-duo + .cs-more, .cs-fig + .cs-more, .cs-reqs + .cs-more, .cs-pair + .cs-more, .cs-compare + .cs-more { margin-top: 2rem; }
+.cs-sum + .cs-fig, .cs-sum + .cs-pair, .cs-reqs + .cs-fig { margin-top: 1.5rem; }
+
+/* Fold-out detail */
+.cs-more {
+  margin-top: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.cs-sec > .cs-more { max-width: 880px; }
+.cs-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--color-accent-dark);
+}
+.cs-more > summary::-webkit-details-marker { display: none; }
+.cs-more > summary::before {
+  content: '';
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s;
+}
+.cs-more[open] > summary::before { transform: rotate(45deg); }
+.cs-more > summary:hover { background: var(--color-accent-light); border-radius: var(--radius-md); }
+.cs-more > summary small { margin-left: auto; font-weight: 400; color: var(--color-text-muted); font-size: 0.82rem; }
+.cs-more__body { padding: 0.25rem 1rem 1.1rem; border-top: 1px solid var(--color-border); }
+.cs-more__body > * + * { margin-top: 1rem; }
+.cs-more__body .cs-key { margin-top: 1rem; }
+.cs-more__body .table-scroll { margin-top: 1rem; }
+.cs-more__body .cs-pair { margin-top: 1.25rem; }
+@media (min-width: 1024px) { .cs-sec > .cs-more--wide { max-width: none; } }
+
+/* Image still to come: a dashed frame that says what goes there */
+.cs-ph .cs-fig__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--ph-ratio, 16 / 10);
+  padding: 1.25rem;
+  background: repeating-linear-gradient(-45deg, #f8fafc 0 12px, #f1f5f9 12px 24px);
+  border: 2px dashed var(--color-accent-mid);
+  box-shadow: none;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.cs-ph__inner { max-width: 34ch; font-size: 0.9rem; line-height: 1.5; }
+.cs-ph__inner b { display: block; margin-bottom: 0.3rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
+
+/* Problem picture: one plug instead of two */
+.cs-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.cs-vs > div { padding: 1rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.cs-vs > div:last-child { border-color: var(--color-accent-mid); background: #f5f9ff; }
+.cs-vs h3 { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.5rem; }
+.cs-vs > div:last-child h3 { color: var(--color-accent); }
+.cs-vs svg { display: block; width: 100%; height: auto; }
+.cs-vs p { margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-text-muted); }
+
+/* The exploded view pins below the jump menu too */
+.xv-scrub .xv {
+  top: calc(var(--nav-height) + var(--toc-h) + 0.75rem);
+  max-width: calc((100vh - var(--nav-height) - var(--toc-h) - 5.5rem) * 2134 / 1855);
+}
+
+@media print {
+  .cs-toc { display: none; }
+  .cs-more > .cs-more__body { display: block; }
+}
+.cs-sec > .cs-ph:not(.cs-ph--wide) { max-width: 560px; }
+.cs-intro .cs-roleline { grid-column: 1; grid-row: 5; align-self: start; }
+@media (max-width: 899px) { .cs-intro .cs-roleline { order: 5; } }
+.cs-prose p + p { margin-top: 0.75rem; }
+@media (max-width: 640px) { .cs-reqs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; } .cs-reqs li { padding: 0.75rem; } .cs-reqs b { font-size: 1rem; } .cs-vs { grid-template-columns: minmax(0, 1fr); } }

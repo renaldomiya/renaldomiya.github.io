@@ -29,6 +29,7 @@
   <script src="assets/analytics.js" async></script>
   <script src="assets/exploded-view.js"></script>
   <script src="assets/lightbox.js" defer></script>
+  <script src="assets/cs-toc.js" defer></script>
 </head>
 <body>
 
@@ -62,7 +63,8 @@
           </a>
           <h1>Force-Feedback Robotic Gripper</h1>
         </div>
-        <p class="cs-lead">A two-finger gripper that closes until it feels a target grip force, so the same gripper can hold an egg or a rock without retuning. I designed the mechanism, chose the sensors and electronics, and wrote the control loop.</p>
+        <p class="cs-lead">A two-finger gripper that closes until it feels a set grip force, so the same gripper can hold an egg or a rock without retuning.</p>
+        <p class="cs-roleline"><strong>My role:</strong> solo project. I designed the mechanism, chose the sensors and electronics, and wrote the control loop. Designed and calculated; the prototype is next.</p>
         <div class="cs-intro__bottom">
           <p class="cs-meta">Personal project &middot; Fall 2026 &ndash; present</p>
           <div class="skill-tags">
@@ -102,76 +104,39 @@
       </div>
       <p class="cs-metrics-note">All three are calculated from datasheets and geometry. They get measured once the prototype is built.</p>
 
-      <!-- 2. PROBLEM -->
-      <section class="cs-sec" aria-labelledby="cs-problem">
-        <h2 id="cs-problem">The problem</h2>
-        <div class="cs-prose">
-          <p>A simple gripper closes to a set position. That crushes anything softer than expected and drops anything smaller. I wanted one that closes on <em>force</em> instead, and a project that pushed me past pure CAD into electrical integration: sensors and a microcontroller making the hardware react to what it is holding.</p>
-          <h3 class="cs-h3">Targets</h3>
-          <ul class="spec-list" role="list">
-            <li><span class="spec-name">Range</span><span class="spec-value">Objects 10 to 75&nbsp;mm across, payload around 100&nbsp;g.</span></li>
-            <li><span class="spec-name">Gentle and firm</span><span class="spec-value">Hold a grip force setpoint from 0.5 to 2&nbsp;N: light enough for an egg or a ping pong ball, firm enough for a small rock.</span></li>
-            <li><span class="spec-name">Parallel jaws</span><span class="spec-value">Both jaws close symmetrically and stay parallel, so the object stays centred.</span></li>
-            <li><span class="spec-name">Low-cost and printable</span><span class="spec-value">Printed PLA parts, TPU pads, off-the-shelf servo, rods and sensors.</span></li>
-          </ul>
-        </div>
-      </section>
 
-      <!-- 3. ROLE -->
-      <section class="cs-sec" aria-labelledby="cs-role">
-        <h2 id="cs-role">My role</h2>
-        <div class="cs-role">
-          <div>
-            <h3 class="cs-h3">Done</h3>
-            <ul class="cs-bullets">
-              <li>Mechanism concept, CAD and part design in SolidWorks.</li>
-              <li>Force and stroke calculations from the servo datasheet.</li>
-              <li>Sensor, controller and power-supply selection.</li>
-              <li>Control loop written in C++ for the Arduino Uno.</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="cs-h3">Not done yet</h3>
-            <ul class="cs-bullets">
-              <li>Printing and assembling the prototype.</li>
-              <li>Calibrating the force sensors and controller gain.</li>
-              <li>Running the bench tests below.</li>
-            </ul>
-          </div>
-        </div>
-        <p class="cs-prose-line cs-after-table">Solo personal project: every design decision on this page is mine.</p>
-      </section>
-
-      <!-- 4. APPROACH -->
-      <section class="cs-sec" aria-labelledby="cs-approach">
-        <h2 id="cs-approach">Approach: the key design decisions</h2>
-        <ol class="calc-list cs-steps" role="list">
-          <li>
-            <p class="calc-step__name">Drive the jaws with a rack and pinion</p>
-            <p class="calc-step__body">A linkage puts several pivots between the servo and the jaw, and their tolerances stack up. A rack moves exactly r&middot;&theta; for a servo angle &theta;, so jaw position is a simple, linear function of servo angle. One pinion drives two opposed racks, which keeps both jaws parallel and symmetric with a single actuator.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Run the jaws on steel rods</p>
-            <p class="calc-step__body">Printed slide guides would have the jaws rubbing plastic on plastic, which slows them down and wastes servo torque as friction. Instead, both jaws ride on two &Oslash;5&nbsp;mm steel rods, 34&nbsp;mm apart. Two rods also share the load, which keeps stress in the printed jaws low.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Measure force at the pad</p>
-            <p class="calc-step__body">An FSR 402 force sensor sits in a pocket behind each TPU finger pad, so the controller measures the force actually on the object. The pads are separate parts and swap without reprinting the frame.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Close the loop on force</p>
-            <p class="calc-step__body">A proportional controller on an Arduino Uno compares measured force to the setpoint and drives the servo. The servo gets its own 5&nbsp;V / 3&nbsp;A supply, with a ground shared with the Arduino, so a stalled servo can&rsquo;t brown out the controller.</p>
-          </li>
+      <nav class="cs-toc" aria-label="On this page">
+        <ol role="list">
+          <li><a href="#cs-problem"><span>01</span>Problem</a></li>
+          <li><a href="#cs-design"><span>02</span>Design</a></li>
+          <li><a href="#cs-control"><span>03</span>Sensing and control</a></li>
+          <li><a href="#cs-tests"><span>04</span>Testing</a></li>
+          <li><a href="#cs-status"><span>05</span>Status</a></li>
         </ol>
+      </nav>
 
-        <aside class="cs-key" aria-labelledby="cs-calc-title">
-          <h3 id="cs-calc-title" class="cs-h3">The numbers behind it</h3>
-          <ul class="cs-bullets">
-            <li><strong>Stroke.</strong> Each jaw moves r&middot;&theta;. With a 25.4&nbsp;mm pinion radius and 90&deg; of servo travel: 2 &times; 25.4&nbsp;mm &times; &pi;/2 &asymp; 80&nbsp;mm total opening.</li>
-            <li><strong>Grip force.</strong> The MG90S servo&rsquo;s datasheet stall torque, divided by the pinion radius and shared between the two racks, gives 3.6&nbsp;N per jaw. That ideal figure ignores friction in the gears and rods; the design target is 2&nbsp;N.</li>
-            <li><strong>Trade-off.</strong> A smaller pinion would give more force but less stroke. That is the first lever if testing calls for more than 2&nbsp;N.</li>
-          </ul>
-        </aside>
+      <!-- 01. PROBLEM -->
+      <section class="cs-sec" aria-labelledby="cs-problem">
+        <span class="cs-step">01</span>
+        <h2 id="cs-problem">The problem</h2>
+        <p class="cs-sum">A simple gripper closes to a set position. That crushes anything softer than expected and drops anything smaller. This one closes on <em>force</em> instead, and it pushed me past pure CAD into sensors and a microcontroller.</p>
+        <ul class="cs-reqs" role="list">
+          <li><span>Size range</span><b>10&ndash;75&nbsp;mm objects</b><small>Payload around 100&nbsp;g</small></li>
+          <li><span>Grip force</span><b>0.5&ndash;2&nbsp;N setpoints</b><small>Light enough for an egg, firm enough for a rock</small></li>
+          <li><span>Jaws</span><b>Parallel, centred</b><small>Both close together so the object stays put</small></li>
+          <li><span>Build</span><b>Printable, low cost</b><small>PLA and TPU parts, off-the-shelf servo and sensors</small></li>
+        </ul>
+      </section>
+
+      <!-- 02. DESIGN -->
+      <section class="cs-sec" aria-labelledby="cs-design">
+        <span class="cs-step">02</span>
+        <h2 id="cs-design">The design</h2>
+        <ul class="cs-bullets cs-sum">
+          <li><strong>Rack and pinion.</strong> One gear drives both jaws, so they always move together and stay parallel.</li>
+          <li><strong>Steel guide rods.</strong> The jaws slide on steel instead of rubbing plastic on plastic, so less servo torque is lost to friction.</li>
+          <li><strong>Sensor at the pad.</strong> A force sensor behind each finger pad measures the force on the object itself.</li>
+        </ul>
 
         <figure class="cs-fig cs-fig--wide">
           <div class="cs-fig__media xv" data-xv>
@@ -288,6 +253,39 @@
           </figcaption>
         </figure>
 
+        <details class="cs-more">
+          <summary>Why these choices, and the numbers behind them <small>Stroke and force calcs</small></summary>
+          <div class="cs-more__body">
+            <ul class="cs-bullets">
+              <li><strong>Rack over linkage.</strong> A linkage puts several pivots between the servo and the jaw, and their tolerances stack up. A rack moves exactly r&middot;&theta; for a servo angle &theta;, so jaw position is a simple, linear function of servo angle.</li>
+              <li><strong>Two &Oslash;5&nbsp;mm rods, 34&nbsp;mm apart.</strong> Two rods share the load, which keeps stress in the printed jaws low.</li>
+              <li><strong>Stroke.</strong> Each jaw moves r&middot;&theta;. With a 25.4&nbsp;mm pinion radius and 90&deg; of servo travel: 2 &times; 25.4&nbsp;mm &times; &pi;/2 &asymp; 80&nbsp;mm total opening.</li>
+              <li><strong>Grip force.</strong> The MG90S servo&rsquo;s datasheet stall torque, divided by the pinion radius and shared between the two racks, gives 3.6&nbsp;N per jaw. That ideal figure ignores friction in the gears and rods; the design target is 2&nbsp;N.</li>
+              <li><strong>Trade-off.</strong> A smaller pinion would give more force but less stroke. That is the first lever if testing calls for more than 2&nbsp;N.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 03. SENSING AND CONTROL -->
+      <section class="cs-sec" aria-labelledby="cs-control">
+        <span class="cs-step">03</span>
+        <h2 id="cs-control">Sensing and control</h2>
+        <div class="cs-duo">
+          <div>
+            <p class="cs-sum">An FSR 402 force sensor sits in a pocket behind each TPU pad. The Arduino compares the measured force to the setpoint and turns the servo until they match, then holds.</p>
+            <ul class="cs-bullets">
+              <li>The pads are separate parts, so they swap without reprinting the frame.</li>
+              <li>The servo has its own 5&nbsp;V / 3&nbsp;A supply, so a stalled servo can&rsquo;t brown out the controller.</li>
+            </ul>
+          </div>
+          <figure class="cs-fig cs-ph" data-placeholder="gripper-pad-section" style="--ph-ratio: 16 / 10">
+            <div class="cs-fig__media">
+              <p class="cs-ph__inner"><b>Image coming</b>Section view through one jaw: the TPU pad, the FSR sensor in its pocket, and the jaw behind it</p>
+            </div>
+          </figure>
+        </div>
+
         <figure class="cs-fig cs-fig--wide">
           <div class="cs-fig__media cs-diagram">
             <svg viewBox="0 0 800 186" role="img" aria-labelledby="loopTitle loopDesc" font-family="inherit">
@@ -353,46 +351,76 @@
         </figure>
       </section>
 
-      <!-- 5. TEST PLAN -->
+      <!-- 04. TESTING -->
       <section class="cs-sec" aria-labelledby="cs-tests">
         <div class="cs-head">
-          <h2 id="cs-tests">How I&rsquo;ll know it works</h2>
+          <div><span class="cs-step">04</span><h2 id="cs-tests">How I&rsquo;ll know it works</h2></div>
           <span class="status-badge">Planned</span>
         </div>
-        <div class="table-scroll">
-          <table class="data-table cs-table">
-            <caption>Bench tests for the first prototype, each with a pass criterion set before building.</caption>
-            <thead>
-              <tr><th scope="col">Test</th><th scope="col">Pass if</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Grip force vs. setpoint</th><td>Within &plusmn;0.3&nbsp;N at 0.5, 1 and 2&nbsp;N</td></tr>
-              <tr><th scope="row">Egg</th><td>10 lifts, held 10&nbsp;s at 1.5&nbsp;N or less, no slip</td></tr>
-              <tr><th scope="row">Ping pong ball</th><td>10 lifts at 0.5&nbsp;N, no dent</td></tr>
-              <tr><th scope="row">100&nbsp;g rock</th><td>10 lifts, held 10&nbsp;s at 2&nbsp;N, no slip</td></tr>
-              <tr><th scope="row">Stroke and size range</th><td>0 to 80&nbsp;mm measured with calipers; 10 to 75&nbsp;mm objects without changes</td></tr>
-              <tr><th scope="row">Backlash</th><td>Under 1&nbsp;mm at the fingertip</td></tr>
-              <tr><th scope="row">Sensor drift</th><td>Within &plusmn;10% over 30&nbsp;min</td></tr>
-              <tr><th scope="row">Endurance</th><td>500 open-close cycles, no cracks</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <p class="cs-sum">Each bench test has its pass mark set before the first print.</p>
+        <ul class="cs-reqs" role="list">
+          <li><span>Egg</span><b>10 lifts, no slip</b><small>Held 10&nbsp;s at 1.5&nbsp;N or less</small></li>
+          <li><span>Ping pong ball</span><b>10 lifts, no dent</b><small>At 0.5&nbsp;N</small></li>
+          <li><span>100&nbsp;g rock</span><b>10 lifts, no slip</b><small>Held 10&nbsp;s at 2&nbsp;N</small></li>
+          <li><span>Force accuracy</span><b>&plusmn;0.3&nbsp;N</b><small>At 0.5, 1 and 2&nbsp;N setpoints</small></li>
+        </ul>
+        <details class="cs-more">
+          <summary>All eight tests <small>Pass criteria</small></summary>
+          <div class="cs-more__body">
+            <div class="table-scroll">
+              <table class="data-table cs-table">
+                <thead>
+                  <tr><th scope="col">Test</th><th scope="col">Pass if</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Grip force vs. setpoint</th><td>Within &plusmn;0.3&nbsp;N at 0.5, 1 and 2&nbsp;N</td></tr>
+                  <tr><th scope="row">Egg</th><td>10 lifts, held 10&nbsp;s at 1.5&nbsp;N or less, no slip</td></tr>
+                  <tr><th scope="row">Ping pong ball</th><td>10 lifts at 0.5&nbsp;N, no dent</td></tr>
+                  <tr><th scope="row">100&nbsp;g rock</th><td>10 lifts, held 10&nbsp;s at 2&nbsp;N, no slip</td></tr>
+                  <tr><th scope="row">Stroke and size range</th><td>0 to 80&nbsp;mm measured with calipers; 10 to 75&nbsp;mm objects without changes</td></tr>
+                  <tr><th scope="row">Backlash</th><td>Under 1&nbsp;mm at the fingertip</td></tr>
+                  <tr><th scope="row">Sensor drift</th><td>Within &plusmn;10% over 30&nbsp;min</td></tr>
+                  <tr><th scope="row">Endurance</th><td>500 open-close cycles, no cracks</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>
 
-      <!-- 6. ASSUMPTIONS AND NEXT STEPS -->
-      <section class="cs-sec" aria-labelledby="cs-limits">
-        <h2 id="cs-limits">Assumptions and next steps</h2>
-        <ul class="cs-bullets">
-          <li><strong>Calculated values.</strong> Force, stroke and speed come from the servo datasheet and the geometry. The prototype will show how much friction takes off the 3.6&nbsp;N.</li>
-          <li><strong>FSRs are not load cells.</strong> They are thin enough to sit behind a pad, but they drift and are nonlinear, so their readings need calibrating to force before the loop can be tuned.</li>
-          <li><strong>Backlash.</strong> Any play in the gears becomes force error, which is why the gear profile was chosen to minimize it and backlash is on the test list.</li>
-        </ul>
-        <h3 class="cs-h3 cs-after-table">Next</h3>
-        <ol class="cs-next">
-          <li>Print and assemble the prototype.</li>
-          <li>Calibrate the FSR readings to force, then tune the controller gain.</li>
-          <li>Run the bench tests and post the results here.</li>
-        </ol>
+      <!-- 05. STATUS -->
+      <section class="cs-sec" aria-labelledby="cs-status">
+        <span class="cs-step">05</span>
+        <h2 id="cs-status">Where it stands</h2>
+        <div class="cs-role">
+          <div>
+            <h3 class="cs-h3">Done</h3>
+            <ul class="cs-bullets">
+              <li>Mechanism, CAD and part design in SolidWorks.</li>
+              <li>Force and stroke calculations.</li>
+              <li>Sensor, controller and power selection.</li>
+              <li>Control loop in C++.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="cs-h3">Next</h3>
+            <ol class="cs-next">
+              <li>Print and assemble the prototype.</li>
+              <li>Calibrate the sensors, then tune the controller.</li>
+              <li>Run the bench tests and post the results here.</li>
+            </ol>
+          </div>
+        </div>
+        <details class="cs-more">
+          <summary>Assumptions to check on the prototype</summary>
+          <div class="cs-more__body">
+            <ul class="cs-bullets">
+              <li><strong>Calculated values.</strong> Force, stroke and speed come from the servo datasheet and the geometry. The prototype will show how much friction takes off the 3.6&nbsp;N.</li>
+              <li><strong>FSRs are not load cells.</strong> They are thin enough to sit behind a pad, but they drift and are nonlinear, so their readings need calibrating to force before the loop can be tuned.</li>
+              <li><strong>Backlash.</strong> Any play in the gears becomes force error, which is why the gear profile was chosen to minimize it and backlash is on the test list.</li>
+            </ul>
+          </div>
+        </details>
       </section>
 
 

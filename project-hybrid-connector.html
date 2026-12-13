@@ -27,6 +27,7 @@
   <script src="assets/page-transitions.js"></script>
   <!-- Google Analytics: the Measurement ID is set in assets/analytics.js -->
   <script src="assets/analytics.js" async></script>
+  <script src="assets/cs-toc.js" defer></script>
 </head>
 <body>
 
@@ -61,7 +62,8 @@
           </a>
           <h1>Hybrid Connector Concept Design</h1>
         </div>
-        <p class="cs-lead">A concept design I developed at Amphenol for a future product: one plug that mates a duplex fibre pair and two power contacts in one push and releases with one trigger, in two moulded parts with no fasteners. Checked against published industry targets, it passes all four: snap-fit strain, push-on force, cap retention and panel-fit capability. It hasn&rsquo;t been built yet, so these are analysis results.</p>
+        <p class="cs-lead">One plug that connects a fibre pair and power in one push and releases with one trigger, made from two moulded parts with no screws. A concept design for a future product.</p>
+        <p class="cs-roleline"><strong>My role:</strong> as a design engineering intern at Amphenol, I developed the concept and CAD, ran the snap-fit FEA and the tolerance stack-up, and presented it in a design review to engineering management.</p>
         <div class="cs-intro__bottom">
           <p class="cs-meta">Design Engineering Intern &middot; Amphenol, Markham &middot; Sep&ndash;Dec 2026 &middot; Concept design for a future product, unreleased</p>
           <div class="skill-tags">
@@ -100,33 +102,68 @@
       </div>
       <p class="cs-metrics-note">Results from CAD and analysis of a concept design. It has not been prototyped or tested.</p>
 
-      <!-- 2. PROBLEM -->
+      <nav class="cs-toc" aria-label="On this page">
+        <ol role="list">
+          <li><a href="#cs-problem"><span>01</span>Problem</a></li>
+          <li><a href="#cs-design"><span>02</span>Design</a></li>
+          <li><a href="#cs-targets"><span>03</span>Checks</a></li>
+          <li><a href="#cs-fea"><span>04</span>Snap-fit FEA</a></li>
+          <li><a href="#cs-stack"><span>05</span>Fit</a></li>
+          <li><a href="#cs-status"><span>06</span>Status</a></li>
+        </ol>
+      </nav>
+
+      <!-- 01. PROBLEM -->
       <section class="cs-sec" aria-labelledby="cs-problem">
+        <span class="cs-step">01</span>
         <h2 id="cs-problem">The problem</h2>
-        <div class="cs-prose">
-          <p>Equipment that needs fibre and power at each port usually takes two connectors: two plugs to route, two pushes to mate, two latches to release. The goal was one plug that carries both.</p>
-          <ul class="spec-list" role="list">
-            <li><span class="spec-name">Standard optics</span><span class="spec-value">Use purchased LC fibre connectors as they are, so the optical side stays standard.</span></li>
-            <li><span class="spec-name">One action</span><span class="spec-value">Fibre and power mate in one push and release with one trigger.</span></li>
-            <li><span class="spec-name">Simple to build</span><span class="spec-value">Few moulded parts, no fasteners, and only one way to plug it in.</span></li>
-          </ul>
+        <p class="cs-sum">Equipment that needs fibre and power at each port usually takes two connectors. The goal was one plug that carries both.</p>
+        <div class="cs-vs" role="img" aria-label="Today: a fibre plug and a separate power plug, so two plugs, two pushes and two latches. This design: one hybrid plug, one push and one trigger.">
+          <div>
+            <h3>Today</h3>
+            <svg viewBox="0 0 300 120" aria-hidden="true" focusable="false">
+              <g fill="#ffffff" stroke="#94a3b8" stroke-width="2">
+                <rect x="30" y="20" width="100" height="36" rx="6"/>
+                <rect x="30" y="72" width="100" height="36" rx="6"/>
+              </g>
+              <g stroke="#f97316" stroke-width="3" fill="none"><path d="M130 32 H200 M130 44 H200"/></g>
+              <g stroke="#475569" stroke-width="3" fill="none"><path d="M130 84 H200 M130 96 H200"/></g>
+              <g font-size="13" fill="#1e293b" text-anchor="middle"><text x="80" y="43">Fibre</text><text x="80" y="95">Power</text></g>
+              <g font-size="12" fill="#64748b"><text x="208" y="42">cable 1</text><text x="208" y="94">cable 2</text></g>
+            </svg>
+            <p>2 plugs, 2 pushes, 2 latches</p>
+          </div>
+          <div>
+            <h3>This design</h3>
+            <svg viewBox="0 0 300 120" aria-hidden="true" focusable="false">
+              <rect x="30" y="20" width="100" height="88" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+              <g stroke="#f97316" stroke-width="3" fill="none"><path d="M130 52 H200 M130 60 H200"/></g>
+              <g stroke="#475569" stroke-width="3" fill="none"><path d="M130 70 H200 M130 78 H200"/></g>
+              <g font-size="13" fill="#1e293b" text-anchor="middle"><text x="80" y="58">Fibre</text><text x="80" y="76">+ power</text></g>
+              <text x="208" y="70" font-size="12" fill="#64748b">one plug</text>
+            </svg>
+            <p>1 plug, 1 push, 1 trigger to release</p>
+          </div>
         </div>
+        <ul class="cs-reqs" role="list" style="margin-top: 1.25rem">
+          <li><span>Optics</span><b>Standard LC connectors</b><small>Bought parts, used as they are</small></li>
+          <li><span>Use</span><b>One push, one trigger</b><small>Fibre and power mate and release together</small></li>
+          <li><span>Build</span><b>Few parts, no fasteners</b><small>Moulded parts that snap together</small></li>
+          <li><span>Safety</span><b>One way in</b><small>Keyed so it can&rsquo;t be plugged in upside down</small></li>
+        </ul>
       </section>
 
-      <!-- 3. DESIGN -->
+      <!-- 02. DESIGN -->
       <section class="cs-sec" aria-labelledby="cs-design">
-        <h2 id="cs-design">The design</h2>
-        <div class="hc-row">
-          <div class="cs-prose">
-          <p>Two moulded parts and a few purchased ones make the plug.</p>
+        <span class="cs-step">02</span>
+        <h2 id="cs-design">The design: two moulded parts</h2>
+        <div class="cs-duo">
           <ul class="cs-bullets">
-            <li><strong>Body.</strong> I merged the power plug into the moulded body, so the keyed power nose and the cradles that locate both LC connectors mould as one part. The key lets it mate only one way.</li>
-            <li><strong>Cap.</strong> It replaces the LC duplex clip. Two snap hooks lock it onto the body and trap the LCs, and its trigger presses both LC latches at once.</li>
-            <li><strong>One latch.</strong> The LC connectors&rsquo; own latches hold the whole plug, fibre and power, so there is no second latch to design or to release.</li>
-            <li><strong>Assembly, no fasteners.</strong> Power terminals push into the body from the rear, the LCs drop into their cradles, and the cap snaps on.</li>
+            <li><strong>Body.</strong> The power plug is moulded into the body, together with cradles that hold both LC connectors. A key lets it mate only one way.</li>
+            <li><strong>Cap.</strong> Two snap hooks lock it onto the body and trap the LCs. Its trigger presses both LC latches at once.</li>
+            <li><strong>One latch.</strong> The LCs&rsquo; own latches hold the whole plug, so there is no second latch to design or release.</li>
           </ul>
-        </div>
-          <figure class="cs-fig cs-fig--bare hc-row__fig">
+          <figure class="cs-fig cs-fig--bare">
             <div class="cs-fig__media">
               <img src="images/hybrid/hybrid-exploded-cut-955.webp"
                    srcset="images/hybrid/hybrid-exploded-cut-600.webp 600w, images/hybrid/hybrid-exploded-cut-955.webp 955w"
@@ -135,34 +172,55 @@
                    alt="Exploded CAD render: the light grey cap lifted above the dark moulded body, which has the keyed power nose at its front, with two crimped power terminals and their wires behind it." />
             </div>
             <figcaption class="cs-fig__cap">
-              <p class="cs-fig__note">Cap above, body with the moulded-in power nose below, terminals behind.</p>
+              <p class="cs-fig__note">Cap above, body with the moulded-in power nose below, power terminals behind.</p>
             </figcaption>
           </figure>
         </div>
+        <figure class="cs-fig cs-ph cs-ph--wide" data-placeholder="hybrid-assembly-steps" style="--ph-ratio: 3 / 1">
+          <div class="cs-fig__media">
+            <p class="cs-ph__inner"><b>Image coming</b>Assembly in three steps: power terminals push into the body, LCs drop into their cradles, cap snaps on</p>
+          </div>
+          <figcaption class="cs-fig__cap">
+            <p class="cs-fig__note">No screws and no tools: three pushes and it&rsquo;s built.</p>
+          </figcaption>
+        </figure>
       </section>
 
-      <!-- 4. TARGETS -->
-      <section class="cs-sec" aria-labelledby="cs-targets">
+      <!-- 03. CHECKS -->
+      <section class="cs-sec cs-checks" aria-labelledby="cs-targets">
+        <span class="cs-step">03</span>
         <h2 id="cs-targets">Checked against published targets</h2>
-        <p class="cs-prose-line">No standard covers a hybrid fibre-and-power plug, so I judged each number against the nearest published one: a snap-fit design guide for the hooks, an automotive ergonomics spec for hand force, an LC connector spec for retention, and the automotive quality standard for fit capability.</p>
-        <div class="table-scroll">
-          <table class="data-table cs-table">
-            <thead>
-              <tr><th scope="col">Check</th><th scope="col">My design</th><th scope="col">Target</th><th scope="col">Result</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Snap-fit strain going on</th><td>2.1%</td><td>&le;&nbsp;4% for unfilled PC, one-time snap (<a href="https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf" target="_blank" rel="noopener noreferrer">Bayer snap-fit guide</a>); about 2.4% if snapped on and off often</td><td><strong class="cs-delta">Pass, 1.9&times;</strong></td></tr>
-              <tr><th scope="row">Cap push-on force</th><td>~25&nbsp;N</td><td>&lt;&nbsp;75&nbsp;N for hand assembly (<a href="https://saemobilus.sae.org/standards/uscar25-2-ergonomics-specification-electrical-connections" target="_blank" rel="noopener noreferrer">SAE/USCAR-25</a>)</td><td><strong class="cs-delta">Pass, 3&times;</strong></td></tr>
-              <tr><th scope="row">Cap retention, at first yield</th><td>~24&nbsp;N</td><td>&ge;&nbsp;19.4&nbsp;N side pull (<a href="https://pt.commscope.com/globalassets/digizuite/41819-108-2189-g-pdf.pdf" target="_blank" rel="noopener noreferrer">LC spec, TIA-568-C.3</a>); 40&nbsp;N applies only if an axial cable pull reaches the hooks</td><td><strong class="cs-delta">Pass, 1.2&times;</strong></td></tr>
-              <tr><th scope="row">Panel-fit capability</th><td>Z&nbsp;=&nbsp;4.4 (Cpk&nbsp;&asymp;&nbsp;1.47)</td><td>Cpk&nbsp;&ge;&nbsp;1.33 in production; 1.67 for an initial study (<a href="https://sas.uwaterloo.ca/~shsteine/papers/cap.pdf" target="_blank" rel="noopener noreferrer">AIAG PPAP</a>)</td><td><strong class="cs-delta">Pass at 1.33</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="cs-prose-line hc-after-table">Two caveats. Which retention target applies depends on the load path from the power wires to the LCs. And reaching 1.67 would need Z&nbsp;&ge;&nbsp;5, which the supplier tolerances or a small shift in the nominal fit could give.</p>
+        <p class="cs-sum">No standard covers a hybrid fibre-and-power plug, so I judged each number against the nearest published target.</p>
+        <ul class="cs-reqs" role="list">
+          <li><span>Snap-fit strain</span><b>2.1%</b><small>Target &le;&nbsp;4% for this plastic</small><em class="cs-pass">Pass, 1.9&times;</em></li>
+          <li><span>Push-on force</span><b>~25&nbsp;N</b><small>Target &lt;&nbsp;75&nbsp;N by hand</small><em class="cs-pass">Pass, 3&times;</em></li>
+          <li><span>Cap retention</span><b>~24&nbsp;N</b><small>Target &ge;&nbsp;19.4&nbsp;N side pull</small><em class="cs-pass">Pass, 1.2&times;</em></li>
+          <li><span>Panel fit</span><b>Cpk&nbsp;1.47</b><small>Target &ge;&nbsp;1.33 in production</small><em class="cs-pass">Pass</em></li>
+        </ul>
+        <details class="cs-more">
+          <summary>Where each target comes from <small>Sources and caveats</small></summary>
+          <div class="cs-more__body">
+            <div class="table-scroll">
+              <table class="data-table cs-table">
+                <thead>
+                  <tr><th scope="col">Check</th><th scope="col">My design</th><th scope="col">Target</th><th scope="col">Result</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Snap-fit strain going on</th><td>2.1%</td><td>&le;&nbsp;4% for unfilled PC, one-time snap (<a href="https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf" target="_blank" rel="noopener noreferrer">Bayer snap-fit guide</a>); about 2.4% if snapped on and off often</td><td><strong class="cs-delta">Pass, 1.9&times;</strong></td></tr>
+                  <tr><th scope="row">Cap push-on force</th><td>~25&nbsp;N</td><td>&lt;&nbsp;75&nbsp;N for hand assembly (<a href="https://saemobilus.sae.org/standards/uscar25-2-ergonomics-specification-electrical-connections" target="_blank" rel="noopener noreferrer">SAE/USCAR-25</a>)</td><td><strong class="cs-delta">Pass, 3&times;</strong></td></tr>
+                  <tr><th scope="row">Cap retention, at first yield</th><td>~24&nbsp;N</td><td>&ge;&nbsp;19.4&nbsp;N side pull (<a href="https://pt.commscope.com/globalassets/digizuite/41819-108-2189-g-pdf.pdf" target="_blank" rel="noopener noreferrer">LC spec, TIA-568-C.3</a>); 40&nbsp;N applies only if an axial cable pull reaches the hooks</td><td><strong class="cs-delta">Pass, 1.2&times;</strong></td></tr>
+                  <tr><th scope="row">Panel-fit capability</th><td>Z&nbsp;=&nbsp;4.4 (Cpk&nbsp;&asymp;&nbsp;1.47)</td><td>Cpk&nbsp;&ge;&nbsp;1.33 in production; 1.67 for an initial study (<a href="https://sas.uwaterloo.ca/~shsteine/papers/cap.pdf" target="_blank" rel="noopener noreferrer">AIAG PPAP</a>)</td><td><strong class="cs-delta">Pass at 1.33</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cs-prose-line">Two caveats. Which retention target applies depends on the load path from the power wires to the LCs. And reaching 1.67 would need Z&nbsp;&ge;&nbsp;5, which the supplier tolerances or a small shift in the nominal fit could give.</p>
+          </div>
+        </details>
       </section>
 
-      <!-- 5. SNAP-FIT FEA -->
+      <!-- 04. SNAP-FIT FEA -->
       <section class="cs-sec" aria-labelledby="cs-fea">
+        <span class="cs-step">04</span>
         <h2 id="cs-fea">Snap-fit FEA: the cap holds about 24&nbsp;N</h2>
         <div class="hc-fea-row">
           <figure class="cs-fig hc-fea-fig">
@@ -191,24 +249,27 @@
           <div class="hc-fea-text">
             <div class="hc-bigstat">
               <p class="hc-bigstat__value">&asymp;&nbsp;24&nbsp;N <span>about 2.4&nbsp;kg (5&nbsp;lb) of pull</span></p>
-              <p class="hc-bigstat__label">What the cap holds before its two hooks start to deform (about 12&nbsp;N per hook)</p>
+              <p class="hc-bigstat__label">What the cap holds before its two hooks start to deform</p>
             </div>
-            <h3 class="cs-h3">What it means</h3>
             <ul class="cs-bullets">
-              <li>The two hooks lock the cap onto the body, and their back-angled faces stop it sliding off.</li>
-              <li>24&nbsp;N is a cautious figure: it&rsquo;s where the plastic first starts to give, not where it breaks.</li>
-              <li>Going on, peak strain is 2.1% with ~25&nbsp;N push-on. A 30&deg; lead-in would halve that to ~13&nbsp;N with no loss of hold.</li>
+              <li>That&rsquo;s where the plastic first starts to give, not where it breaks, so it&rsquo;s a cautious number.</li>
+              <li>Pushing the cap on takes ~25&nbsp;N. A 30&deg; lead-in would halve that with no loss of hold.</li>
             </ul>
-            <h3 class="cs-h3">How I found it</h3>
-            <p class="hc-fea-how">SolidWorks FEA: one hook pulled with 10&nbsp;N, then scaled up to the plastic&rsquo;s strength limit, and cross-checked by hand calculations.</p>
+            <details class="cs-more">
+              <summary>How I found it</summary>
+              <div class="cs-more__body">
+                <p class="hc-fea-how">SolidWorks FEA on one hook (about 12&nbsp;N each, two hooks): pulled with 10&nbsp;N, then scaled up to the plastic&rsquo;s strength limit, and cross-checked by hand calculations. Peak strain going on is 2.1%.</p>
+              </div>
+            </details>
           </div>
         </div>
       </section>
 
-      <!-- 6. TOLERANCE STACK-UP -->
+      <!-- 05. FIT -->
       <section class="cs-sec" aria-labelledby="cs-stack">
-        <h2 id="cs-stack">Tolerance stack-up</h2>
-        <p class="cs-prose-line">With the LC resting on the floor of its adapter opening, the power nose must still clear the top of its receptacle opening. So the gap on the plug has to be larger than the matching span on the panel.</p>
+        <span class="cs-step">05</span>
+        <h2 id="cs-stack">Will it fit every panel? Tolerance stack-up</h2>
+        <p class="cs-sum">Real parts are never exactly their drawing size. With the LC sitting on the floor of its opening, the power nose must still clear the top of its socket, on every part made.</p>
         <figure class="cs-fig hc-stack">
           <div class="cs-fig__media">
             <div class="hc-stack__pair">
@@ -243,30 +304,38 @@
             <p class="hc-stack__rule">It fits when the plug gap (1) is larger than the panel span (2 + 3 + 4 + 5). Schematic, not to scale.</p>
           </div>
         </figure>
-        <p class="cs-prose-line hc-after-table"><strong>Five tolerances:</strong> 1 the plug body, from LC pocket floor to nose top &middot; 2 the LC adapter &middot; 3 the power receptacle &middot; 4 the panel web between the cut-outs &middot; 5 seating play. The LC body drops out of the loop, because the same face locates it in the plug and in the adapter.</p>
-        <div class="table-scroll">
-          <table class="data-table cs-table">
-            <thead>
-              <tr><th scope="col">Method</th><th scope="col">Assumes</th><th scope="col">Result</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Worst case</th><td>Every tolerance at its limit at once</td><td>0.09&nbsp;mm over; the LC connector&rsquo;s float and a lead-in chamfer on the power nose absorb it</td></tr>
-              <tr><th scope="row">RSS (3&sigma;)</th><td>Independent, centred, normal tolerances</td><td><strong class="cs-delta">Fits: Z&nbsp;=&nbsp;4.4</strong>, about 5 in a million won&rsquo;t fit</td></tr>
-              <tr><th scope="row">Modified RSS (&times;1.5)</th><td>RSS with room for process shifts</td><td>Just over, by about 0.005&nbsp;mm</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="cs-prose-line hc-after-table">Four of the five tolerances are typical values (&plusmn;0.05&nbsp;mm) until supplier drawings arrive, so the next step is a rerun with the real ones.</p>
+        <p class="cs-sum cs-after-fig"><strong>Result:</strong> about 5 in a million plugs wouldn&rsquo;t fit (Z&nbsp;=&nbsp;4.4), better than the production target.</p>
+        <details class="cs-more">
+          <summary>The five tolerances and three methods <small>Worst case, RSS, modified RSS</small></summary>
+          <div class="cs-more__body">
+            <p class="cs-prose-line"><strong>Five tolerances:</strong> 1 the plug body, from LC pocket floor to nose top &middot; 2 the LC adapter &middot; 3 the power receptacle &middot; 4 the panel web between the cut-outs &middot; 5 seating play. The LC body drops out of the loop, because the same face locates it in the plug and in the adapter.</p>
+            <div class="table-scroll">
+              <table class="data-table cs-table">
+                <thead>
+                  <tr><th scope="col">Method</th><th scope="col">Assumes</th><th scope="col">Result</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Worst case</th><td>Every tolerance at its limit at once</td><td>0.09&nbsp;mm over; the LC connector&rsquo;s float and a lead-in chamfer on the power nose absorb it</td></tr>
+                  <tr><th scope="row">RSS (3&sigma;)</th><td>Independent, centred, normal tolerances</td><td><strong class="cs-delta">Fits: Z&nbsp;=&nbsp;4.4</strong>, about 5 in a million won&rsquo;t fit</td></tr>
+                  <tr><th scope="row">Modified RSS (&times;1.5)</th><td>RSS with room for process shifts</td><td>Just over, by about 0.005&nbsp;mm</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cs-prose-line">Four of the five tolerances are typical values (&plusmn;0.05&nbsp;mm) until supplier drawings arrive, so the next step is a rerun with the real ones.</p>
+          </div>
+        </details>
       </section>
 
-      <!-- 7. STATUS -->
+      <!-- 06. STATUS -->
       <section class="cs-sec" aria-labelledby="cs-status">
+        <span class="cs-step">06</span>
         <h2 id="cs-status">Where it stands</h2>
         <div class="cs-prose">
-          <p>I presented the concept, FEA and stack-up in a 9-slide design review for engineering management. It has not been prototyped. Next steps are a stack-up rerun with supplier tolerances, a full-cap FEA model with a mesh check, GD&amp;T drawings, and push-on and retention tests on samples.</p>
-          <p class="cs-metrics-note">Shared with permission from Amphenol. Dimensions, part numbers, suppliers and program details are left out.</p>
+          <p>I presented the concept, FEA and stack-up in a 9-slide design review for engineering management. It has not been prototyped. Next: a stack-up rerun with supplier tolerances, a full-cap FEA model, GD&amp;T drawings, and push-on and retention tests on samples.</p>
+          <p class="cs-metrics-note" style="margin-top: 0.75rem">Shared with permission from Amphenol. Dimensions, part numbers, suppliers and program details are left out.</p>
         </div>
       </section>
+
 
       <nav class="detail-bottom-nav cs-end" aria-label="More">
         <ul class="home-links" role="list">

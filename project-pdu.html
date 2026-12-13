@@ -28,6 +28,7 @@
   <!-- Google Analytics: the Measurement ID is set in assets/analytics.js -->
   <script src="assets/analytics.js" async></script>
   <script src="assets/lightbox.js" defer></script>
+  <script src="assets/cs-toc.js" defer></script>
 </head>
 <body>
 
@@ -61,7 +62,8 @@
           </a>
           <h1>PDU Relay Enclosure</h1>
         </div>
-        <p class="cs-lead">I designed the 3D-printed enclosure for the power distribution unit (PDU) on UW Formula Electric&rsquo;s race car: the board that fuses and switches power to the car&rsquo;s electronics. It had to fit around a board, connector and mounting points that were already fixed. Three prints got it to a flush fit, and the final version is 20% lighter than the first.</p>
+        <p class="cs-lead">The 3D-printed enclosure for the power distribution unit (PDU) on UW Formula Electric&rsquo;s race car. Three prints got it to a flush fit, and the final one is 20% lighter than the first.</p>
+        <p class="cs-roleline"><strong>My role:</strong> I owned the enclosure from requirements to final part: parametric CAD in SolidWorks, slicing and printing, fit checks against the real board, and every revision.</p>
         <div class="cs-intro__bottom">
           <p class="cs-meta">UW Formula Electric &middot; Mechanical Design &amp; Composites Member, firmware subteam &middot; Fall 2025</p>
           <div class="skill-tags">
@@ -101,79 +103,46 @@
         </div>
       </div>
 
-      <!-- 2. PROBLEM -->
-      <section class="cs-sec" aria-labelledby="cs-problem">
-        <h2 id="cs-problem">The problem</h2>
-        <div class="cs-split">
-          <div class="cs-prose">
-            <p>The PDU board needs an enclosure to protect it on the car. Everything the enclosure touches was already decided: the board&rsquo;s outline, where its main connector sits, and the mounting points on the car. My job was to design a box that fits all of them at once, without adding mass the car doesn&rsquo;t need.</p>
-            <h3 class="cs-h3">Constraints</h3>
-            <ul class="spec-list" role="list">
-              <li><span class="spec-name">Fixed interfaces</span><span class="spec-value">Board outline, connector position and mounting points could not move, so the enclosure had to fit around them.</span></li>
-              <li><span class="spec-name">Flush fit</span><span class="spec-value">The board seats fully and the connector lines up with its cut-out, with no interference.</span></li>
-              <li><span class="spec-name">Light</span><span class="spec-value">Every gram counts on a race car, so no material beyond what the structure needs.</span></li>
-              <li><span class="spec-name">Printable</span><span class="spec-value">FDM-printed in PETG, quick to reprint between fit checks.</span></li>
-            </ul>
-          </div>
-          <figure class="cs-fig cs-fig--portrait cs-fig--bare">
-            <a class="cs-fig__media" href="images/pdu/pdu-cad-section-888.webp" data-lightbox>
-              <img src="images/pdu/pdu-cad-section-888.webp"
-                   width="888" height="710" loading="lazy" decoding="async"
-                   alt="CAD section view through the enclosure, cut lengthwise to show the wall thickness, the raised rim around the opening, and the internal geometry." />
-              <span class="visually-hidden">(opens full-size image)</span>
-            </a>
-            <figcaption class="cs-fig__cap">
-              <h3 class="cs-fig__title">Section view: internal geometry and mounting features</h3>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- 3. ROLE -->
-      <section class="cs-sec" aria-labelledby="cs-role">
-        <h2 id="cs-role">My role</h2>
-        <div class="cs-split cs-split--photo">
-          <ul class="cs-bullets">
-            <li>Mechanical Design &amp; Composites Member, working on the firmware subteam, Fall 2025.</li>
-            <li>Owned the enclosure: requirements, parametric CAD in SolidWorks, slicing and printing, fit checks against the real board, and every revision.</li>
-          </ul>
-          <figure class="cs-fig">
-            <div class="cs-fig__media">
-              <img src="images/exp/uwfe-480.webp"
-                   srcset="images/exp/uwfe-480.webp 480w, images/exp/uwfe-960.webp 960w"
-                   sizes="(max-width: 899px) min(calc(100vw - 4rem), 480px), 300px"
-                   width="480" height="320" loading="lazy" decoding="async"
-                   alt="Two of UW Formula Electric&rsquo;s yellow and black race cars on display indoors" />
-            </div>
-            <figcaption class="cs-fig__cap">
-              <h3 class="cs-fig__title">UW Formula Electric&rsquo;s race cars</h3>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- 4. APPROACH -->
-      <section class="cs-sec" aria-labelledby="cs-approach">
-        <h2 id="cs-approach">Approach: model it, print it, fit it, fix it</h2>
-        <ol class="calc-list cs-steps" role="list">
-          <li>
-            <p class="calc-step__name">Drive the CAD from the fixed interfaces</p>
-            <p class="calc-step__body">Built the enclosure as a parametric SolidWorks model, with the board outline, connector cut-out and mounting holes as the driving dimensions. A fit problem then takes one dimension change to fix.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Find the stack-up the CAD didn&rsquo;t show</p>
-            <p class="calc-step__body">On the first prints, the board would not seat. Small tolerances in the board, the connector and the printed walls added up past the clearances I had modelled: a tolerance stack-up. I adjusted those clearances in the parametric model until the board seated.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Check every change against the real hardware</p>
-            <p class="calc-step__body">Each print was measured, then fit-tested with the actual PDU board and connector. The third print seated flush with no interference.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Take out what the structure doesn&rsquo;t need</p>
-            <p class="calc-step__body">Thinned the walls, removed non-structural material and filleted the corners, while keeping material where the mounting tabs carry load. The final version is 20% lighter than the first print.</p>
-          </li>
+      <nav class="cs-toc" aria-label="On this page">
+        <ol role="list">
+          <li><a href="#cs-problem"><span>01</span>Problem</a></li>
+          <li><a href="#cs-design"><span>02</span>Design</a></li>
+          <li><a href="#cs-approach"><span>03</span>Prints</a></li>
+          <li><a href="#cs-learned"><span>04</span>Takeaways</a></li>
         </ol>
+      </nav>
 
+      <!-- 01. PROBLEM -->
+      <section class="cs-sec" aria-labelledby="cs-problem">
+        <span class="cs-step">01</span>
+        <h2 id="cs-problem">The problem</h2>
+        <div class="cs-duo">
+          <p class="cs-sum">The PDU board fuses and switches power to the car&rsquo;s electronics, and it needs a box to protect it. Everything the box touches was already fixed: the board&rsquo;s shape, its connector and the mounting points on the car.</p>
+            <figure class="cs-fig">
+              <div class="cs-fig__media">
+                <img src="images/exp/uwfe-480.webp"
+                     srcset="images/exp/uwfe-480.webp 480w, images/exp/uwfe-960.webp 960w"
+                     sizes="(max-width: 899px) min(calc(100vw - 4rem), 480px), 300px"
+                     width="480" height="320" loading="lazy" decoding="async"
+                     alt="Two of UW Formula Electric&rsquo;s yellow and black race cars on display indoors" />
+              </div>
+              <figcaption class="cs-fig__cap">
+                <h3 class="cs-fig__title">UW Formula Electric&rsquo;s race cars</h3>
+              </figcaption>
+            </figure>
+        </div>
+        <ul class="cs-reqs" role="list" style="margin-top: 1.5rem">
+          <li><span>Fixed interfaces</span><b>Fit around them</b><small>Board, connector and mounts could not move</small></li>
+          <li><span>Fit</span><b>Flush, no interference</b><small>Board seats fully, connector lines up with its cut-out</small></li>
+          <li><span>Mass</span><b>As light as possible</b><small>Every gram counts on a race car</small></li>
+          <li><span>Build</span><b>3D-printed PETG</b><small>Quick to reprint between fit checks</small></li>
+        </ul>
+      </section>
+
+      <!-- 02. DESIGN -->
+      <section class="cs-sec" aria-labelledby="cs-design">
+        <span class="cs-step">02</span>
+        <h2 id="cs-design">The design</h2>
         <figure class="cs-fig cs-fig--wide cs-fig--bare">
           <a class="cs-fig__media" href="images/pdu/pdu-cad-iso-1386.webp" data-lightbox>
             <img src="images/pdu/pdu-cad-iso-1386.webp"
@@ -187,32 +156,50 @@
             <h3 class="cs-fig__title">Final CAD: mounting tabs at the fixed chassis points, material removed elsewhere</h3>
           </figcaption>
         </figure>
-      </section>
-
-      <!-- 5. RESULTS -->
-      <section class="cs-sec" aria-labelledby="cs-results">
-        <h2 id="cs-results">Results: first print vs. final</h2>
-        <div class="table-scroll">
-          <table class="data-table cs-table">
-            <caption>What changed between the first print and the third.</caption>
-            <thead>
-              <tr><th scope="col">Result</th><th scope="col">First print</th><th scope="col">Final (third) print</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Fit</th><td>Board would not seat (tolerance stack-up)</td><td>Board and connector seat flush, no interference</td></tr>
-              <tr><th scope="row">Mass</th><td>About 300&nbsp;g</td><td><strong class="cs-delta">&minus;20%</strong></td></tr>
-            </tbody>
-          </table>
+        <div class="cs-duo cs-duo--flip" style="margin-top: 2rem">
+          <ul class="cs-bullets">
+            <li><strong>Driven by the fixed parts.</strong> The board outline, connector cut-out and mounting holes are the model&rsquo;s driving dimensions, so a fit problem takes one number change to fix.</li>
+            <li><strong>Material only where it works.</strong> Thin walls and filleted corners, with extra material kept at the mounting tabs that carry load.</li>
+          </ul>
+            <figure class="cs-fig cs-fig--bare">
+              <a class="cs-fig__media" href="images/pdu/pdu-cad-section-888.webp" data-lightbox>
+                <img src="images/pdu/pdu-cad-section-888.webp"
+                     width="888" height="710" loading="lazy" decoding="async"
+                     alt="CAD section view through the enclosure, cut lengthwise to show the wall thickness, the raised rim around the opening, and the internal geometry." />
+                <span class="visually-hidden">(opens full-size image)</span>
+              </a>
+              <figcaption class="cs-fig__cap">
+                <h3 class="cs-fig__title">Section view: internal geometry and mounting features</h3>
+              </figcaption>
+            </figure>
         </div>
       </section>
 
-      <!-- 6. LESSONS / OTHER WORK -->
+      <!-- 03. PRINTS -->
+      <section class="cs-sec" aria-labelledby="cs-approach">
+        <span class="cs-step">03</span>
+        <h2 id="cs-approach">Three prints to a flush fit</h2>
+        <ol class="cs-next cs-sum">
+          <li><strong>Print 1 didn&rsquo;t fit.</strong> Small tolerances in the board, connector and printed walls added up past my clearances: a tolerance stack-up.</li>
+          <li><strong>Fix in the model.</strong> I opened up those clearances in the parametric CAD and checked each print against the real board and connector.</li>
+          <li><strong>Print 3 seated flush,</strong> with no interference, and 20% lighter than print 1 (about 300&nbsp;g).</li>
+        </ol>
+        <figure class="cs-fig cs-ph" data-placeholder="pdu-print1-vs-final" style="--ph-ratio: 16 / 9">
+          <div class="cs-fig__media">
+            <p class="cs-ph__inner"><b>Image coming</b>First print beside the final one (photo), or the two CAD versions side by side from the same angle</p>
+          </div>
+        </figure>
+
+      </section>
+
+      <!-- 04. TAKEAWAYS -->
       <section class="cs-sec" aria-labelledby="cs-learned">
+        <span class="cs-step">04</span>
         <h2 id="cs-learned">What I took from it</h2>
         <ul class="cs-bullets">
-          <li><strong>Fits fail at the stack-up, not the nominal.</strong> Each dimension was fine on its own; the sum of small tolerances stopped the board seating. Clearances have to come from the stack-up.</li>
-          <li><strong>Parametric models make iteration cheap.</strong> Driving the model from the interfaces meant each fix was one dimension change and a reprint.</li>
-          <li><strong>Also on the team:</strong> I hand-built composite parts, moulding the undertray and laying up carbon fibre plating, and machined components on the team&rsquo;s shop equipment.</li>
+          <li><strong>Fits fail at the stack-up, not the nominal.</strong> Each dimension was fine on its own; together they stopped the board seating. Clearances have to come from the stack-up.</li>
+          <li><strong>Parametric models make iteration cheap.</strong> Each fix was one number change and a reprint.</li>
+          <li><strong>Also on the team:</strong> I moulded the undertray, laid up carbon fibre plating and machined parts on the team&rsquo;s shop equipment.</li>
         </ul>
       </section>
 
