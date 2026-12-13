@@ -3649,6 +3649,23 @@ html.lightbox-open { overflow: hidden; }
   .mf-pin i { display: none; }
 }
 
+/* Credit, voice and next-steps lines on project pages */
+.cs-credit {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  max-width: 60ch;
+}
+.cs-voice,
+.cs-next-line {
+  margin-block: var(--space-md);
+  color: var(--color-text);
+  line-height: 1.7;
+  max-width: 70ch;
+}
+.cs-next-line strong { color: var(--color-accent); }
+
 /* ============================================================
    PHONES: DENSER PROJECT PAGES (640px and narrower only)
    Smaller type and tighter spacing so a page reads through quickly;
@@ -3696,6 +3713,9 @@ html.lightbox-open { overflow: hidden; }
   .cs-key { padding: 0.8rem 0.9rem; }
   .cs-table { font-size: 0.74rem; }
   .cs-next { font-size: 0.9rem; line-height: 1.55; }
+  .cs-credit { font-size: 0.85rem; line-height: 1.5; margin-top: 0.5rem; }
+  .cs-voice,
+  .cs-next-line { font-size: 0.9rem; line-height: 1.55; margin-block: 0.75rem; }
 
   /* Figures: smaller pictures, shorter captions */
   .cs-fig + .cs-fig,
