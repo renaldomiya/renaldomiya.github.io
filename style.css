@@ -3648,3 +3648,125 @@ html.lightbox-open { overflow: hidden; }
   .mf-pin { padding: 0.1rem; }
   .mf-pin i { display: none; }
 }
+
+/* ============================================================
+   PHONES: DENSER PROJECT PAGES (640px and narrower only)
+   Smaller type and tighter spacing so a page reads through quickly;
+   pictures shrink to thumbnails, and before/after plots sit side by side
+   as one strip. Any picture or diagram opens full screen when tapped
+   (assets/lightbox.js). Nothing here applies above 640px.
+   ============================================================ */
+.lightbox__cap { display: none; }
+
+@media (max-width: 640px) {
+  /* Type */
+  .cs-page { padding-block: 1.5rem; }
+  .cs-intro { --cs-h1-size: 1.45rem; }
+  .cs-intro h1 { margin-block: 0.75rem 0.5rem; }
+  .cs-lead { font-size: 0.97rem; line-height: 1.55; }
+  .cs-meta { font-size: 0.8rem; }
+  .cs-page h2 { font-size: 1.18rem; margin-bottom: 0.6rem; }
+  .cs-h3 { font-size: 0.95rem; margin-bottom: 0.35rem; }
+  .cs-prose p,
+  .cs-prose-line,
+  .cs-sec > p,
+  .cs-bullets { font-size: 0.9rem; line-height: 1.55; }
+  .cs-bullets { gap: 0.35rem; }
+  .cs-prose .cs-h3 { margin-top: 1rem; }
+  .cs-page .spec-list li { padding-block: 0.45rem; font-size: 0.85rem; }
+  .cs-sec { padding-block: 1.1rem; }
+  .cs-page .skill-tags { gap: 0.35rem; }
+  .cs-page .skill-tag { font-size: 0.72rem; padding: 0.2rem 0.55rem; }
+
+  /* Headline numbers: three compact cards */
+  .cs-metrics { gap: 0.5rem; margin-top: 1rem; }
+  .cs-metrics .result-stat { padding: 0.6rem 0.8rem; }
+  .cs-metrics .result-stat__value { font-size: 1.1rem; }
+  .cs-metrics .result-stat__label { font-size: 0.76rem; margin-top: 2px; }
+  .cs-metrics-note { font-size: 0.76rem; }
+
+  /* Cards: role, numbered steps, key notes */
+  .cs-role { gap: 0.6rem; }
+  .cs-role > div { padding: 0.75rem 0.85rem; }
+  .calc-list { gap: 0.5rem; margin-top: 0.6rem; margin-bottom: 1rem; }
+  .cs-page .calc-list li { padding: 0.7rem 0.8rem 0.7rem 2.6rem; }
+  .cs-page .calc-list li::before { left: 0.75rem; top: 0.75rem; width: 1.35rem; height: 1.35rem; font-size: 0.7rem; }
+  .calc-step__name { font-size: 0.88rem; }
+  .calc-step__body { font-size: 0.82rem; line-height: 1.5; }
+  .cs-key { padding: 0.8rem 0.9rem; }
+  .cs-table { font-size: 0.74rem; }
+  .cs-next { font-size: 0.9rem; line-height: 1.55; }
+
+  /* Figures: smaller pictures, shorter captions */
+  .cs-fig + .cs-fig,
+  .cs-steps + .cs-fig,
+  .cs-key + .cs-fig,
+  .cs-key + .cs-pair { margin-top: 1.25rem; }
+  .cs-fig__cap { margin-top: 0.45rem; }
+  .cs-fig__title { font-size: 0.88rem; line-height: 1.3; }
+  .cs-fig__note { font-size: 0.78rem; line-height: 1.45; margin-top: 0.15rem; }
+  .cs-intro .cs-fig--hero { margin-block: 0.75rem 0; }
+  .cs-fig--hero .cs-fig__media,
+  .cs-fig--wide:not(:has(.xv, video, .cs-diagram)) .cs-fig__media,
+  .cs-fig--portrait .cs-fig__media,
+  .cs-split .cs-fig .cs-fig__media,
+  .hc-row__fig .cs-fig__media { width: fit-content; max-width: 100%; margin-inline: auto; }
+  .cs-fig--hero .cs-fig__media > img { width: auto; max-width: 100%; max-height: 170px; margin-inline: auto; }
+  .cs-fig--wide .cs-fig__media:not(.xv) > img,
+  .cs-split .cs-fig .cs-fig__media > img,
+  .hc-row__fig .cs-fig__media > img { width: auto; max-width: 100%; max-height: 190px; margin-inline: auto; }
+  .cs-fig--portrait { max-width: none; }
+  .cs-fig--portrait .cs-fig__media { padding: 0.5rem; }
+  .cs-fig--portrait img { max-height: 220px; }
+  .cs-split { gap: 1rem; }
+  .hc-fea-fig .cs-fig__media { max-width: 260px; margin-inline: auto; padding: 0.5rem; }
+  .hc-stack .cs-fig__media { padding: 0.6rem; }
+  .hc-bigstat { padding: 0.75rem 0.9rem; }
+  .hc-bigstat__value { font-size: 1.8rem; }
+  .hc-bigstat__label { font-size: 0.8rem; }
+
+  /* Before/after plots: one strip of two, rounded on its outer corners */
+  .cs-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3px; }
+  .cs-pair + .cs-pair { margin-top: 1.25rem; }
+  .cs-pair .cs-fig__media { border-radius: 0; box-shadow: none; }
+  .cs-pair > .cs-fig:first-child .cs-fig__media { border-radius: 14px 0 0 14px; }
+  .cs-pair > .cs-fig:last-child .cs-fig__media { border-radius: 0 14px 14px 0; }
+  .cs-pair .cs-fig__cap { padding-inline: 0.35rem 0.25rem; }
+  .cs-pair .cs-badge { font-size: 0.6rem; padding: 0.1rem 0.4rem; }
+  .cs-pair .cs-fig__title { font-size: 0.78rem; margin-top: 0.25rem; }
+  .cs-pair .cs-fig__note { font-size: 0.72rem; }
+
+  /* Tap to open */
+  .is-tappable { cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .is-tappable:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  .cs-diagram.is-tappable { touch-action: pan-x pan-y; }
+
+  /* Experience photos: shorter thumbnails */
+  .exp-card__photo img { aspect-ratio: 2 / 1; }
+
+  /* The viewer: caption under the picture, diagrams on a white panel */
+  .lightbox__cap {
+    display: block;
+    padding: 0.6rem var(--space-md) calc(0.8rem + env(safe-area-inset-bottom));
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: rgba(255,255,255,.8);
+  }
+  .lightbox__cap[hidden] { display: none; }
+  .lightbox__cap strong { display: block; color: #fff; font-weight: 600; }
+  .lightbox__stage { transition: transform 0.2s ease, opacity 0.2s ease; }
+}
+
+.lightbox__panel {
+  width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  padding: var(--space-sm);
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+}
+.lightbox__panel[hidden],
+.lightbox__stage img[hidden] { display: none; }
+.lightbox__panel svg { display: block; width: 100%; height: auto; min-width: 0; }
+.lightbox__panel .mf-pin { display: none; }
