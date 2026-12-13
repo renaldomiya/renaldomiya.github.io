@@ -208,6 +208,36 @@
         </div>
       </section>
 
+      <!-- 5b. LATCH STRAIN -->
+      <section class="cs-sec" aria-labelledby="cs-strain">
+        <h2 id="cs-strain">Latch strain going on: 2.1% against a 4% limit</h2>
+        <div class="hc-fea-row">
+          <figure class="cs-fig cs-fig--portrait hc-fea-fig">
+            <div class="cs-fig__media">
+              <img src="images/hybrid/hybrid-strain-hook-644.webp"
+                   srcset="images/hybrid/hybrid-strain-hook-480.webp 480w, images/hybrid/hybrid-strain-hook-644.webp 644w"
+                   sizes="(max-width: 899px) calc(100vw - 4rem), 480px"
+                   width="644" height="726" loading="lazy" decoding="async"
+                   alt="SolidWorks strain plot (first principal strain) of one cap hook: a T-shaped slice of the cap wall, fixed along its top edge, with the hook pushed through its full undercut. Most of the part is blue; strain rises at the root fillet where the arm meets the wall, and the hook tip, where the displacement is applied, shows red." />
+            </div>
+            <figcaption class="cs-fig__cap">
+              <p class="cs-fig__note">The red at the hook tip is where the displacement is applied, so it is left out. Peak strain at the root and the arm&rsquo;s front face is 2.1%.</p>
+            </figcaption>
+          </figure>
+          <div class="hc-fea-text">
+            <div class="hc-bigstat">
+              <p class="hc-bigstat__value">2.1% <span>peak strain</span></p>
+              <p class="hc-bigstat__label">Against the 4% one-time snap limit for unfilled PC-type plastic: a 1.9&times; margin</p>
+            </div>
+            <h3 class="cs-h3">Why it matters</h3>
+            <p class="hc-fea-how">The latch locks the cap to the body and traps the fibre connectors. An arm strained too far going on could crack or take a set and lose its grip.</p>
+            <h3 class="cs-h3">How I checked it</h3>
+            <p class="hc-fea-how">SolidWorks linear static study: a slice of the cap fixed along its top edge, the hook pushed through its full undercut, and the mesh refined at the root fillet.</p>
+            <p class="hc-fea-how">The cap snaps on once, so the one-time limit is the right benchmark. A latch snapped on and off often would still sit just under the ~2.4% repeat-use guideline.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- 6. TOLERANCE STACK-UP -->
       <section class="cs-sec" aria-labelledby="cs-stack">
         <h2 id="cs-stack">Tolerance stack-up</h2>
