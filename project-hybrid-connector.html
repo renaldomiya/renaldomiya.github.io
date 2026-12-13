@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Concept design: one plug that mates fibre and power in one push. Two moulded parts, snap-fit strain 2.5% vs a 4% limit, and panel fit at Cpk 1.47." />
+  <meta name="description" content="Concept design: one plug that mates fibre and power in one push. Two moulded parts, snap-fit strain 2.1% vs a 4% limit, and panel fit at Cpk 1.47." />
   <title>Hybrid Connector Concept Design — Renaldo Miya</title>
   <link rel="canonical" href="https://renaldomiya.com/project-hybrid-connector.html" />
   <meta name="theme-color" content="#ffffff" />
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Renaldo Miya" />
   <meta property="og:title" content="Hybrid Connector Concept Design — Renaldo Miya" />
-  <meta property="og:description" content="Concept design: one plug that mates fibre and power in one push. Two moulded parts, snap-fit strain 2.5% vs a 4% limit, and panel fit at Cpk 1.47." />
+  <meta property="og:description" content="Concept design: one plug that mates fibre and power in one push. Two moulded parts, snap-fit strain 2.1% vs a 4% limit, and panel fit at Cpk 1.47." />
   <meta property="og:url" content="https://renaldomiya.com/project-hybrid-connector.html" />
   <meta property="og:image" content="https://renaldomiya.com/images/share/share-hybrid-connector.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Hybrid Connector Concept Design by Renaldo Miya: CAD render with 2.5% snap-fit strain, ~25 N push-on and Cpk 1.47" />
+  <meta property="og:image:alt" content="Hybrid Connector Concept Design by Renaldo Miya: CAD render with 2.1% snap-fit strain, ~25 N push-on and Cpk 1.47" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
@@ -88,8 +88,8 @@
 
       <div class="results-strip cs-metrics">
         <div class="result-stat">
-          <p class="result-stat__value">2.5% strain</p>
-          <p class="result-stat__label">Snap-fit strain, under the plastic&rsquo;s 4% one-time limit: a 1.6&times; margin</p>
+          <p class="result-stat__value">2.1% strain</p>
+          <p class="result-stat__label">Snap-fit strain, under the plastic&rsquo;s 4% limit: a 1.9&times; margin</p>
         </div>
         <div class="result-stat">
           <p class="result-stat__value">~25&nbsp;N push-on</p>
@@ -154,7 +154,7 @@
               <tr><th scope="col">Check</th><th scope="col">My design</th><th scope="col">Target</th><th scope="col">Result</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Snap-fit strain going on</th><td>2.5%</td><td>&le;&nbsp;4% for unfilled PC, one-time snap (<a href="https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf" target="_blank" rel="noopener noreferrer">Bayer snap-fit guide</a>); about 2.4% if snapped on and off often</td><td><strong class="cs-delta">Pass, 1.6&times;</strong></td></tr>
+              <tr><th scope="row">Snap-fit strain going on</th><td>2.1%</td><td>&le;&nbsp;4% for unfilled PC, one-time snap (<a href="https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf" target="_blank" rel="noopener noreferrer">Bayer snap-fit guide</a>); about 2.4% if snapped on and off often</td><td><strong class="cs-delta">Pass, 1.9&times;</strong></td></tr>
               <tr><th scope="row">Cap push-on force</th><td>~25&nbsp;N</td><td>&lt;&nbsp;75&nbsp;N for hand assembly (<a href="https://saemobilus.sae.org/standards/uscar25-2-ergonomics-specification-electrical-connections" target="_blank" rel="noopener noreferrer">SAE/USCAR-25</a>)</td><td><strong class="cs-delta">Pass, 3&times;</strong></td></tr>
               <tr><th scope="row">Cap retention, at first yield</th><td>~24&nbsp;N</td><td>&ge;&nbsp;19.4&nbsp;N side pull (<a href="https://pt.commscope.com/globalassets/digizuite/41819-108-2189-g-pdf.pdf" target="_blank" rel="noopener noreferrer">LC spec, TIA-568-C.3</a>); 40&nbsp;N applies only if an axial cable pull reaches the hooks</td><td><strong class="cs-delta">Pass, 1.2&times;</strong></td></tr>
               <tr><th scope="row">Panel-fit capability</th><td>Z&nbsp;=&nbsp;4.4 (Cpk&nbsp;&asymp;&nbsp;1.47)</td><td>Cpk&nbsp;&ge;&nbsp;1.33 in production; 1.67 for an initial study (<a href="https://sas.uwaterloo.ca/~shsteine/papers/cap.pdf" target="_blank" rel="noopener noreferrer">AIAG PPAP</a>)</td><td><strong class="cs-delta">Pass at 1.33</strong></td></tr>
@@ -200,7 +200,7 @@
             <ul class="cs-bullets">
               <li>The two hooks lock the cap onto the body, and their back-angled faces stop it sliding off.</li>
               <li>24&nbsp;N is a cautious figure: it&rsquo;s where the plastic first starts to give, not where it breaks.</li>
-              <li>Push-on takes ~25&nbsp;N. A 30&deg; lead-in would halve that to ~13&nbsp;N with no loss of hold.</li>
+              <li>Going on, peak strain is 2.1% with ~25&nbsp;N push-on. A 30&deg; lead-in would halve that to ~13&nbsp;N with no loss of hold.</li>
             </ul>
             <h3 class="cs-h3">How I found it</h3>
             <p class="hc-fea-how">SolidWorks FEA: one hook pulled with 10&nbsp;N, then scaled up to the plastic&rsquo;s strength limit, and cross-checked by hand calculations.</p>
@@ -210,7 +210,7 @@
 
       <!-- 5b. LATCH STRAIN -->
       <section class="cs-sec" aria-labelledby="cs-strain">
-        <h2 id="cs-strain">Latch strain going on: 2.5% against a 4% limit</h2>
+        <h2 id="cs-strain">Latch strain going on: 2.1% against a 4% limit</h2>
         <div class="hc-fea-row">
           <figure class="cs-fig cs-fig--portrait hc-fea-fig">
             <div class="cs-fig__media">
@@ -221,19 +221,19 @@
                    alt="SolidWorks strain plot (first principal strain) of one cap hook: a T-shaped slice of the cap wall, fixed along its top edge, with the hook pushed through its full undercut. Most of the part is blue; strain rises at the root fillet where the arm meets the wall, and the hook tip, where the displacement is applied, shows red." />
             </div>
             <figcaption class="cs-fig__cap">
-              <p class="cs-fig__note">The red at the hook tip is where the displacement is applied, so it is left out. Peak strain at the root and the arm&rsquo;s front face is 2.5%.</p>
+              <p class="cs-fig__note">The red at the hook tip is where the displacement is applied, so it is left out. Peak strain at the root and the arm&rsquo;s front face is 2.1%.</p>
             </figcaption>
           </figure>
           <div class="hc-fea-text">
             <div class="hc-bigstat">
-              <p class="hc-bigstat__value">2.5% <span>peak strain</span></p>
-              <p class="hc-bigstat__label">Against the 4% one-time snap limit for unfilled PC-type plastic: a 1.6&times; margin</p>
+              <p class="hc-bigstat__value">2.1% <span>peak strain</span></p>
+              <p class="hc-bigstat__label">Against the 4% one-time snap limit for unfilled PC-type plastic: a 1.9&times; margin</p>
             </div>
             <h3 class="cs-h3">Why it matters</h3>
             <p class="hc-fea-how">The latch locks the cap to the body and traps the fibre connectors. An arm strained too far going on could crack or take a set and lose its grip.</p>
             <h3 class="cs-h3">How I checked it</h3>
             <p class="hc-fea-how">SolidWorks linear static study: a slice of the cap fixed along its top edge, the hook pushed through its full undercut, and the mesh refined at the root fillet.</p>
-            <p class="hc-fea-how">The cap snaps on once, so the one-time limit is the right benchmark. A latch snapped on and off often would sit right at the ~2.4% repeat-use guideline.</p>
+            <p class="hc-fea-how">The cap snaps on once, so the one-time limit is the right benchmark. A latch snapped on and off often would still sit just under the ~2.4% repeat-use guideline.</p>
           </div>
         </div>
       </section>
