@@ -3648,3 +3648,20 @@ html.lightbox-open { overflow: hidden; }
   .mf-pin { padding: 0.1rem; }
   .mf-pin i { display: none; }
 }
+
+/* Credit, voice and next-steps lines on project pages */
+.cs-credit {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  max-width: 60ch;
+}
+.cs-voice,
+.cs-next-line {
+  margin-block: var(--space-md);
+  color: var(--color-text);
+  line-height: 1.7;
+  max-width: 70ch;
+}
+.cs-next-line strong { color: var(--color-accent); }
