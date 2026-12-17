@@ -39,8 +39,16 @@
     }
     .trail-start:hover { text-decoration: none; background: #0f172a; }
     .trail-hero-photo img {
-      width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 20%; border-radius: 50%;
-      border: 6px solid #fff; box-shadow: 0 0 0 1.5px #93c5fd, var(--shadow-lg);
+      width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px;
+      border: 6px solid #fff; box-shadow: 0 0 0 1.5px #93c5fd, var(--shadow-lg); transform: rotate(2deg);
+    }
+    .trail-hero-inner { grid-template-columns: minmax(0, 1fr) 340px; }
+    .log { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .log figure { position: relative; margin: 0; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
+    .log img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .log figcaption {
+      position: absolute; left: .45rem; bottom: .45rem; padding: .15rem .5rem; border-radius: 6px;
+      background: rgba(15,23,42,.72); color: #fff; font-size: .74rem; font-weight: 600;
     }
 
     /* ---------- The route ---------- */
@@ -109,7 +117,8 @@
     @media (max-width: 760px) {
       .trail-hero { padding-block: 2.5rem 2rem; }
       .trail-hero-inner { grid-template-columns: 1fr; gap: 1.25rem; }
-      .trail-hero-photo { order: -1; width: 130px; }
+      .trail-hero-photo { order: -1; width: 100%; }
+      .trail-hero-photo img { aspect-ratio: 4 / 3; transform: none; object-position: 60% center; }
       .trail-lede { font-size: 1rem; }
       .route { padding-block: 2.5rem 3rem; }
       .stops { gap: 3rem; }
@@ -217,10 +226,13 @@
           <a class="trail-start" href="#stop-1">Start the trail <span aria-hidden="true">&darr;</span></a>
         </div>
         <div class="trail-hero-photo">
-          <img src="images/about-photo-400.webp"
-               srcset="images/about-photo-400.webp 400w, images/about-photo-800.webp 800w"
-               sizes="(max-width: 640px) 150px, 300px" width="400" height="386" fetchpriority="high"
-               alt="Renaldo Miya smiling, in a light blue shirt, at an event." />
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/about/cliff-640.webp 640w, images/about/cliff-1200.webp 1200w" sizes="calc(100vw - 4rem)" width="640" height="480" />
+            <img src="images/about/cliff-portrait-480.webp"
+               srcset="images/about/cliff-portrait-480.webp 480w, images/about/cliff-portrait-900.webp 900w"
+               sizes="340px" width="480" height="600" fetchpriority="high"
+               alt="Renaldo standing on a rocky cliff edge high above the sea on the Amalfi Coast, looking out along the coastline." />
+          </picture>
         </div>
       </div>
     </section>
@@ -312,29 +324,29 @@
           <li class="stop" id="stop-4">
             <div class="stop-pin" aria-hidden="true"><span><i>4</i></span></div>
             <div class="stop-media">
-              <div class="ph" role="img" aria-label="Photo to come: you on a summit or ridge">
-                <svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
-                <strong>Photo: you on a summit or ridge, big view behind you</strong>
-                <span>Backup: you skiing mid-turn, or a wide landscape from a trip</span>
-              </div>
+              <ul class="log" role="list" aria-label="Trail log">
+                <li><figure><img src="images/about/wedgemount-480.webp" width="480" height="360" loading="lazy" alt="A turquoise glacial lake below snowy peaks, with a small wooden hut on the rocks." /><figcaption>Wedgemount Lake, BC</figcaption></figure></li>
+                <li><figure><img src="images/about/ski-480.webp" width="480" height="360" loading="lazy" alt="A skier in a teal jacket heading into deep powder between snow-loaded trees." /><figcaption>Powder day</figcaption></figure></li>
+                <li><figure><img src="images/about/squamish-480.webp" width="480" height="360" loading="lazy" alt="View from a granite summit over a forested valley and town, a snow-capped volcano on the horizon." /><figcaption>The Chief, Squamish</figcaption></figure></li>
+                <li><figure><img src="images/about/positano-sunset-480.webp" width="480" height="360" loading="lazy" alt="The sun setting into the sea beside cliffside houses in Positano." /><figcaption>Positano, Italy</figcaption></figure></li>
+              </ul>
             </div>
             <div class="stop-text">
               <p class="stop-label">Waypoint 4 &middot; The summit</p>
               <h2>Out here, I get a new perspective.</h2>
               <p>Hiking, skiing, travelling. The wilderness is where I reset, see problems differently and make the
-              memories that stick. Co-op has taken me from a dam site in Fort St. John to a particle accelerator in
-              Vancouver to Markham, and every move is somewhere new to explore.</p>
+              memories that stick. From BC&rsquo;s alpine lakes and powder to the cliffs of the Amalfi Coast, I go
+              wherever the view is worth the climb.</p>
             </div>
           </li>
 
           <li class="stop" id="stop-5">
             <div class="stop-pin" aria-hidden="true"><span><i>5</i></span></div>
             <div class="stop-media">
-              <div class="ph ph--dark" role="img" aria-label="Photo to come: you at a poker table">
-                <svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
-                <strong>Photo: you at a poker table, mid-hand, chips in front</strong>
-                <span>Backup: a close-up of your hands, cards and chips; or a game night with friends</span>
-              </div>
+              <img src="images/about/poker-640.webp"
+                   srcset="images/about/poker-640.webp 640w, images/about/poker-1200.webp 1200w"
+                   sizes="(max-width: 760px) calc(100vw - 6rem), 420px" width="640" height="480" loading="lazy"
+                   alt="A home poker game seen from Renaldo's seat: his chip stacks in front, cards and chips spread across the felt." />
             </div>
             <div class="stop-text">
               <p class="stop-label">Waypoint 5 &middot; Camp, after dark</p>
