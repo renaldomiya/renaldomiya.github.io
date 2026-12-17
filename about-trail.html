@@ -142,6 +142,46 @@
       .peaks a { font-size: .74rem; padding: 2px 4px; }
     }
 
+    /* ---------- The chore that automates itself ---------- */
+    .chore {
+      position: relative; aspect-ratio: 4 / 3; padding: 1.5rem 1.6rem; border-radius: var(--radius-lg);
+      background: #0f172a; color: #e2e8f0; box-shadow: var(--shadow-md); overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .chore-title { margin: 0 0 .9rem; font-size: .85rem; font-weight: 600; color: #93c5fd; }
+    .chore-steps { display: grid; gap: .45rem; counter-reset: s; }
+    .chore-steps li {
+      counter-increment: s; display: flex; gap: .7rem; align-items: center; font-size: .98rem;
+      transition: opacity .35s ease, transform .35s ease, max-height .35s ease; max-height: 2rem;
+    }
+    .chore-steps li::before {
+      content: counter(s); display: grid; place-items: center; width: 22px; height: 22px; flex: none;
+      border-radius: 50%; border: 1.5px solid #475569; color: #94a3b8; font-size: .75rem; font-weight: 700;
+    }
+    .chore-done {
+      position: absolute; left: 1.6rem; right: 1.6rem; top: 50%; transform: translateY(-40%); margin: 0;
+      display: flex; align-items: center; gap: .75rem; font-size: 1.35rem; font-weight: 700; color: #fff;
+      opacity: 0; visibility: hidden; transition: opacity .4s ease .25s, transform .4s ease .25s;
+    }
+    .chore-check { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: #22c55e; color: #0f172a; font-size: 1.4rem; }
+    .chore-btn {
+      margin-top: auto; align-self: flex-start; min-height: 44px; padding: .55rem 1.2rem; border-radius: 999px;
+      border: 0; background: #fde68a; color: #0f172a; font: 700 .95rem/1 var(--font-sans); cursor: pointer;
+    }
+    .chore-btn:hover { background: #fcd34d; }
+    .chore-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 3px; }
+    .chore[data-state="auto"] .chore-steps li { opacity: 0; transform: translateX(-12px); }
+    .chore[data-state="auto"] .chore-steps li:nth-child(2) { transition-delay: .04s; }
+    .chore[data-state="auto"] .chore-steps li:nth-child(3) { transition-delay: .08s; }
+    .chore[data-state="auto"] .chore-steps li:nth-child(4) { transition-delay: .12s; }
+    .chore[data-state="auto"] .chore-steps li:nth-child(5) { transition-delay: .16s; }
+    .chore[data-state="auto"] .chore-steps li:nth-child(6) { transition-delay: .2s; }
+    .chore[data-state="auto"] .chore-title { opacity: .5; }
+    .chore[data-state="auto"] .chore-done { opacity: 1; visibility: visible; transform: translateY(-50%); }
+    @media (prefers-reduced-motion: reduce) { .chore * { transition: none !important; } }
+    .chore-done { line-height: 1.25; }
+    @media (max-width: 760px) { .chore { aspect-ratio: auto; min-height: 280px; padding: 1.2rem; } .chore-steps li { font-size: .92rem; } .chore-done { left: 1.2rem; right: 1.2rem; font-size: 1.12rem; } }
+
   </style>
   <script src="assets/page-transitions.js"></script>
   <script src="assets/analytics.js" async></script>
@@ -211,37 +251,44 @@
           <li class="stop" id="stop-1">
             <div class="stop-pin" aria-hidden="true"><span><i>1</i></span></div>
             <div class="stop-media">
-              <img src="images/pdu/pdu-build-480.webp"
-                   srcset="images/pdu/pdu-build-480.webp 480w, images/pdu/pdu-build-704.webp 704w"
-                   sizes="(max-width: 760px) calc(100vw - 6rem), 420px" width="704" height="599" loading="lazy"
-                   alt="The white 3D-printed relay enclosure Renaldo designed for the Formula Electric car, with its circuit board seated inside." />
+              <div class="ph" role="img" aria-label="Photo to come: you building something">
+                <svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
+                <strong>Photo: you mid-build, at a workbench, with tools or a printer</strong>
+                <span>Backup: something you built when you were younger, or your desk and tools</span>
+              </div>
             </div>
             <div class="stop-text">
               <p class="stop-label">Waypoint 1 &middot; The trailhead</p>
               <h2>It starts with building things.</h2>
-              <p>I&rsquo;ve always wanted my ideas to end up as something I can hold. Engineering is how I get there:
-              connector housings and snap-fit latches at Amphenol, a support frame for a radioactive-gas manifold
-              at TRIUMF, and this printed relay enclosure for a Formula Electric race car.</p>
-              <a class="stop-link" href="projects.html">See the projects &rarr;</a>
+              <p>Give me a problem and I want to make the thing that solves it. Not a sketch or a slide, something
+              real I can hold. That itch is why I became a mechanical engineer, and it&rsquo;s what I do with my
+              free time too.</p>
             </div>
           </li>
 
           <li class="stop" id="stop-2">
             <div class="stop-pin" aria-hidden="true"><span><i>2</i></span></div>
             <div class="stop-media">
-              <video muted loop playsinline preload="none" width="960" height="400"
-                     poster="images/gripper/gripper-open-close-poster.webp"
-                     aria-label="CAD animation of Renaldo's robotic gripper: two blue jaws slide together along guide rods, driven by a rack and pinion, then open again.">
-                <source src="images/gripper/gripper-open-close.mp4" type="video/mp4" />
-              </video>
+              <div class="chore" data-state="manual">
+                <p class="chore-title">A tedious task, by hand</p>
+                <ol class="chore-steps" role="list">
+                  <li>Open the same file</li>
+                  <li>Copy the same numbers</li>
+                  <li>Paste them somewhere else</li>
+                  <li>Check every unit</li>
+                  <li>Fix the typo</li>
+                  <li>Repeat tomorrow</li>
+                </ol>
+                <p class="chore-done" aria-live="polite"><span class="chore-check" aria-hidden="true">&#10003;</span> <span>Done. One step, every time.</span></p>
+                <button class="chore-btn" type="button" aria-pressed="false">Automate it</button>
+              </div>
             </div>
             <div class="stop-text">
               <p class="stop-label">Waypoint 2 &middot; The switchbacks</p>
-              <h2>Anything tedious, I&rsquo;d rather automate.</h2>
-              <p>If I&rsquo;ve done a task twice, I start designing the thing that does it for me. The simplest
-              machine that does the job wins. That&rsquo;s why robots pull at me, and why my own-time project is a
-              gripper that senses how hard it&rsquo;s holding.</p>
-              <a class="stop-link" href="project-gripper.html">See the gripper &rarr;</a>
+              <h2>If I&rsquo;ve done it twice, I&rsquo;d rather automate it.</h2>
+              <p>Incessant, repetitive tasks drive me up the wall. I want to take them off the list and make
+              everything as simple as possible. That&rsquo;s why robots pull at me: they&rsquo;re the most direct way
+              to build things that do the work for you. Go on, press the button.</p>
             </div>
           </li>
 
@@ -390,6 +437,20 @@
       }, { rootMargin: '0px 0px -15% 0px' });
       stops.forEach(function (s) { io.observe(s); });
     } else stops.forEach(function (s) { s.classList.add('seen'); });
+
+    var chore = route.querySelector('.chore');
+    if (chore) {
+      var btn = chore.querySelector('.chore-btn');
+      var title = chore.querySelector('.chore-title');
+      btn.addEventListener('click', function () {
+        var auto = chore.dataset.state !== 'auto';
+        chore.dataset.state = auto ? 'auto' : 'manual';
+        btn.setAttribute('aria-pressed', auto);
+        btn.textContent = auto ? 'Do it by hand again' : 'Automate it';
+        title.textContent = auto ? 'The same task, automated' : 'A tedious task, by hand';
+        if (window.gtag && auto) gtag('event', 'about_automate');
+      });
+    }
 
     var v = route.querySelector('video');
     if (v && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Renaldo Miya in four modes: build, compete, explore and play. Mechanical engineering at Waterloo, captain of a national-champion ultimate team." />
+  <title>About — Renaldo Miya</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Renaldo Miya" />
+  <meta property="og:title" content="About — Renaldo Miya" />
+  <meta property="og:description" content="About Renaldo Miya in four modes: build, compete, explore and play. Mechanical engineering at Waterloo, captain of a national-champion ultimate team." />
+  <meta property="og:image" content="https://renaldomiya.com/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and robotics hardware portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    .cx {
+      padding-block: 3.5rem 4.5rem;
+      background-image:
+        linear-gradient(rgba(29,78,216,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29,78,216,.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .cx-head { margin-bottom: 2rem; }
+    .cx-kicker { margin: 0 0 .6rem; font-size: .9rem; font-weight: 600; color: var(--color-accent); }
+    .cx-head h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); letter-spacing: -0.035em; line-height: 1.05; }
+    .cx-head h1 span { color: var(--color-accent); }
+    .cx-lede { margin-top: .9rem; font-size: 1.12rem; color: var(--color-text-muted); max-width: 56ch; line-height: 1.6; }
+
+    /* ---------- The console ---------- */
+    .console {
+      display: grid; grid-template-columns: 210px minmax(0, 1fr); grid-template-rows: auto auto;
+      border-radius: 22px; overflow: hidden; color: #e2e8f0;
+      background: linear-gradient(160deg, #13203d 0%, #0b1226 70%);
+      box-shadow: 0 0 0 1px #1e3a8a, 0 40px 80px -40px rgba(15,23,42,.6), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .cx-side {
+      display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 1.1rem;
+      border-right: 1px solid rgba(147,197,253,.14); background: rgba(2,6,23,.35);
+    }
+    .cx-switches { display: flex; flex-direction: column; gap: .55rem; }
+    .cx-switches [role="tab"] {
+      display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 54px; padding: .6rem .85rem;
+      border-radius: 12px; border: 1px solid rgba(147,197,253,.16); background: rgba(30,41,59,.55);
+      color: #cbd5e1; font: 600 1.02rem/1 var(--font-sans); cursor: pointer; text-align: left;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,.35); transition: background .2s, border-color .2s, color .2s, transform .1s;
+    }
+    .cx-switches [role="tab"]:hover { border-color: rgba(147,197,253,.4); color: #fff; }
+    .cx-switches [role="tab"]:active { transform: translateY(1px); }
+    .cx-switches [aria-selected="true"] { background: #1d4ed8; border-color: #3b82f6; color: #fff; box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), 0 8px 22px -8px rgba(59,130,246,.7); }
+    .cx-switches :focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+    .led { width: 9px; height: 9px; border-radius: 50%; background: #334155; box-shadow: inset 0 1px 1px rgba(0,0,0,.5); flex: none; transition: background .2s, box-shadow .2s; }
+    [aria-selected="true"] .led { background: #4ade80; box-shadow: 0 0 8px 2px rgba(74,222,128,.7); }
+    .sw-name { flex: 1; }
+    .cx-switches kbd {
+      display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 5px;
+      border: 1px solid rgba(147,197,253,.3); font: 600 .72rem/1 var(--font-sans); color: #93c5fd; opacity: .8;
+    }
+    [aria-selected="true"] kbd { color: #fff; border-color: rgba(255,255,255,.5); }
+    .autopilot {
+      margin-top: auto; display: flex; align-items: center; gap: .55rem; min-height: 40px; padding: .5rem .85rem;
+      border-radius: 999px; border: 1px dashed rgba(147,197,253,.35); background: transparent; color: #94a3b8;
+      font: 500 .86rem/1 var(--font-sans); cursor: pointer;
+    }
+    .autopilot b { color: #cbd5e1; font-weight: 700; }
+    .autopilot[aria-pressed="true"] { border-style: solid; border-color: #fde68a; color: #fde68a; }
+    .autopilot[aria-pressed="true"] b { color: #fde68a; }
+    .ap-dot { width: 8px; height: 8px; border-radius: 50%; background: #475569; }
+    .autopilot[aria-pressed="true"] .ap-dot { background: #fde68a; animation: blink 1.2s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+
+    .cx-screens { display: grid; padding: 1.5rem; }
+    .cx-screens > .mode { grid-area: 1 / 1; }
+    .mode { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; align-items: center; height: 100%; }
+    .mode[hidden] { display: grid; visibility: hidden; }
+    .mode[hidden] * { animation: none !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      .mode .screen { animation: power-on .45s ease-out; }
+      .mode .readout > * { animation: type-in .45s ease-out backwards; }
+      .mode .readout > :nth-child(2) { animation-delay: .06s; }
+      .mode .readout > :nth-child(3) { animation-delay: .12s; }
+      @keyframes power-on { 0% { opacity: 0; filter: brightness(2.2); transform: scaleY(.96); } 100% { opacity: 1; } }
+      @keyframes type-in { from { opacity: 0; transform: translateY(6px); } }
+    }
+    .screen {
+      position: relative; border-radius: 14px; overflow: hidden; background: #020617;
+      box-shadow: 0 0 0 1px rgba(147,197,253,.25), inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+    .screen img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .screen::after {            /* faint scanlines over the screen */
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
+    }
+    .screen-tag {
+      position: absolute; z-index: 2; top: .7rem; left: .7rem; padding: .3rem .55rem; border-radius: 6px;
+      background: rgba(2,6,23,.75); color: #93c5fd; font-size: .74rem; font-weight: 600; letter-spacing: .03em;
+      backdrop-filter: blur(4px);
+    }
+    .readout h2 { color: #fff; font-size: clamp(1.4rem, 2.5vw, 1.85rem); letter-spacing: -0.025em; line-height: 1.15; margin-bottom: .75rem; }
+    .readout p { color: #cbd5e1; line-height: 1.7; font-size: 1.01rem; }
+    .readout dl { margin-top: 1.25rem; border-top: 1px solid rgba(147,197,253,.18); }
+    .readout dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1rem; padding: .55rem 0; border-bottom: 1px solid rgba(147,197,253,.12); font-size: .94rem; }
+    .readout dt { color: #94a3b8; }
+    .readout dd { margin: 0; color: #fde68a; font-weight: 600; }
+
+    .cx-status {
+      grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+      padding: 1rem 1.5rem; border-top: 1px solid rgba(147,197,253,.14); background: rgba(2,6,23,.45);
+    }
+    .cx-status p { margin: 0; max-width: none; font-size: .95rem; color: #cbd5e1; }
+    .cx-status b { color: #fff; }
+    .st-dot { display: inline-block; width: 8px; height: 8px; margin-right: .5rem; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,.8); vertical-align: middle; }
+    .cx-actions { display: flex; gap: .6rem; flex: none; }
+    .cx-btn { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.15rem; border-radius: 999px; border: 1px solid rgba(147,197,253,.45); color: #e2e8f0; font-weight: 600; font-size: .95rem; white-space: nowrap; }
+    .cx-btn:hover { text-decoration: none; background: rgba(147,197,253,.12); }
+    .cx-btn--solid { background: #fff; color: #0f172a; border-color: #fff; }
+    .cx-btn--solid:hover { background: #dbeafe; }
+
+    /* ---------- Photo placeholders ---------- */
+    .ph {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem;
+      aspect-ratio: 4 / 3; padding: 1.5rem; text-align: center;
+      background: repeating-linear-gradient(-45deg, #1e293b 0 10px, #0f172a 10px 20px);
+      border: 2px dashed #3b82f6; border-radius: 14px; color: #e2e8f0;
+    }
+    .ph-ico { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; opacity: .8; }
+    .ph strong { font-size: .98rem; max-width: 30ch; }
+    .ph span { font-size: .85rem; opacity: .75; max-width: 34ch; }
+
+    @media (max-width: 980px) {
+      .mode { grid-template-columns: 1fr; gap: 1.25rem; }
+      .cx-status { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 700px) {
+      .cx { padding-block: 2rem 3rem; }
+      .cx-lede { font-size: 1rem; }
+      .console { grid-template-columns: 1fr; border-radius: 18px; }
+      .cx-side { gap: .5rem; padding: .75rem; border-right: 0; border-bottom: 1px solid rgba(147,197,253,.14); }
+      .cx-switches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+      .cx-switches [role="tab"] { flex-direction: column; justify-content: center; gap: .4rem; min-height: 60px; padding: .5rem .2rem; font-size: .84rem; text-align: center; }
+      .cx-switches kbd { display: none; }
+      .autopilot { justify-content: center; }
+      .cx-screens { padding: 1rem; }
+      .screen img, .ph { aspect-ratio: 16 / 10; }
+      .ph { padding: 1rem; }
+      .readout dl div { grid-template-columns: 96px minmax(0, 1fr); font-size: .9rem; }
+      .cx-status { padding: 1rem; }
+      .cx-actions { width: 100%; }
+      .cx-btn { flex: 1; justify-content: center; }
+    }
+
+  </style>
+  <script src="assets/page-transitions.js"></script>
+  <script src="assets/analytics.js" async></script>
+</head>
+<body class="">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="index.html"><span class="nav-mark" aria-hidden="true">RM</span>Renaldo Miya</a>
+      <nav class="nav-main" aria-label="Main">
+        <ul class="nav-links" role="list">
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-8 10v-6m-3 3l3 3l3-3"/></svg>Resume</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cx" aria-labelledby="cx-title">
+      <div class="container">
+        <header class="cx-head">
+          <p class="cx-kicker">About me</p>
+          <h1 id="cx-title">One operator. <span>Four modes.</span></h1>
+          <p class="cx-lede">I&rsquo;m Renaldo: mechanical engineering at Waterloo, captain of a national-champion ultimate team.
+          Switch modes to see the rest, or let autopilot run.</p>
+        </header>
+
+        <div class="console">
+          <!-- MODE SWITCHES -->
+          <div class="cx-side">
+          <div class="cx-switches" role="tablist" aria-label="Modes" aria-orientation="vertical">
+            <button role="tab" id="t-build" aria-controls="p-build" aria-selected="true"><span class="led" aria-hidden="true"></span><span class="sw-name">Build</span><kbd aria-hidden="true">1</kbd></button>
+            <button role="tab" id="t-compete" aria-controls="p-compete" aria-selected="false" tabindex="-1"><span class="led" aria-hidden="true"></span><span class="sw-name">Compete</span><kbd aria-hidden="true">2</kbd></button>
+            <button role="tab" id="t-explore" aria-controls="p-explore" aria-selected="false" tabindex="-1"><span class="led" aria-hidden="true"></span><span class="sw-name">Explore</span><kbd aria-hidden="true">3</kbd></button>
+            <button role="tab" id="t-play" aria-controls="p-play" aria-selected="false" tabindex="-1"><span class="led" aria-hidden="true"></span><span class="sw-name">Play</span><kbd aria-hidden="true">4</kbd></button>
+          </div>
+            <button class="autopilot" type="button" aria-pressed="false"><span class="ap-dot" aria-hidden="true"></span>Autopilot <b>off</b></button>
+          </div>
+
+          <!-- SCREENS -->
+          <div class="cx-screens">
+            <div class="mode" role="tabpanel" id="p-build" aria-labelledby="t-build">
+              <div class="screen">
+                <span class="screen-tag" aria-hidden="true">Mode 1 &middot; Build</span>
+                <div class="ph" role="img" aria-label="Photo to come: you building something">
+                  <svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
+                  <strong>Photo: you mid-build, at a workbench, with tools or a printer</strong>
+                  <span>Backup: something you built when you were younger, or your desk and tools</span>
+                </div>
+              </div>
+              <div class="readout">
+                <h2>If I&rsquo;ve done it twice, I&rsquo;m building a machine to do it.</h2>
+                <p>I love building things, and I love making life simpler. Incessant, repetitive tasks are a design
+                brief to me. That&rsquo;s why robots pull at me: they do the work so people don&rsquo;t have to.</p>
+                <dl>
+                  <div><dt>Input</dt><dd>Any task done twice</dd></div>
+                  <div><dt>Output</dt><dd>Something that does it for you</dd></div>
+                  <div><dt>Rule</dt><dd>The simplest design wins</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="mode" role="tabpanel" id="p-compete" aria-labelledby="t-compete" hidden>
+              <div class="screen">
+                <span class="screen-tag" aria-hidden="true">Mode 2 &middot; Compete</span>
+                <img src="images/ultimate-nationals-480.webp"
+                     srcset="images/ultimate-nationals-480.webp 480w, images/ultimate-nationals-960.webp 960w"
+                     sizes="(max-width: 760px) calc(100vw - 4rem), 520px" width="480" height="360" loading="lazy"
+                     alt="Renaldo and three University of Waterloo teammates holding the national championship trophy on the field." />
+              </div>
+              <div class="readout">
+                <h2>Captain. National champion. Trains every day.</h2>
+                <p>I&rsquo;m a very competitive person. I captain Waterloo&rsquo;s varsity ultimate team, built our game
+                plans around each player&rsquo;s strengths and designed the offense we ran to the 2026 national title.</p>
+                <dl>
+                  <div><dt>Role</dt><dd>Captain, UW varsity ultimate</dd></div>
+                  <div><dt>Result</dt><dd>2026 national champions (CUUC D2)</dd></div>
+                  <div><dt>Training</dt><dd>Every day, solo and with the team</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="mode" role="tabpanel" id="p-explore" aria-labelledby="t-explore" hidden>
+              <div class="screen">
+                <span class="screen-tag" aria-hidden="true">Mode 3 &middot; Explore</span>
+                <div class="ph" role="img" aria-label="Photo to come: you on a summit or ridge">
+                  <svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
+                  <strong>Photo: you on a summit or ridge, big view behind you</strong>
+                  <span>Backup: you skiing mid-turn, or a wide landscape from a trip</span>
+                </div>
+              </div>
+              <div class="readout">
+                <h2>Out in the wild, I get a new perspective.</h2>
+                <p>Hiking, skiing, travelling. The wilderness is where I reset, see things differently and make the
+                memories that stick. Co-op keeps moving me across the country, and every move is somewhere new to explore.</p>
+                <dl>
+                  <div><dt>Terrain</dt><dd>Trails, ski runs, new cities</dd></div>
+                  <div><dt>Recent stops</dt><dd>Fort St. John, Vancouver, Markham</dd></div>
+                  <div><dt>Output</dt><dd>New perspective, new memories</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="mode" role="tabpanel" id="p-play" aria-labelledby="t-play" hidden>
+              <div class="screen">
+                <span class="screen-tag" aria-hidden="true">Mode 4 &middot; Play</span>
+                <div class="ph ph--dark" role="img" aria-label="Photo to come: you at a poker table">
+                  <svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
+                  <strong>Photo: you at a poker table, mid-hand, chips in front</strong>
+                  <span>Backup: a close-up of your hands, cards and chips, or a game night with friends</span>
+                </div>
+              </div>
+              <div class="readout">
+                <h2>If you can&rsquo;t win the game, change the game.</h2>
+                <p>Poker is where I train game IQ: reading what my opponent thinks I have, and steering them into spots
+                where the edge is mine. I bring that to design. When the constraints are stacked against you, find the
+                move that changes the problem.</p>
+                <dl>
+                  <div><dt>Game</dt><dd>Poker</dd></div>
+                  <div><dt>Skill</dt><dd>Reading the other side</dd></div>
+                  <div><dt>Edge</dt><dd>Changing the game</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATUS BAR -->
+          <div class="cx-status">
+            <p><span class="st-dot" aria-hidden="true"></span><b>Status:</b> looking for a Summer 2027 internship in product design, mechanical design or robotics hardware</p>
+            <div class="cx-actions">
+              <a class="cx-btn cx-btn--solid" href="contact.html">Get in touch</a>
+              <a class="cx-btn" href="projects.html">See my projects</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Renaldo Miya</p>
+      <div class="footer-links">
+        <a href="mailto:renaldo.miya@uwaterloo.ca">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+          renaldo.miya@uwaterloo.ca
+        </a>
+        <span class="footer-divider" aria-hidden="true">&middot;</span>
+        <a href="https://www.linkedin.com/in/renaldo-miya/" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.cx-switches [role="tab"]'));
+    var ap = document.querySelector('.autopilot');
+    var timer = null;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    function current() { return tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; }); }
+
+    // Autopilot: cycles the modes by itself until the reader takes over
+    function autopilot(on) {
+      clearInterval(timer); timer = null;
+      ap.setAttribute('aria-pressed', on);
+      ap.querySelector('b').textContent = on ? 'on' : 'off';
+      if (on) timer = setInterval(function () { select(tabs[(current() + 1) % tabs.length]); }, 4500);
+    }
+    function manual(tab, focus) {
+      autopilot(false); select(tab, focus);
+      if (window.gtag) gtag('event', 'about_mode', { mode: tab.querySelector('.sw-name').textContent });
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { manual(t); });
+      t.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+        if (!d) return;
+        e.preventDefault(); manual(tabs[(i + d + tabs.length) % tabs.length], true);
+      });
+    });
+    ap.addEventListener('click', function () { autopilot(ap.getAttribute('aria-pressed') !== 'true'); });
+
+    // Number keys 1-4 switch modes, like a real console
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
+      var n = parseInt(e.key, 10);
+      if (n >= 1 && n <= tabs.length) manual(tabs[n - 1]);
+    });
+
+    // Start on autopilot once the console is on screen, so a skimmer still sees all four modes
+    if (!reduce && 'IntersectionObserver' in window) {
+      var started = false;
+      new IntersectionObserver(function (es, io) {
+        es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; autopilot(true); io.disconnect(); } });
+      }, { threshold: 0.5 }).observe(document.querySelector('.console'));
+    }
+    // Hovering or touching the console pauses autopilot
+    document.querySelector('.console').addEventListener('pointerdown', function (e) {
+      if (!e.target.closest('.autopilot')) autopilot(false);
+    });
+  })();
+
+  </script>
+</body>
+</html>
