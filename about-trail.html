@@ -39,7 +39,7 @@
     }
     .trail-start:hover { text-decoration: none; background: #0f172a; }
     .trail-hero-photo img {
-      width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px;
+      width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 24px;
       border: 6px solid #fff; box-shadow: 0 0 0 1.5px #93c5fd, var(--shadow-lg); transform: rotate(2deg);
     }
     .trail-hero-inner { grid-template-columns: minmax(0, 1fr) 340px; }
@@ -191,6 +191,9 @@
     .chore-done { line-height: 1.25; }
     @media (max-width: 760px) { .chore { aspect-ratio: auto; min-height: 280px; padding: 1.2rem; } .chore-steps li { font-size: .92rem; } .chore-done { left: 1.2rem; right: 1.2rem; font-size: 1.12rem; } }
 
+    .stop-media img.sq { aspect-ratio: 1; }
+    @media (max-width: 760px) { .stop-media img.sq { aspect-ratio: 1; } }
+
   </style>
   <script src="assets/page-transitions.js"></script>
   <script src="assets/analytics.js" async></script>
@@ -228,9 +231,9 @@
         <div class="trail-hero-photo">
           <picture>
             <source media="(max-width: 760px)" srcset="images/about/cliff-640.webp 640w, images/about/cliff-1200.webp 1200w" sizes="calc(100vw - 4rem)" width="640" height="480" />
-            <img src="images/about/cliff-portrait-480.webp"
-               srcset="images/about/cliff-portrait-480.webp 480w, images/about/cliff-portrait-900.webp 900w"
-               sizes="340px" width="480" height="600" fetchpriority="high"
+            <img src="images/about/cliff-tall-480.webp"
+               srcset="images/about/cliff-tall-480.webp 480w, images/about/cliff-tall-900.webp 900w"
+               sizes="340px" width="480" height="640" fetchpriority="high"
                alt="Renaldo standing on a rocky cliff edge high above the sea on the Amalfi Coast, looking out along the coastline." />
           </picture>
         </div>
@@ -265,7 +268,7 @@
             <div class="stop-media">
               <img src="images/about/shop-640.webp"
                    srcset="images/about/shop-640.webp 640w, images/about/shop-1200.webp 1200w"
-                   sizes="(max-width: 760px) calc(100vw - 6rem), 420px" width="640" height="480" loading="lazy"
+                   sizes="(max-width: 760px) calc(100vw - 6rem), 420px" width="640" height="640" loading="lazy" class="sq"
                    alt="Renaldo in a respirator at a cluttered shop bench, working on copper parts, with parts bins and lifting chains behind him." />
             </div>
             <div class="stop-text">
@@ -315,12 +318,10 @@
           <li class="stop" id="stop-4">
             <div class="stop-pin" aria-hidden="true"><span><i>4</i></span></div>
             <div class="stop-media">
-              <ul class="log" role="list" aria-label="Trail log">
-                <li><figure><img src="images/about/wedgemount-480.webp" width="480" height="360" loading="lazy" alt="A turquoise glacial lake below snowy peaks, with a small wooden hut on the rocks." /><figcaption>Wedgemount Lake, BC</figcaption></figure></li>
-                <li><figure><img src="images/about/ski-480.webp" width="480" height="360" loading="lazy" alt="A skier in a teal jacket heading into deep powder between snow-loaded trees at Cypress Mountain, BC." /><figcaption>Cypress, BC</figcaption></figure></li>
-                <li><figure><img src="images/about/squamish-480.webp" width="480" height="360" loading="lazy" alt="View from a granite summit over a forested valley and town, a snow-capped volcano on the horizon." /><figcaption>The Chief, Squamish</figcaption></figure></li>
-                <li><figure><img src="images/about/positano-sunset-480.webp" width="480" height="360" loading="lazy" alt="The sun setting into the sea beside cliffside houses in Positano." /><figcaption>Positano, Italy</figcaption></figure></li>
-              </ul>
+              <img src="images/about/ski-480.webp"
+                   srcset="images/about/ski-480.webp 480w, images/about/ski-900.webp 900w"
+                   sizes="(max-width: 760px) calc(100vw - 6rem), 420px" width="480" height="360" loading="lazy"
+                   alt="Renaldo in a teal jacket skiing into deep powder between snow-loaded trees." />
             </div>
             <div class="stop-text">
               <p class="stop-label">Waypoint 4 &middot; The summit</p>
