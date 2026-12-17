@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Renaldo Miya: a mechanical engineering student at Waterloo who builds robots so he can spend more time outside. The route so far." />
+  <title>About — Renaldo Miya</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Renaldo Miya" />
+  <meta property="og:title" content="About — Renaldo Miya" />
+  <meta property="og:description" content="About Renaldo Miya: a mechanical engineering student at Waterloo who builds robots so he can spend more time outside. The route so far." />
+  <meta property="og:image" content="https://renaldomiya.com/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Renaldo Miya, mechanical design and robotics hardware portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ---------- Trailhead ---------- */
+    .trail-hero {
+      position: relative; padding-block: 4.5rem 3.5rem;
+      background: url(images/about/topo.svg) center / cover no-repeat, linear-gradient(#f7f8fa, #eef2ff);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .trail-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 3.5rem; align-items: center; }
+    .coords { margin: 0 0 1rem; font-size: .88rem; font-weight: 600; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+    .trail-hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); letter-spacing: -0.035em; line-height: 1.05; max-width: 15ch; }
+    .trail-lede { margin-top: 1.1rem; font-size: 1.15rem; line-height: 1.65; color: var(--color-text-muted); max-width: 48ch; }
+    .trail-start {
+      display: inline-flex; gap: .5rem; align-items: center; margin-top: 1.6rem; min-height: 44px; padding: .6rem 1.2rem;
+      border-radius: 999px; background: var(--color-text); color: #fff; font-weight: 600;
+    }
+    .trail-start:hover { text-decoration: none; background: #0f172a; }
+    .trail-hero-photo img {
+      width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 20%; border-radius: 50%;
+      border: 6px solid #fff; box-shadow: 0 0 0 1.5px #93c5fd, var(--shadow-lg);
+    }
+
+    /* ---------- The route ---------- */
+    .route { position: relative; padding-block: 4rem 5rem; }
+    .route-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .route-base { fill: none; stroke: #cbd5e1; stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; }
+    .route-done { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; }
+    .stops { position: relative; display: grid; gap: 5.5rem; }
+    .stop { display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); align-items: center; }
+    .stop-pin { grid-column: 2; grid-row: 1; justify-self: center; position: relative; z-index: 1; }
+    .stop:nth-child(odd) .stop-pin { transform: translateX(-22px); }
+    .stop:nth-child(even) .stop-pin { transform: translateX(22px); }
+    .stop-pin span {
+      display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+      background: #fff; border: 2.5px solid #94a3b8; color: #64748b; font-weight: 700; transition: all .4s;
+    }
+    .stop-pin span::first-line { }
+    .stop.reached .stop-pin span { background: var(--color-accent); border-color: var(--color-accent); color: #fff; box-shadow: 0 6px 16px rgba(29,78,216,.35); }
+    .stop-media { grid-column: 1; grid-row: 1; }
+    .stop-text { grid-column: 3; grid-row: 1; }
+    .stop:nth-child(even) .stop-media { grid-column: 3; }
+    .stop:nth-child(even) .stop-text { grid-column: 1; text-align: right; }
+    .stop:nth-child(even) .stop-text p { margin-left: auto; }
+    .stop-media img, .stop-media video {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); background: #fff;
+    }
+    .stop-media video { object-fit: contain; height: auto; }
+    .stop-label { margin: 0 0 .45rem; font-size: .88rem; font-weight: 600; color: var(--color-accent); }
+    .stop-text h2 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); letter-spacing: -0.025em; margin-bottom: .75rem; }
+    .stop-text p:not(.stop-label) { color: var(--color-text-muted); line-height: 1.75; font-size: 1.02rem; }
+    .stop-link { display: inline-block; margin-top: .9rem; font-weight: 600; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .js .stop .stop-media, .js .stop .stop-text { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+      .js .stop.seen .stop-media, .js .stop.seen .stop-text { opacity: 1; transform: none; }
+      .js .stop.seen .stop-text { transition-delay: .12s; }
+    }
+
+    .next-leg { position: relative; margin-top: 6rem; text-align: center; }
+    .stop-pin--end { display: flex; justify-content: center; margin-bottom: 1.25rem; transform: none !important; }
+    .stop-pin--end span { background: #0f172a; border-color: #0f172a; color: #fff; }
+    .next-leg h2 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); letter-spacing: -0.03em; }
+    .next-leg p { margin: .8rem auto 0; color: var(--color-text-muted); font-size: 1.08rem; }
+    .next-actions { display: flex; gap: .75rem; justify-content: center; margin-top: 1.6rem; flex-wrap: wrap; }
+    .next-btn { display: inline-flex; align-items: center; min-height: 44px; padding: .6rem 1.25rem; border-radius: 999px; border: 1px solid #93c5fd; font-weight: 600; background: #fff; }
+    .next-btn--solid { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+    .next-btn:hover { text-decoration: none; background: #eff6ff; }
+    .next-btn--solid:hover { background: var(--color-accent-dark); }
+
+    /* ---------- Photo placeholders ---------- */
+    .ph {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem;
+      aspect-ratio: 4 / 3; padding: 1.5rem; border-radius: var(--radius-lg); text-align: center;
+      background: repeating-linear-gradient(-45deg, #eef2ff 0 10px, #f8fafc 10px 20px);
+      border: 2px dashed #93c5fd; color: #1e3a8a;
+    }
+    .ph--dark { background: repeating-linear-gradient(-45deg, #1e293b 0 10px, #0f172a 10px 20px); color: #e2e8f0; border-color: #3b82f6; }
+    .ph-ico { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; opacity: .8; }
+    .ph strong { font-size: .98rem; max-width: 30ch; }
+    .ph span { font-size: .85rem; opacity: .75; max-width: 34ch; }
+
+    @media (max-width: 980px) {
+      .trail-hero-inner { grid-template-columns: minmax(0, 1fr) 220px; gap: 2rem; }
+      .stop { grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .trail-hero { padding-block: 2.5rem 2rem; }
+      .trail-hero-inner { grid-template-columns: 1fr; gap: 1.25rem; }
+      .trail-hero-photo { order: -1; width: 130px; }
+      .trail-lede { font-size: 1rem; }
+      .route { padding-block: 2.5rem 3rem; }
+      .stops { gap: 3rem; }
+      .stop, .stop:nth-child(even) { grid-template-columns: 44px minmax(0, 1fr); column-gap: 1rem; row-gap: 1rem; align-items: start; }
+      .stop-pin, .stop:nth-child(odd) .stop-pin, .stop:nth-child(even) .stop-pin { grid-column: 1; grid-row: 1; transform: none; }
+      .stop-pin span { width: 36px; height: 36px; font-size: .9rem; }
+      .stop-media, .stop:nth-child(even) .stop-media { grid-column: 2; grid-row: 1; }
+      .stop-text, .stop:nth-child(even) .stop-text { grid-column: 2; grid-row: 2; text-align: left; }
+      .stop-media img, .stop-media video, .ph { aspect-ratio: 16 / 10; }
+      .next-leg { margin-top: 3.5rem; }
+    }
+    .stop-pin span i { font-style: normal; transform: rotate(45deg); }
+
+    /* ---------- Route at a glance: an elevation profile ---------- */
+    .profile { background: #0f172a; padding-block: 2.5rem 1rem; }
+    .profile-chart { position: relative; height: 150px; }
+    .profile-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .profile-chart path { fill: rgba(147,197,253,.12); stroke: #93c5fd; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .peaks { position: absolute; inset: 0; }
+    .peaks li { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); }
+    .peaks a {
+      display: flex; flex-direction: column; align-items: center; gap: .25rem; color: #e2e8f0; font-size: .9rem; font-weight: 600;
+      white-space: nowrap; text-decoration: none; padding: 4px 8px; border-radius: 8px; transform: translateY(-22px);
+    }
+    .peaks a:hover, .peaks a:focus-visible { color: #fff; background: rgba(147,197,253,.15); }
+    .pk-dot { order: 3; width: 12px; height: 12px; border-radius: 50%; background: #fde68a; border: 2px solid #0f172a; box-shadow: 0 0 0 2px #fde68a; transform: translateY(16px); }
+    .pk-n { display: none; }
+    @media (max-width: 640px) {
+      .profile-chart { height: 110px; }
+      .peaks a { font-size: .74rem; padding: 2px 4px; }
+    }
+
+  </style>
+  <script src="assets/page-transitions.js"></script>
+  <script src="assets/analytics.js" async></script>
+</head>
+<body class="">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="index.html"><span class="nav-mark" aria-hidden="true">RM</span>Renaldo Miya</a>
+      <nav class="nav-main" aria-label="Main">
+        <ul class="nav-links" role="list">
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5m-8 10v-6m-3 3l3 3l3-3"/></svg>Resume</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- TRAILHEAD -->
+    <section class="trail-hero" aria-labelledby="trail-title">
+      <div class="container trail-hero-inner">
+        <div class="trail-hero-text">
+          <p class="coords" aria-hidden="true">43.47&deg; N &nbsp;80.54&deg; W &nbsp;&middot;&nbsp; Waterloo, ON</p>
+          <h1 id="trail-title">I build robots so I can spend more time outside.</h1>
+          <p class="trail-lede">I&rsquo;m Renaldo: mechanical engineering at Waterloo and captain of a national-champion ultimate
+          team. I automate the boring stuff, compete hard, and go exploring with the time that frees up.</p>
+          <a class="trail-start" href="#stop-1">Start the trail <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <div class="trail-hero-photo">
+          <img src="images/about-photo-400.webp"
+               srcset="images/about-photo-400.webp 400w, images/about-photo-800.webp 800w"
+               sizes="(max-width: 640px) 150px, 300px" width="400" height="386" fetchpriority="high"
+               alt="Renaldo Miya smiling, in a light blue shirt, at an event." />
+        </div>
+      </div>
+    </section>
+
+
+    <!-- THE ROUTE AT A GLANCE -->
+    <nav class="profile" aria-label="The route at a glance">
+      <div class="container">
+        <div class="profile-chart">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L0 92 Q2.5 100.0 5.0 100.0 Q7.5 100.0 10 78 Q15.0 96.0 20.0 96.0 Q25.0 96.0 30 58 Q35.0 76.0 40.0 76.0 Q45.0 76.0 50 38 Q55.0 56.0 60.0 56.0 Q65.0 56.0 70 12 Q75.0 68.0 80.0 68.0 Q85.0 68.0 90 50 Q92.5 88.0 95.0 88.0 Q97.5 88.0 100 70 L100 100 Z"/></svg>
+          <ol class="peaks" role="list">
+          <li style="--x:10%;--y:78%"><a href="#stop-1"><span class="pk-dot" aria-hidden="true"></span><span class="pk-n">1</span> Build</a></li>
+          <li style="--x:30%;--y:58%"><a href="#stop-2"><span class="pk-dot" aria-hidden="true"></span><span class="pk-n">2</span> Automate</a></li>
+          <li style="--x:50%;--y:38%"><a href="#stop-3"><span class="pk-dot" aria-hidden="true"></span><span class="pk-n">3</span> Compete</a></li>
+          <li style="--x:70%;--y:12%"><a href="#stop-4"><span class="pk-dot" aria-hidden="true"></span><span class="pk-n">4</span> Explore</a></li>
+          <li style="--x:90%;--y:50%"><a href="#stop-5"><span class="pk-dot" aria-hidden="true"></span><span class="pk-n">5</span> Play</a></li>
+          </ol>
+        </div>
+      </div>
+    </nav>
+
+    <!-- THE ROUTE -->
+    <section class="route" aria-label="The route so far">
+      <svg class="route-line" aria-hidden="true"><path class="route-base"/><path class="route-done"/></svg>
+      <div class="container">
+        <ol class="stops" role="list">
+
+          <li class="stop" id="stop-1">
+            <div class="stop-pin" aria-hidden="true"><span><i>1</i></span></div>
+            <div class="stop-media">
+              <img src="images/pdu/pdu-build-480.webp"
+                   srcset="images/pdu/pdu-build-480.webp 480w, images/pdu/pdu-build-704.webp 704w"
+                   sizes="(max-width: 760px) calc(100vw - 6rem), 420px" width="704" height="599" loading="lazy"
+                   alt="The white 3D-printed relay enclosure Renaldo designed for the Formula Electric car, with its circuit board seated inside." />
+            </div>
+            <div class="stop-text">
+              <p class="stop-label">Waypoint 1 &middot; The trailhead</p>
+              <h2>It starts with building things.</h2>
+              <p>I&rsquo;ve always wanted my ideas to end up as something I can hold. Engineering is how I get there:
+              connector housings and snap-fit latches at Amphenol, a support frame for a radioactive-gas manifold
+              at TRIUMF, and this printed relay enclosure for a Formula Electric race car.</p>
+              <a class="stop-link" href="projects.html">See the projects &rarr;</a>
+            </div>
+          </li>
+
+          <li class="stop" id="stop-2">
+            <div class="stop-pin" aria-hidden="true"><span><i>2</i></span></div>
+            <div class="stop-media">
+              <video muted loop playsinline preload="none" width="960" height="400"
+                     poster="images/gripper/gripper-open-close-poster.webp"
+                     aria-label="CAD animation of Renaldo's robotic gripper: two blue jaws slide together along guide rods, driven by a rack and pinion, then open again.">
+                <source src="images/gripper/gripper-open-close.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="stop-text">
+              <p class="stop-label">Waypoint 2 &middot; The switchbacks</p>
+              <h2>Anything tedious, I&rsquo;d rather automate.</h2>
+              <p>If I&rsquo;ve done a task twice, I start designing the thing that does it for me. The simplest
+              machine that does the job wins. That&rsquo;s why robots pull at me, and why my own-time project is a
+              gripper that senses how hard it&rsquo;s holding.</p>
+              <a class="stop-link" href="project-gripper.html">See the gripper &rarr;</a>
+            </div>
+          </li>
+
+          <li class="stop" id="stop-3">
+            <div class="stop-pin" aria-hidden="true"><span><i>3</i></span></div>
+            <div class="stop-media">
+              <img src="images/ultimate-nationals-480.webp"
+                   srcset="images/ultimate-nationals-480.webp 480w, images/ultimate-nationals-960.webp 960w"
+                   sizes="(max-width: 760px) calc(100vw - 6rem), 420px" width="480" height="360" loading="lazy"
+                   alt="Renaldo and three University of Waterloo teammates holding the national championship trophy on the field." />
+            </div>
+            <div class="stop-text">
+              <p class="stop-label">Waypoint 3 &middot; The climb</p>
+              <h2>Captain. National champion. Trains every day.</h2>
+              <p>I&rsquo;m very competitive. I captain Waterloo&rsquo;s varsity ultimate team, and in 2026 we won the
+              Canadian University Ultimate Championships (Division 2). I built our game plans around each
+              player&rsquo;s strengths and designed the offense we ran. I train every day, on my own and with the team.</p>
+            </div>
+          </li>
+
+          <li class="stop" id="stop-4">
+            <div class="stop-pin" aria-hidden="true"><span><i>4</i></span></div>
+            <div class="stop-media">
+              <div class="ph" role="img" aria-label="Photo to come: you on a summit or ridge">
+                <svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
+                <strong>Photo: you on a summit or ridge, big view behind you</strong>
+                <span>Backup: you skiing mid-turn, or a wide landscape from a trip</span>
+              </div>
+            </div>
+            <div class="stop-text">
+              <p class="stop-label">Waypoint 4 &middot; The summit</p>
+              <h2>Out here, I get a new perspective.</h2>
+              <p>Hiking, skiing, travelling. The wilderness is where I reset, see problems differently and make the
+              memories that stick. Co-op has taken me from a dam site in Fort St. John to a particle accelerator in
+              Vancouver to Markham, and every move is somewhere new to explore.</p>
+            </div>
+          </li>
+
+          <li class="stop" id="stop-5">
+            <div class="stop-pin" aria-hidden="true"><span><i>5</i></span></div>
+            <div class="stop-media">
+              <div class="ph ph--dark" role="img" aria-label="Photo to come: you at a poker table">
+                <svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
+                <strong>Photo: you at a poker table, mid-hand, chips in front</strong>
+                <span>Backup: a close-up of your hands, cards and chips; or a game night with friends</span>
+              </div>
+            </div>
+            <div class="stop-text">
+              <p class="stop-label">Waypoint 5 &middot; Camp, after dark</p>
+              <h2>If you can&rsquo;t win the game, change the game.</h2>
+              <p>Poker is where I train game IQ: reading what my opponent thinks I have, and steering them into
+              spots where the edge is mine. I bring the same thinking to design. When the constraints are stacked
+              against you, find the move that changes the problem.</p>
+            </div>
+          </li>
+
+        </ol>
+
+        <div class="next-leg" id="next">
+          <div class="stop-pin stop-pin--end" aria-hidden="true"><span><i>&rarr;</i></span></div>
+          <h2>Next leg: Summer 2027.</h2>
+          <p>I&rsquo;m looking for an internship in product design, mechanical design and robotics hardware.
+          Want to come along?</p>
+          <div class="next-actions">
+            <a class="next-btn next-btn--solid" href="contact.html">Get in touch</a>
+            <a class="next-btn" href="projects.html">See what I&rsquo;ve built</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Renaldo Miya</p>
+      <div class="footer-links">
+        <a href="mailto:renaldo.miya@uwaterloo.ca">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+          renaldo.miya@uwaterloo.ca
+        </a>
+        <span class="footer-divider" aria-hidden="true">&middot;</span>
+        <a href="https://www.linkedin.com/in/renaldo-miya/" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var route = document.querySelector('.route');
+    var svg = route.querySelector('.route-line');
+    var base = svg.querySelector('.route-base');
+    var done = svg.querySelector('.route-done');
+    var pins = Array.prototype.slice.call(route.querySelectorAll('.stop-pin span'));
+    var stops = Array.prototype.slice.call(route.querySelectorAll('.stop'));
+    var len = 0;
+
+    // Draw the trail through the centre of every pin
+    function layout() {
+      var r = route.getBoundingClientRect();
+      var pts = pins.map(function (p) {
+        var b = p.getBoundingClientRect();
+        return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top];
+      });
+      var start = [pts[0][0], 0];
+      var d = 'M' + start[0] + ' ' + start[1];
+      var prev = start;
+      pts.forEach(function (p) {
+        var my = (prev[1] + p[1]) / 2;
+        d += ' C' + prev[0] + ' ' + my + ' ' + p[0] + ' ' + my + ' ' + p[0] + ' ' + p[1];
+        prev = p;
+      });
+      base.setAttribute('d', d); done.setAttribute('d', d);
+      len = done.getTotalLength();
+      done.style.strokeDasharray = len;
+      progress();
+    }
+
+    // Fill the trail in as the reader scrolls
+    function progress() {
+      var r = route.getBoundingClientRect();
+      var mark = innerHeight * 0.6;
+      var f = Math.max(0, Math.min(1, (mark - r.top) / r.height));
+      done.style.strokeDashoffset = len * (1 - f);
+      pins.forEach(function (p, i) {
+        var b = p.getBoundingClientRect();
+        var hit = b.top + b.height / 2 < mark;
+        var s = p.closest('.stop'); if (s) s.classList.toggle('reached', hit);
+      });
+    }
+
+    var ticking = false;
+    addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; progress(); }); }
+    }, { passive: true });
+    addEventListener('resize', layout);
+    addEventListener('load', layout);
+    layout();
+
+    // Stops fade up as they come into view
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -15% 0px' });
+      stops.forEach(function (s) { io.observe(s); });
+    } else stops.forEach(function (s) { s.classList.add('seen'); });
+
+    var v = route.querySelector('video');
+    if (v && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) v.play().catch(function () {}); else v.pause(); });
+      }, { threshold: 0.4 }).observe(v);
+    }
+  })();
+
+  </script>
+</body>
+</html>
