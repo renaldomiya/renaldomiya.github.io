@@ -23,7 +23,11 @@
    that browser is no longer counted, from then on: the choice is saved
    in the browser, so it lasts after closing the page or the browser.
    Do it once on each browser and device you use. ?track undoes it.
-   A private window, or clearing the site's data, forgets the choice.
+   renaldomiya.com/notrack does the same, shows whether this browser is
+   counted, and has a button to switch it (notrack/index.html).
+   A private window, or clearing the site's data, forgets the choice, and
+   so does Safari (iPhone, iPad, Mac) after 7 days without a visit: open
+   /notrack again there now and then.
    ============================================================ */
 (function () {
   'use strict';
@@ -39,8 +43,8 @@
   var optedOut = false;
   try {
     var q = location.search;
-    var turnOff = /[?&]notrack\b/.test(q);
-    var turnOn = /[?&]track\b/.test(q);
+    var turnOff = /[?&]no[-_]?track\b/i.test(q);
+    var turnOn = /[?&]track\b/i.test(q);
     if (turnOff) localStorage.setItem(OPT_OUT, '1');
     if (turnOn) localStorage.removeItem(OPT_OUT);
     optedOut = localStorage.getItem(OPT_OUT) === '1';
