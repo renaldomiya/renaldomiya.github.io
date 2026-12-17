@@ -12,6 +12,7 @@
      resume_open          a Resume link was clicked (where: nav / page / footer)
      email_click          an email (mailto:) link was clicked (where: ...)
      email_copy           the Copy button next to the email address was used
+     linkedin_click       a LinkedIn profile link was clicked (where: ...)
      contact_form_submit  a contact form message was sent (topic)
      contact_form_error   a contact form message failed to send
 
@@ -93,6 +94,8 @@
       window.rmTrack('resume_open', { where: where(a) });
     } else if (/^mailto:/i.test(href)) {
       window.rmTrack('email_click', { where: where(a) });
+    } else if (/^https?:\/\/([a-z]+\.)?linkedin\.com\//i.test(href)) {
+      window.rmTrack('linkedin_click', { where: where(a) });
     }
   }, true);
 
