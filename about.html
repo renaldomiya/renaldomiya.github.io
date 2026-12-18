@@ -195,14 +195,6 @@
     .stop-media img.sq { aspect-ratio: 1; }
     @media (max-width: 760px) { .stop-media img.sq { aspect-ratio: 1; } }
 
-    /* ---------- Waypoint 2: photo placeholder that looks like it's still loading ---------- */
-    .loading-card {
-      aspect-ratio: 4 / 3; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
-      background: linear-gradient(100deg, #e2e8f0 30%, #f1f5f9 50%, #e2e8f0 70%) 0 0 / 300% 100%, #e2e8f0;
-    }
-    @media (prefers-reduced-motion: no-preference) { .loading-card { animation: shimmer 1.6s linear infinite; } }
-    @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
-    @media (max-width: 760px) { .loading-card { aspect-ratio: 16 / 10; } }
 
   </style>
   <script src="assets/page-transitions.js"></script>
@@ -266,30 +258,15 @@
                    alt="Renaldo in a respirator at a cluttered shop bench, working on copper parts, with parts bins and lifting chains behind him." />
             </div>
             <div class="stop-text">
-              <p class="stop-label">Waypoint 1 &middot; The trailhead</p>
-              <h2>It starts with building things.</h2>
-              <p>Give me a problem and I want to make the thing that solves it. Not a sketch or a slide, something
-              real I can hold. That itch is why I became a mechanical engineer, and it&rsquo;s what I do with my
-              free time too.</p>
+              <p class="stop-label">Build</p>
+              <h2>If I&rsquo;ve done it twice, I&rsquo;m building something to do it for me.</h2>
+              <p>I love making things real, and I hate tedious tasks. That&rsquo;s why robots pull at me: the simplest
+              machine that takes a job off your plate wins.</p>
             </div>
           </li>
 
           <li class="stop" id="stop-2">
             <div class="stop-pin" aria-hidden="true"><span><i>2</i></span></div>
-            <div class="stop-media">
-              <div class="loading-card" role="img" aria-label="Photo coming soon"></div>
-            </div>
-            <div class="stop-text">
-              <p class="stop-label">Waypoint 2 &middot; The switchbacks</p>
-              <h2>If I&rsquo;ve done it twice, I&rsquo;d rather automate it.</h2>
-              <p>Incessant, repetitive tasks drive me up the wall. I want to take them off the list and make
-              everything as simple as possible. That&rsquo;s why robots pull at me: they&rsquo;re the most direct way
-              to build things that do the work for you.</p>
-            </div>
-          </li>
-
-          <li class="stop" id="stop-3">
-            <div class="stop-pin" aria-hidden="true"><span><i>3</i></span></div>
             <div class="stop-media">
               <img src="images/ultimate-nationals-480.webp"
                    srcset="images/ultimate-nationals-480.webp 480w, images/ultimate-nationals-960.webp 960w"
@@ -297,16 +274,15 @@
                    alt="Renaldo and three University of Waterloo teammates holding the national championship trophy on the field." />
             </div>
             <div class="stop-text">
-              <p class="stop-label">Waypoint 3 &middot; The climb</p>
+              <p class="stop-label">Frisbee</p>
               <h2>Captain. National champion. Trains every day.</h2>
-              <p>I&rsquo;m very competitive. I captain Waterloo&rsquo;s varsity ultimate team, and in 2026 we won the
-              Canadian University Ultimate Championships (Division 2). I built our game plans around each
-              player&rsquo;s strengths and designed the offense we ran. I train every day, on my own and with the team.</p>
+              <p>I captain Waterloo&rsquo;s varsity ultimate team. I designed the offense that won us the 2026
+              Canadian university title (Division 2), and I train every day, solo and with the team.</p>
             </div>
           </li>
 
-          <li class="stop" id="stop-4">
-            <div class="stop-pin" aria-hidden="true"><span><i>4</i></span></div>
+          <li class="stop" id="stop-3">
+            <div class="stop-pin" aria-hidden="true"><span><i>3</i></span></div>
             <div class="stop-media">
               <img src="images/about/ski-480.webp"
                    srcset="images/about/ski-480.webp 480w, images/about/ski-900.webp 900w"
@@ -314,28 +290,9 @@
                    alt="Renaldo in a teal jacket skiing into deep powder between snow-loaded trees." />
             </div>
             <div class="stop-text">
-              <p class="stop-label">Waypoint 4 &middot; The summit</p>
+              <p class="stop-label">Explore</p>
               <h2>Out here, I get a new perspective.</h2>
-              <p>Hiking, skiing, travelling. The wilderness is where I reset, see problems differently and make the
-              memories that stick. From BC&rsquo;s alpine lakes and powder to the cliffs of the Amalfi Coast, I go
-              wherever the view is worth the climb.</p>
-            </div>
-          </li>
-
-          <li class="stop" id="stop-5">
-            <div class="stop-pin" aria-hidden="true"><span><i>5</i></span></div>
-            <div class="stop-media">
-              <img src="images/about/poker-640.webp"
-                   srcset="images/about/poker-640.webp 640w, images/about/poker-1200.webp 1200w"
-                   sizes="(max-width: 760px) calc(100vw - 6rem), 420px" width="640" height="480" loading="lazy"
-                   alt="A home poker game seen from Renaldo's seat: his chip stacks in front, cards and chips spread across the felt." />
-            </div>
-            <div class="stop-text">
-              <p class="stop-label">Waypoint 5 &middot; Camp, after dark</p>
-              <h2>If you can&rsquo;t win the game, change the game.</h2>
-              <p>Poker is where I train game IQ: reading what my opponent thinks I have, and steering them into
-              spots where the edge is mine. I bring the same thinking to design. When the constraints are stacked
-              against you, find the move that changes the problem.</p>
+              <p>Hiking, skiing, travelling. The wilderness is where I reset and make the memories that stick.</p>
             </div>
           </li>
 
