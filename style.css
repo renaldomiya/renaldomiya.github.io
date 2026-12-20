@@ -4231,3 +4231,13 @@ html.lightbox-open { overflow: hidden; }
 @media (max-width: 640px) {
   .pg-hero--about img { max-width: none; aspect-ratio: 4 / 3; }
 }
+@media (max-width: 900px) {
+  .pg-head--about { grid-template-columns: 1fr; }
+}
+/* Phones: plots and figures sit two to a row (tap opens them full size) */
+@media (max-width: 640px) {
+  .pg-figs { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pg-figs .cs-fig__title { font-size: 0.75rem; }
+  .pg-figs .cs-fig__note { display: none; }
+  .pg .cs-fig--pad .cs-fig__media { padding: 6px; }
+}
