@@ -4151,7 +4151,7 @@ html.lightbox-open { overflow: hidden; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
 }
-.pg-stop .cs-fig__media { aspect-ratio: 4 / 5; }
+.pg-stop .cs-fig__media { aspect-ratio: 16 / 9; }
 .pg .pg-stop .cs-fig__media img { height: 100%; object-fit: cover; }
 .pg-stop__tag {
   margin-top: 14px;
