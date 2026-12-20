@@ -4219,24 +4219,28 @@ html.lightbox-open { overflow: hidden; }
 ::view-transition-new(site-header) { animation: none; }
 
 ::view-transition-image-pair(root) { perspective: 2600px; }
+/* Hinge and turn come from where the reader clicked (--vt-*, set by
+   assets/page-transitions.js); the default is a set bound at the top,
+   lifted from the bottom-right corner (a keyboard press, say). The
+   clicked point leads: a slight twist brings it up first. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  transform-origin: 50% var(--nav-height);
+  transform-origin: var(--vt-ox, 50%) var(--vt-oy, var(--nav-height));
   backface-visibility: hidden;
 }
 ::view-transition-old(root) {
   z-index: 2;
-  animation: vt-sheet-up 0.78s cubic-bezier(0.45, 0.05, 0.35, 1) both !important;
+  animation: vt-sheet-up 0.72s cubic-bezier(0.4, 0.1, 0.3, 1) both !important;
 }
 ::view-transition-new(root) {
   z-index: 1;
-  animation: vt-sheet-under 0.78s ease-out both !important;
+  animation: vt-sheet-under 0.72s ease-out both !important;
 }
 @keyframes vt-sheet-up {
   0%   { transform: none; filter: brightness(1) drop-shadow(0 0 0 rgba(15, 23, 42, 0)); }
-  18%  { transform: rotateX(-7deg) rotateY(-5deg) rotateZ(-0.6deg); filter: brightness(1.01) drop-shadow(0 14px 18px rgba(15, 23, 42, 0.22)); }
-  60%  { transform: rotateX(-62deg) rotateY(-9deg) rotateZ(-1.2deg) translateY(-1%); filter: brightness(1.06) drop-shadow(0 30px 30px rgba(15, 23, 42, 0.28)); }
-  100% { transform: rotateX(-96deg) rotateY(-10deg) rotateZ(-1.4deg) translateY(-2%); filter: brightness(1.12) drop-shadow(0 40px 36px rgba(15, 23, 42, 0)); }
+  16%  { transform: rotateX(calc(var(--vt-rx, -96deg) * 0.08)) rotateY(calc(var(--vt-ry, -10deg) * 0.08 + 3deg * var(--vt-tw, 1))) scale(1.004); filter: brightness(1.01) drop-shadow(0 14px 18px rgba(15, 23, 42, 0.22)); }
+  60%  { transform: rotateX(calc(var(--vt-rx, -96deg) * 0.64)) rotateY(calc(var(--vt-ry, -10deg) * 0.64)); filter: brightness(1.06) drop-shadow(0 30px 30px rgba(15, 23, 42, 0.28)); }
+  100% { transform: rotateX(var(--vt-rx, -96deg)) rotateY(var(--vt-ry, -10deg)); filter: brightness(1.12) drop-shadow(0 40px 36px rgba(15, 23, 42, 0)); }
 }
 /* The sheet underneath sits in the lifted sheet's shadow, then clears */
 @keyframes vt-sheet-under {
@@ -4282,3 +4286,23 @@ html:active-view-transition-type(back)::view-transition-new(root) {
   .pg .cs-fig--pad .cs-fig__media { padding: 6px; }
 }
 .pg-split--top { align-items: start; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+
+/* Pointing at a link to the next sheet: its bottom-right corner lifts a
+   little, a hint that the sheet is about to turn */
+.pg::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  background: linear-gradient(315deg, var(--color-bg) 0 50%, #eef2f8 50% 58%, #ffffff 72%);
+  box-shadow: -3px -3px 8px rgba(15, 23, 42, 0.12);
+  border-top-left-radius: 4px;
+  transition: width 0.25s cubic-bezier(0.3, 0.7, 0.3, 1), height 0.25s cubic-bezier(0.3, 0.7, 0.3, 1);
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pg:has(.pg-next a:hover, .pg-view:hover, .pg-role__go:hover, .pg-back:hover)::after { width: 44px; height: 44px; }
+}
