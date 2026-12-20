@@ -21,58 +21,52 @@
     html.classList.remove('vt-hold');
   }
 
-  // The sheet turns away from the point the reader clicked: remember
-  // where a link to another page was clicked (as a fraction of the
-  // window), and on the next page set the hinge on the opposite edge.
-  var KEY = 'sheet-grab';
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || a.target === '_blank' || a.origin !== location.origin ||
-        a.pathname === location.pathname || !/\.html?$|\/$/.test(a.pathname)) return;
+  // The drawing set, in sheet order (the title blocks number them)
+  var SET = ['index.html', 'projects.html', 'project-gripper.html',
+    'project-hybrid-connector.html', 'project-manifold.html',
+    'project-pdu.html', 'experience.html', 'about.html', 'contact.html'];
+  function sheetOf(url) {
     try {
-      sessionStorage.setItem(KEY, JSON.stringify({
-        x: e.clientX / innerWidth, y: e.clientY / innerHeight, t: Date.now()
-      }));
-    } catch (err) {}
-  }, true);
-
-  function grabFrom() {
-    var g = null;
-    try { g = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (err) {}
-    if (!g || Date.now() - g.t > 4000) return;   // keyboard, or an old click: default flip
-    var dx = (g.x - 0.5) * 2, dy = (g.y - 0.5) * 2;   // -1..1 from the centre
-    var s = html.style, side = Math.abs(dx) > Math.abs(dy) * 1.35;
-    if (side) {
-      // Grabbed near a side: hinge on the far side, the near edge turns over
-      s.setProperty('--vt-ox', dx > 0 ? '0%' : '100%');
-      s.setProperty('--vt-oy', '50%');
-      s.setProperty('--vt-rx', (dy * -6).toFixed(1) + 'deg');
-      s.setProperty('--vt-ry', (dx > 0 ? -96 : 96) + 'deg');
-    } else {
-      // Grabbed above or below the middle: hinge on the far edge
-      s.setProperty('--vt-ox', '50%');
-      s.setProperty('--vt-oy', dy >= 0 ? 'var(--nav-height)' : '100%');
-      s.setProperty('--vt-rx', (dy >= 0 ? -96 : 96) + 'deg');
-      s.setProperty('--vt-ry', (dx * (dy >= 0 ? -12 : 12)).toFixed(1) + 'deg');
-    }
-    var clear = function () { ['--vt-ox', '--vt-oy', '--vt-rx', '--vt-ry'].forEach(function (k) { s.removeProperty(k); }); };
-    setTimeout(clear, 1500);
+      var f = new URL(url, location.href).pathname.split('/').pop() || 'index.html';
+      return SET.indexOf(f);
+    } catch (err) { return -1; }
   }
 
-  // Arriving by a transition: hold everything at its start until the old
-  // page has faded out (the transition then ends)
+  // Arriving by a transition: pick how the sheets move (style.css,
+  // "Moving through the set"), and hold this page's entrance until the
+  // move has finished
   window.addEventListener('pagereveal', function (e) {
     if (!e.viewTransition) return;
-    // Going back through history: the previous sheet drops back down
-    // instead of the current one lifting away (style.css, Page flip)
+    var types = e.viewTransition.types;
+    var to = sheetOf(location.href), from = -1, zoom = null;
     try {
       var act = window.navigation && navigation.activation;
-      if (act && act.navigationType === 'traverse' && act.from &&
-          act.entry.index < act.from.index && e.viewTransition.types) {
-        e.viewTransition.types.add('back');
+      if (act && act.from) from = sheetOf(act.from.url);
+    } catch (err) {}
+    // Left by assets/sheet-nav.js on the page we came from
+    try {
+      var n = JSON.parse(sessionStorage.getItem('sheet-nav'));
+      sessionStorage.removeItem('sheet-nav');
+      if (n && Date.now() - n.t < 5000) {
+        if (from < 0) from = n.from;
+        if (n.zoom && n.to === to) zoom = n.zoom;
       }
     } catch (err) {}
-    grabFrom();
+    if (types) {
+      if (zoom) {
+        html.style.setProperty('--zx', zoom.x + 'px');
+        html.style.setProperty('--zy', zoom.y + 'px');
+        html.style.setProperty('--zr', zoom.r + 'px');
+        types.add('zoom');
+        e.viewTransition.finished.then(function () {
+          ['--zx', '--zy', '--zr'].forEach(function (k) { html.style.removeProperty(k); });
+        });
+      } else if (from >= 0 && to >= 0 && to < from) {
+        types.add('prev');
+      } else {
+        types.add('next');
+      }
+    }
     html.classList.add('vt-hold');
     e.viewTransition.finished.then(release, release);
   });

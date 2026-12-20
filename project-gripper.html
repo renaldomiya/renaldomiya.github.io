@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="style.css" />
   <!-- Page transitions: must run before the page is first drawn -->
   <script src="assets/page-transitions.js"></script>
+  <script src="assets/sheet-nav.js" defer></script>
   <!-- Google Analytics: the Measurement ID is set in assets/analytics.js -->
   <script src="assets/analytics.js" async></script>
   <script src="assets/lightbox.js" defer></script>
@@ -50,6 +51,12 @@
   </header>
 
   <main id="main" class="pg">
+
+    <!-- Previous / next sheet of the set (assets/sheet-nav.js slides them) -->
+    <nav class="sheet-arrows" aria-label="Sheets">
+      <a class="sheet-arrow sheet-arrow--prev" href="projects.html" aria-label="Previous sheet: Projects"><svg viewBox="0 0 12 20" aria-hidden="true" focusable="false"><path d="M9 2 2 10l7 8"/></svg><span>2</span></a>
+      <a class="sheet-arrow sheet-arrow--next" href="project-hybrid-connector.html" aria-label="Next sheet: Hybrid connector"><svg viewBox="0 0 12 20" aria-hidden="true" focusable="false"><path d="M3 2l7 8-7 8"/></svg><span>4</span></a>
+    </nav>
     <div class="sheet" aria-hidden="true">
       <svg class="sheet__band sheet__band--top"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
       <svg class="sheet__band sheet__band--bottom"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
@@ -213,7 +220,7 @@
       <div class="tb-cell"><span>Dwg no.</span>RM-003</div>
       <div class="tb-cell"><span>Rev</span>D</div>
       <div class="tb-cell"><span>Scale</span>1:1</div>
-      <div class="tb-cell"><span>Sheet</span>3 of 9</div>
+      <a class="tb-cell tb-sheet" href="project-hybrid-connector.html" tabindex="-1"><span>Sheet</span>3 of 9 <b aria-hidden="true">&rarr;</b></a>
     </div>
   </main>
 

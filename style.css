@@ -4206,68 +4206,114 @@ html.lightbox-open { overflow: hidden; }
   .pg-head--split .pg-hero { order: -1; max-width: 420px; }
 }
 
-/* ---- Page flip between sheets ----
-   Like a drawing set bound along its top edge: the old sheet lifts at
-   its bottom-right corner, curls up and over the binding, and the next
-   sheet underneath comes out of its shadow. Going Back, the previous
-   sheet drops back down over the current one (type "back", set in
-   assets/page-transitions.js). The header stays put; reduced motion
-   gets no transition. */
+/* ---- Moving through the set ----
+   Sheets are kept in order like a flat file (see the title blocks).
+   Going to a later sheet, it slides in from the right over the current
+   one; going to an earlier sheet, the current one slides away to the
+   right and uncovers it. Opening a project from its card zooms in
+   through the detail callout drawn round the click (type "zoom",
+   assets/sheet-nav.js). The header stays put. Reduced motion: none. */
 .site-header { view-transition-name: site-header; }
 ::view-transition-group(site-header) { animation: none; z-index: 3; }
 ::view-transition-old(site-header) { display: none; }
 ::view-transition-new(site-header) { animation: none; }
 
-::view-transition-image-pair(root) { perspective: 2600px; }
-/* Hinge and turn come from where the reader clicked (--vt-*, set by
-   assets/page-transitions.js); the default is a set bound at the top,
-   lifted from the bottom-right corner (a keyboard press, say). The
-   clicked point leads: a slight twist brings it up first. */
 ::view-transition-old(root),
-::view-transition-new(root) {
-  transform-origin: var(--vt-ox, 50%) var(--vt-oy, var(--nav-height));
-  backface-visibility: hidden;
+::view-transition-new(root) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.22, 0.7, 0.2, 1); animation-fill-mode: both; }
+
+/* Default and "next": the next sheet slides in on top */
+::view-transition-old(root) { z-index: 1; animation-name: vt-sheet-under !important; }
+::view-transition-new(root) { z-index: 2; animation-name: vt-sheet-in !important; }
+@keyframes vt-sheet-in {
+  from { transform: translateX(100%); box-shadow: -24px 0 40px rgba(15, 23, 42, 0.18); }
+  to   { transform: none; box-shadow: -24px 0 40px rgba(15, 23, 42, 0); }
 }
-::view-transition-old(root) {
-  z-index: 2;
-  animation: vt-sheet-up 0.72s cubic-bezier(0.4, 0.1, 0.3, 1) both !important;
-}
-::view-transition-new(root) {
-  z-index: 1;
-  animation: vt-sheet-under 0.72s ease-out both !important;
-}
-@keyframes vt-sheet-up {
-  0%   { transform: none; filter: brightness(1) drop-shadow(0 0 0 rgba(15, 23, 42, 0)); }
-  16%  { transform: rotateX(calc(var(--vt-rx, -96deg) * 0.08)) rotateY(calc(var(--vt-ry, -10deg) * 0.08 + 3deg * var(--vt-tw, 1))) scale(1.004); filter: brightness(1.01) drop-shadow(0 14px 18px rgba(15, 23, 42, 0.22)); }
-  60%  { transform: rotateX(calc(var(--vt-rx, -96deg) * 0.64)) rotateY(calc(var(--vt-ry, -10deg) * 0.64)); filter: brightness(1.06) drop-shadow(0 30px 30px rgba(15, 23, 42, 0.28)); }
-  100% { transform: rotateX(var(--vt-rx, -96deg)) rotateY(var(--vt-ry, -10deg)); filter: brightness(1.12) drop-shadow(0 40px 36px rgba(15, 23, 42, 0)); }
-}
-/* The sheet underneath sits in the lifted sheet's shadow, then clears */
 @keyframes vt-sheet-under {
-  0%   { filter: brightness(0.86); }
-  70%  { filter: brightness(0.96); }
-  100% { filter: none; }
+  from { transform: none; filter: none; }
+  to   { transform: translateX(-14%); filter: brightness(0.9); }
 }
 
-/* Back: the previous sheet swings down from the binding onto the stack */
-html:active-view-transition-type(back)::view-transition-old(root) {
+/* "prev": the current sheet slides off to the right, uncovering the earlier one */
+html:active-view-transition-type(prev)::view-transition-old(root) { z-index: 2; animation-name: vt-sheet-out !important; }
+html:active-view-transition-type(prev)::view-transition-new(root) { z-index: 1; animation-name: vt-sheet-uncover !important; }
+@keyframes vt-sheet-out {
+  from { transform: none; box-shadow: -24px 0 40px rgba(15, 23, 42, 0.18); }
+  to   { transform: translateX(100%); box-shadow: -24px 0 40px rgba(15, 23, 42, 0); }
+}
+@keyframes vt-sheet-uncover {
+  from { transform: translateX(-14%); filter: brightness(0.9); }
+  to   { transform: none; filter: none; }
+}
+
+/* "zoom": into the detail circle at --zx/--zy */
+html:active-view-transition-type(zoom)::view-transition-old(root) {
   z-index: 1;
-  animation: vt-sheet-covered 0.78s ease-in both !important;
+  transform-origin: var(--zx, 50%) var(--zy, 50%);
+  animation: vt-zoom-old 0.6s cubic-bezier(0.5, 0, 0.3, 1) both !important;
 }
-html:active-view-transition-type(back)::view-transition-new(root) {
+html:active-view-transition-type(zoom)::view-transition-new(root) {
   z-index: 2;
-  animation: vt-sheet-down 0.78s cubic-bezier(0.55, 0, 0.4, 1) both !important;
+  animation: vt-zoom-new 0.6s cubic-bezier(0.5, 0, 0.3, 1) both !important;
 }
-@keyframes vt-sheet-down {
-  0%   { transform: rotateX(-96deg) rotateY(-10deg) rotateZ(-1.4deg) translateY(-2%); filter: brightness(1.12); }
-  80%  { transform: rotateX(4deg) rotateY(-1deg); filter: brightness(1.01); }
-  100% { transform: none; filter: none; }
+@keyframes vt-zoom-old {
+  to { transform: scale(3.2); opacity: 0.4; }
 }
-@keyframes vt-sheet-covered {
-  0%   { filter: none; }
-  100% { filter: brightness(0.86); }
+@keyframes vt-zoom-new {
+  from { clip-path: circle(var(--zr, 70px) at var(--zx, 50%) var(--zy, 50%)); }
+  to   { clip-path: circle(150% at var(--zx, 50%) var(--zy, 50%)); }
 }
 
+/* Side arrows: previous and next sheet, on the sheet's margins, held
+   in the middle of the window */
+.sheet-arrows { position: static; }
+.sheet-arrow {
+  position: fixed;
+  top: 50%;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 30px;
+  padding: 12px 0 9px;
+  transform: translateY(-50%);
+  background: var(--color-surface);
+  border: 1px solid rgba(29, 78, 216, 0.34);
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, width 0.15s;
+}
+.sheet-arrow--prev { left: 8px; border-left: 0; border-radius: 0 4px 4px 0; }
+.sheet-arrow--next { right: 8px; border-right: 0; border-radius: 4px 0 0 4px; }
+.sheet-arrow svg { width: 10px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sheet-arrow span { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; }
+.sheet-arrow:hover,
+.sheet-arrow:focus-visible { background: var(--color-accent); color: #fff; width: 36px; }
+@media (max-width: 640px) {
+  .sheet-arrow { top: auto; bottom: 14px; transform: none; width: 26px; padding: 9px 0 7px; }
+  .sheet-arrow span { display: none; }
+}
+
+/* The title block's sheet number turns to the next sheet */
+.title-block .tb-sheet {
+  pointer-events: auto;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.title-block .tb-sheet b { color: var(--color-accent); font-weight: 700; }
+.title-block .tb-sheet:hover { background: var(--color-accent); color: #fff; }
+.title-block .tb-sheet:hover span,
+.title-block .tb-sheet:hover b { color: #fff; }
+
+/* Detail callout drawn round a clicked project card before zooming in */
+.zoom-callout { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
+.zoom-callout circle,
+.zoom-callout path { fill: none; stroke: var(--color-accent); stroke-width: 1.5; }
+.zoom-callout circle { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: zc-draw 0.32s ease-out forwards; }
+.zoom-callout path { stroke-dasharray: 200; stroke-dashoffset: 200; animation: zc-draw 0.18s ease-out 0.24s forwards; }
+.zoom-callout text { font: 700 11px var(--font-sans); letter-spacing: 0.14em; fill: var(--color-accent); opacity: 0; animation: hero-fade 0.15s ease-out 0.34s forwards; }
+@keyframes zc-draw { to { stroke-dashoffset: 0; } }
 
 /* About: the cliff photo stands beside the line, not over it */
 .pg-head--about { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr); }
@@ -4287,22 +4333,3 @@ html:active-view-transition-type(back)::view-transition-new(root) {
 }
 .pg-split--top { align-items: start; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 
-/* Pointing at a link to the next sheet: its bottom-right corner lifts a
-   little, a hint that the sheet is about to turn */
-.pg::after {
-  content: '';
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  z-index: 2;
-  width: 0;
-  height: 0;
-  background: linear-gradient(315deg, var(--color-bg) 0 50%, #eef2f8 50% 58%, #ffffff 72%);
-  box-shadow: -3px -3px 8px rgba(15, 23, 42, 0.12);
-  border-top-left-radius: 4px;
-  transition: width 0.25s cubic-bezier(0.3, 0.7, 0.3, 1), height 0.25s cubic-bezier(0.3, 0.7, 0.3, 1);
-  pointer-events: none;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .pg:has(.pg-next a:hover, .pg-view:hover, .pg-role__go:hover, .pg-back:hover)::after { width: 44px; height: 44px; }
-}
