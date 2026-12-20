@@ -103,7 +103,7 @@ bullets([
  'Designed a two-finger, force-controlled gripper for FDM printing, with rack-and-pinion parallel jaws opening **80 mm**',
  'Sized a **48-tooth** pinion from servo stall torque for **3.6 N** ideal grip per jaw (**2 N** target); steel-rod jaw guides cut friction',
  'Wrote a C++ proportional loop that closes on FSR force, not jaw position, targeting **0.5–2 N** on **10–75 mm** objects',
- 'Powered the servo from its own **5 V / 3 A** supply with a shared ground, so a stall can’t brown out the Arduino',
+ 'Selected FSR 402 force sensors, an MG90S servo and an Arduino Uno; designed swappable TPU pads on a PLA frame',
 ])
 row('UW Formula Electric | Mechanical Design & Composites Member', '2025')
 bullets([
