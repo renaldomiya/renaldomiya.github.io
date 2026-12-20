@@ -4207,23 +4207,63 @@ html.lightbox-open { overflow: hidden; }
 }
 
 /* ---- Page flip between sheets ----
-   The old sheet turns away like a page of a drawing set, hinged on its
-   left edge, uncovering the new one underneath. The header stays put.
-   Reduced motion: no transition at all (as before). */
+   Like a drawing set bound along its top edge: the old sheet lifts at
+   its bottom-right corner, curls up and over the binding, and the next
+   sheet underneath comes out of its shadow. Going Back, the previous
+   sheet drops back down over the current one (type "back", set in
+   assets/page-transitions.js). The header stays put; reduced motion
+   gets no transition. */
 .site-header { view-transition-name: site-header; }
-::view-transition-group(site-header) { animation: none; }
+::view-transition-group(site-header) { animation: none; z-index: 3; }
 ::view-transition-old(site-header) { display: none; }
 ::view-transition-new(site-header) { animation: none; }
+
+::view-transition-image-pair(root) { perspective: 2600px; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  transform-origin: 50% var(--nav-height);
+  backface-visibility: hidden;
+}
 ::view-transition-old(root) {
-  transform-origin: left center;
-  animation: vt-flip 0.55s cubic-bezier(0.55, 0, 0.45, 1) both !important;
-  box-shadow: 0 0 40px rgba(15, 23, 42, 0.25);
+  z-index: 2;
+  animation: vt-sheet-up 0.78s cubic-bezier(0.45, 0.05, 0.35, 1) both !important;
 }
-@keyframes vt-flip {
-  0%   { transform: perspective(2200px) rotateY(0deg); opacity: 1; filter: brightness(1); }
-  70%  { opacity: 1; }
-  100% { transform: perspective(2200px) rotateY(-88deg); opacity: 0; filter: brightness(0.85); }
+::view-transition-new(root) {
+  z-index: 1;
+  animation: vt-sheet-under 0.78s ease-out both !important;
 }
+@keyframes vt-sheet-up {
+  0%   { transform: none; filter: brightness(1) drop-shadow(0 0 0 rgba(15, 23, 42, 0)); }
+  18%  { transform: rotateX(-7deg) rotateY(-5deg) rotateZ(-0.6deg); filter: brightness(1.01) drop-shadow(0 14px 18px rgba(15, 23, 42, 0.22)); }
+  60%  { transform: rotateX(-62deg) rotateY(-9deg) rotateZ(-1.2deg) translateY(-1%); filter: brightness(1.06) drop-shadow(0 30px 30px rgba(15, 23, 42, 0.28)); }
+  100% { transform: rotateX(-96deg) rotateY(-10deg) rotateZ(-1.4deg) translateY(-2%); filter: brightness(1.12) drop-shadow(0 40px 36px rgba(15, 23, 42, 0)); }
+}
+/* The sheet underneath sits in the lifted sheet's shadow, then clears */
+@keyframes vt-sheet-under {
+  0%   { filter: brightness(0.86); }
+  70%  { filter: brightness(0.96); }
+  100% { filter: none; }
+}
+
+/* Back: the previous sheet swings down from the binding onto the stack */
+html:active-view-transition-type(back)::view-transition-old(root) {
+  z-index: 1;
+  animation: vt-sheet-covered 0.78s ease-in both !important;
+}
+html:active-view-transition-type(back)::view-transition-new(root) {
+  z-index: 2;
+  animation: vt-sheet-down 0.78s cubic-bezier(0.55, 0, 0.4, 1) both !important;
+}
+@keyframes vt-sheet-down {
+  0%   { transform: rotateX(-96deg) rotateY(-10deg) rotateZ(-1.4deg) translateY(-2%); filter: brightness(1.12); }
+  80%  { transform: rotateX(4deg) rotateY(-1deg); filter: brightness(1.01); }
+  100% { transform: none; filter: none; }
+}
+@keyframes vt-sheet-covered {
+  0%   { filter: none; }
+  100% { filter: brightness(0.86); }
+}
+
 
 /* About: the cliff photo stands beside the line, not over it */
 .pg-head--about { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr); }

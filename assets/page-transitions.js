@@ -25,6 +25,15 @@
   // page has faded out (the transition then ends)
   window.addEventListener('pagereveal', function (e) {
     if (!e.viewTransition) return;
+    // Going back through history: the previous sheet drops back down
+    // instead of the current one lifting away (style.css, Page flip)
+    try {
+      var act = window.navigation && navigation.activation;
+      if (act && act.navigationType === 'traverse' && act.from &&
+          act.entry.index < act.from.index && e.viewTransition.types) {
+        e.viewTransition.types.add('back');
+      }
+    } catch (err) {}
     html.classList.add('vt-hold');
     e.viewTransition.finished.then(release, release);
   });
