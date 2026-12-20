@@ -4333,3 +4333,21 @@ html:active-view-transition-type(zoom)::view-transition-new(root) {
 }
 .pg-split--top { align-items: start; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 
+
+/* Plots shown side by side to be compared: identical frames, pictures
+   fitted inside at the same width (FEA pairs) */
+.pg-figs--match .cs-fig__media {
+  aspect-ratio: var(--fig-ar, 1);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--color-surface);
+}
+.pg .pg-figs--match .cs-fig__media:not(.xv) img,
+.pg-figs--match .cs-fig__media > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+.pg-figs--match .cs-fig__media > svg { display: block; }
