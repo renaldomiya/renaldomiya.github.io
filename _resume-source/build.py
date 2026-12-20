@@ -75,16 +75,16 @@ row('Amphenol', 'Markham, ON', False, False)
 bullets([
  'Designed a two-piece moulded housing for a next-generation hybrid connector that mates both plugs in one push',
  'Verified panel fit at **Z = 4.4 (~6 ppm)** with worst-case, RSS and modified RSS stack-ups across **5** contributors',
- 'Simulated the cap’s snap-fit latch in SolidWorks FEA, confirming **2.1%** peak strain (**1.9×** margin to the **4%** limit) and **24 N** retention; cross-checked by hand calcs',
- 'Redesigned an RJ45 snap-fit latch to beat a competitor’s retention force, cutting peak root stress **25%**; validated with hand calcs and FEA, then released to production',
- 'Traced cable failures to bending fatigue at the crimp barrel edge via resistance, pull/flex tests and microscopy; recommended a longer tapered boot to anchor the jacket',
+ 'Simulated the cap’s snap-fit latch in SolidWorks FEA, confirming **2.1%** peak strain (**1.9×** margin to the **4%** limit) and **24 N** retention, cross-checked by hand calcs',
+ 'Redesigned an RJ45 snap-fit latch to beat a competitor’s retention force, cutting peak root stress **25%**, validated with hand calcs and FEA and released to production',
+ 'Traced cable failures to bending fatigue at the crimp barrel edge via resistance, pull/flex tests and microscopy, and recommended a longer tapered boot to anchor the jacket',
  'Released GD&T detail and manufacturing drawings for **20+** connector and receptacle part numbers',
 ])
 row('Mechanical Engineering Intern', 'January 2026 – April 2026')
 row('TRIUMF | Canada’s national particle accelerator laboratory', 'Vancouver, BC', False, False)
 bullets([
  'Owned the design of a wall-mounted aluminum frame for ARIEL’s radioactive-gas pumping manifold, from load and radiation-area requirements to fabrication-ready drawings',
- 'Iterated clamp placement in ANSYS FEA, holding peak stress to **49.6 MPa** (**2.2×** under allowable) and sag to **1.13 mm** (**2.2×** under limit); validated by hand calcs',
+ 'Iterated clamp placement in ANSYS FEA, holding peak stress to **49.6 MPa** (**2.2×** under allowable) and sag to **1.13 mm** (**2.2×** under limit), validated by hand calcs',
  'Supported the clamp points on Unistrut posts and a shared leg rail, using **25%** fewer parts than my first design to shorten install time and dose',
  'Released ASME Y14.5 GD&T drawings and managed BOMs and revisions in SolidWorks PDM',
  'Modelled beamline shielding components and revised them through design reviews with senior engineers',
@@ -101,9 +101,9 @@ p = d.add_paragraph(); p.paragraph_format.tab_stops.add_tab_stop(RIGHT, WD_TAB_A
 runs(p, '**Force-Feedback Robotic Gripper** | SolidWorks, Arduino Uno (C++), 3D Printing\t**Fall 2026 – Present**')
 bullets([
  'Designed a two-finger, force-controlled gripper for FDM printing, with rack-and-pinion parallel jaws opening **80 mm**',
- 'Sized a **48-tooth** pinion from servo stall torque for **3.6 N** ideal grip per jaw (**2 N** target); steel-rod jaw guides cut friction',
+ 'Sized a **48-tooth** pinion from servo stall torque for **3.6 N** ideal grip per jaw (**2 N** target) on low-friction steel rods',
  'Wrote a C++ proportional loop that closes on FSR force, not jaw position, targeting **0.5–2 N** on **10–75 mm** objects',
- 'Selected FSR 402 force sensors, an MG90S servo and an Arduino Uno; designed swappable TPU pads on a PLA frame',
+ 'Selected FSR 402 sensors, an MG90S servo and Arduino Uno, and designed swappable TPU pads on a PLA frame',
 ])
 row('UW Formula Electric | Mechanical Design & Composites Member', '2025')
 bullets([
@@ -112,7 +112,7 @@ bullets([
 ])
 
 heading('TECHNICAL SKILLS')
-for a, b in [('CAD & Modelling', 'SolidWorks, AutoCAD; familiar with CATIA and Siemens NX'),
+for a, b in [('CAD & Modelling', 'SolidWorks, AutoCAD, familiar with CATIA and Siemens NX'),
              ('Analysis & Programming', 'SolidWorks Simulation, ANSYS (Mechanical, Fluent), MATLAB, Python, C++'),
              ('Design & Documentation', 'GD&T (ASME Y14.5), Tolerance Analysis, Snap-Fit Design, DFM/DFA'),
              ('Prototyping & Fabrication', '3D Printing, CNC Machining, Mill, Lathe, Drill Press, Composite Layup, Silicone Moulding')]:
