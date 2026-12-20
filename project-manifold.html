@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>/* Phones: lay the page out wider and show it zoomed out, like a desktop site on a phone. Pinch to zoom in. Desktop and tablets unchanged. */(function(){var m=document.querySelector('meta[name="viewport"]');if(!m)return;function fit(){var s=Math.min(screen.width,screen.height),p=matchMedia("(orientation: portrait)").matches;m.setAttribute("content",s<600&&p?"width="+Math.min(640,Math.round(s/0.62)):"width=device-width, initial-scale=1.0");}fit();addEventListener("orientationchange",fit);})();</script>
   <meta name="description" content="Support frame for a radioactive-gas manifold at TRIUMF. FEA-placed clamps hold tubing stress at 49.6 MPa vs a 107 MPa allowable and sag at 1.13 mm vs 2.5 mm." />
   <title>Pumping Manifold Support Structure — Renaldo Miya</title>
   <link rel="canonical" href="https://renaldomiya.com/project-manifold.html" />
