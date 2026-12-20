@@ -61,6 +61,8 @@
 
   if (!/^G-[A-Z0-9]+$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
   if (HOSTS.indexOf(location.hostname) === -1) return;
+  // The next page preloaded under a turning sheet (sheet-turn.js) is not a visit
+  if (window.top !== window) return;
 
   // The standard gtag.js loader
   window.dataLayer = window.dataLayer || [];

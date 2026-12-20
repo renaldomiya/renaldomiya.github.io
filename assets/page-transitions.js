@@ -63,6 +63,16 @@
   // page has faded out (the transition then ends)
   window.addEventListener('pagereveal', function (e) {
     if (!e.viewTransition) return;
+    // Arrived by a sheet turn (assets/sheet-turn.js): it already played
+    try {
+      var turned = Number(sessionStorage.getItem('sheet-turned'));
+      sessionStorage.removeItem('sheet-turned');
+      if (turned && Date.now() - turned < 4000) {
+        e.viewTransition.ready.catch(function () {});
+        e.viewTransition.skipTransition();
+        return;
+      }
+    } catch (err) {}
     // Going back through history: the previous sheet drops back down
     // instead of the current one lifting away (style.css, Page flip)
     try {
