@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="style.css" />
   <!-- Page transitions: must run before the page is first drawn -->
   <script src="assets/page-transitions.js"></script>
+  <script src="assets/sheet-nav.js" defer></script>
   <!-- Google Analytics: the Measurement ID is set in assets/analytics.js -->
   <script src="assets/analytics.js" async></script>
   <!-- Hero intro animation: plays every time the home page opens (also when
@@ -88,6 +89,11 @@
   </header>
 
   <main id="main" class="sheet-page">
+
+    <!-- Previous / next sheet of the set (assets/sheet-nav.js slides them) -->
+    <nav class="sheet-arrows" aria-label="Sheets">
+      <a class="sheet-arrow sheet-arrow--next" href="projects.html" aria-label="Next sheet: Projects"><svg viewBox="0 0 12 20" aria-hidden="true" focusable="false"><path d="M3 2l7 8-7 8"/></svg><span>2</span></a>
+    </nav>
 
     <!-- The whole page is one drawing sheet: border with zone markers,
          graph-paper grid and a title block (decorative) -->
@@ -177,9 +183,9 @@
           <svg viewBox="0 0 40 22" width="40" height="22"><path d="M3 4 L19 7.5 L19 14.5 L3 18 Z"/><circle cx="30" cy="11" r="7"/><circle cx="30" cy="11" r="3.5"/><path class="tb-ctr" d="M0 11 H22 M23 11 H37 M30 2 V20"/></svg>
         </div>
         <div class="tb-cell"><span>Dwg no.</span>RM-001</div>
-        <div class="tb-cell"><span>Rev</span>C</div>
+        <div class="tb-cell"><span>Rev</span>D</div>
         <div class="tb-cell"><span>Scale</span>1:1</div>
-        <div class="tb-cell"><span>Sheet</span>1 of 5</div>
+        <a class="tb-cell tb-sheet" href="projects.html" tabindex="-1"><span>Sheet</span>1 of 9 <b aria-hidden="true">&rarr;</b></a>
       </div>
     </div>
   </main>

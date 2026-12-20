@@ -25,9 +25,9 @@
   <link rel="stylesheet" href="style.css" />
   <!-- Page transitions: must run before the page is first drawn -->
   <script src="assets/page-transitions.js"></script>
+  <script src="assets/sheet-nav.js" defer></script>
   <!-- Google Analytics: the Measurement ID is set in assets/analytics.js -->
   <script src="assets/analytics.js" async></script>
-  <script src="assets/exploded-view.js"></script>
   <script src="assets/lightbox.js" defer></script>
 </head>
 <body>
@@ -50,246 +50,52 @@
     </div>
   </header>
 
-  <main id="main" class="page-grid">
-    <div class="container project-detail cs-page">
+  <main id="main" class="pg">
 
-      <!-- 1. HEADLINE -->
-      <div class="cs-intro">
-        <div class="cs-intro__top">
-          <a href="projects.html" class="back-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            Back to Projects
-          </a>
-          <h1>Force-Feedback Robotic Gripper</h1>
-        </div>
-        <p class="cs-lead">A two-finger gripper that closes until it feels a target grip force, so the same gripper can hold an egg or a rock without retuning. I designed the mechanism, chose the sensors and electronics, and wrote the control loop.</p>
-        <div class="cs-intro__bottom">
-          <p class="cs-meta">Solo personal project &middot; Fall 2026 &ndash; present</p>
-          <div class="skill-tags">
-            <span class="skill-tag">SolidWorks</span>
-            <span class="skill-tag">Rack-and-pinion design</span>
-            <span class="skill-tag">Arduino (C++)</span>
-            <span class="skill-tag">FSR force sensing</span>
-            <span class="skill-tag">Closed-loop control</span>
-            <span class="skill-tag">PLA / TPU printing</span>
-          </div>
-        </div>
+    <!-- Previous / next sheet of the set (assets/sheet-nav.js slides them) -->
+    <nav class="sheet-arrows" aria-label="Sheets">
+      <a class="sheet-arrow sheet-arrow--prev" href="projects.html" aria-label="Previous sheet: Projects"><svg viewBox="0 0 12 20" aria-hidden="true" focusable="false"><path d="M9 2 2 10l7 8"/></svg><span>2</span></a>
+      <a class="sheet-arrow sheet-arrow--next" href="project-hybrid-connector.html" aria-label="Next sheet: Hybrid connector"><svg viewBox="0 0 12 20" aria-hidden="true" focusable="false"><path d="M3 2l7 8-7 8"/></svg><span>4</span></a>
+    </nav>
+    <div class="sheet" aria-hidden="true">
+      <svg class="sheet__band sheet__band--top"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+      <svg class="sheet__band sheet__band--bottom"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+      <svg class="sheet__band sheet__band--left"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+      <svg class="sheet__band sheet__band--right"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+    </div>
 
-        <figure class="cs-fig cs-fig--hero cs-fig--bare">
-          <div class="cs-fig__media">
-            <img src="images/gripper/gripper-hero-1600.webp"
-                 srcset="images/gripper/gripper-hero-800.webp 800w, images/gripper/gripper-hero-1600.webp 1600w"
-                 sizes="(max-width: 899px) calc(100vw - 4rem), 560px"
-                 width="1600" height="800" fetchpriority="high"
-                 alt="CAD render of the assembled gripper: a light grey housing with two blue jaws standing on steel guide rods, dark TPU pads facing each other, jaws part-way closed." />
-          </div>
+    <div class="pg-wrap">
+
+      <header class="pg-head pg-head--split">
+        <div>
+          <a href="projects.html" class="pg-back"><span aria-hidden="true">&larr;</span> All projects</a>
+          <p class="pg-eyebrow">Personal project &middot; Fall 2026 &ndash; present</p>
+          <h1 class="pg-title">Force-Feedback Robotic Gripper</h1>
+          <p class="pg-lede">A two-finger gripper that <span class="hl">closes until it feels a target grip force</span>, so the same gripper can hold an egg or a rock without retuning.</p>
+          <p class="pg-meta"><b>My part:</b> solo project. I designed the mechanism, chose the sensors and electronics, and wrote the control loop.</p>
+          <p class="pg-tools">SolidWorks &middot; Rack and pinion &middot; Arduino (C++) &middot; FSR force sensing &middot; PLA / TPU printing</p>
+        </div>
+        <figure class="pg-hero">
+          <img src="images/gripper/gripper-hero-1600.webp" srcset="images/gripper/gripper-hero-800.webp 800w, images/gripper/gripper-hero-1600.webp 1600w" sizes="(max-width: 899px) 90vw, 470px" width="1600" height="800" fetchpriority="high" alt="CAD render of the assembled gripper: a light grey housing with two blue jaws standing on steel guide rods, dark TPU pads facing each other, jaws part-way closed." />
         </figure>
+      </header>
+
+      <div class="pg-stats">
+        <div class="pg-stat"><b>3.6&nbsp;N grip</b><span>Per jaw at servo stall, 1.8&times; the 2&nbsp;N target</span></div>
+        <div class="pg-stat"><b>80&nbsp;mm opening</b><span>Clears the largest 75&nbsp;mm object with room to spare</span></div>
+        <div class="pg-stat"><b>0.5&ndash;2&nbsp;N</b><span>Grip setpoints, held by closing the loop on measured jaw force</span></div>
       </div>
+      <p class="pg-note">Calculated from datasheets and geometry. They get measured once the prototype is built.</p>
 
-      <div class="results-strip cs-metrics">
-        <div class="result-stat">
-          <p class="result-stat__value">3.6&nbsp;N grip</p>
-          <p class="result-stat__label">Ideal grip per jaw at servo stall, 1.8&times; the 2&nbsp;N target</p>
-        </div>
-        <div class="result-stat">
-          <p class="result-stat__value">80&nbsp;mm opening</p>
-          <p class="result-stat__label">Clears the largest 75&nbsp;mm object with room to spare</p>
-        </div>
-        <div class="result-stat">
-          <p class="result-stat__value">0.5&ndash;2&nbsp;N</p>
-          <p class="result-stat__label">Grip setpoints, held by closing the loop on measured jaw force</p>
-        </div>
-      </div>
-      <p class="cs-metrics-note">All three are calculated from datasheets and geometry. They get measured once the prototype is built.</p>
-
-      <!-- 2. PROBLEM -->
-      <section class="cs-sec" aria-labelledby="cs-problem">
-        <h2 id="cs-problem">The problem</h2>
-        <div class="cs-prose">
-          <p>A simple gripper closes to a set position. That crushes anything softer than expected and drops anything smaller. I wanted one that closes on <em>force</em> instead, and a project that pushed me past pure CAD into electrical integration: sensors and a microcontroller making the hardware react to what it is holding.</p>
-          <p class="cs-voice">Honestly, the test I&rsquo;m most looking forward to is the egg.</p>
-          <h3 class="cs-h3">Targets</h3>
-          <ul class="spec-list" role="list">
-            <li><span class="spec-name">Range</span><span class="spec-value">Objects 10 to 75&nbsp;mm across, payload around 100&nbsp;g.</span></li>
-            <li><span class="spec-name">Gentle and firm</span><span class="spec-value">Hold a grip force setpoint from 0.5 to 2&nbsp;N: light enough for an egg or a ping pong ball, firm enough for a small rock.</span></li>
-            <li><span class="spec-name">Parallel jaws</span><span class="spec-value">Both jaws close symmetrically and stay parallel, so the object stays centred.</span></li>
-            <li><span class="spec-name">Low-cost and printable</span><span class="spec-value">Printed PLA parts, TPU pads, off-the-shelf servo, rods and sensors.</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 3. ROLE -->
-      <section class="cs-sec" aria-labelledby="cs-role">
-        <h2 id="cs-role">My role</h2>
-        <div class="cs-role">
-          <div>
-            <h3 class="cs-h3">Done</h3>
-            <ul class="cs-bullets">
-              <li>Mechanism concept, CAD and part design in SolidWorks.</li>
-              <li>Force and stroke calculations from the servo datasheet.</li>
-              <li>Sensor, controller and power-supply selection.</li>
-              <li>Control loop written in C++ for the Arduino Uno.</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="cs-h3">Not done yet</h3>
-            <ul class="cs-bullets">
-              <li>Printing and assembling the prototype.</li>
-              <li>Calibrating the force sensors and controller gain.</li>
-              <li>Running the bench tests below.</li>
-            </ul>
-          </div>
-        </div>
-        <p class="cs-prose-line cs-after-table">Solo personal project: every design decision on this page is mine.</p>
-      </section>
-
-      <!-- 4. APPROACH -->
-      <section class="cs-sec" aria-labelledby="cs-approach">
-        <h2 id="cs-approach">Approach: the key design decisions</h2>
-        <ol class="calc-list cs-steps" role="list">
-          <li>
-            <p class="calc-step__name">Drive the jaws with a rack and pinion</p>
-            <p class="calc-step__body">A linkage puts several pivots between the servo and the jaw, and their tolerances stack up. A rack moves exactly r&middot;&theta; for a servo angle &theta;, so jaw position is a simple, linear function of servo angle. One pinion drives two opposed racks, which keeps both jaws parallel and symmetric with a single actuator.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Run the jaws on steel rods</p>
-            <p class="calc-step__body">Printed slide guides would have the jaws rubbing plastic on plastic, which slows them down and wastes servo torque as friction. Instead, both jaws ride on two &Oslash;5&nbsp;mm steel rods, 34&nbsp;mm apart. Two rods also share the load, which keeps stress in the printed jaws low.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Measure force at the pad</p>
-            <p class="calc-step__body">An FSR 402 force sensor sits in a pocket behind each TPU finger pad, so the controller measures the force actually on the object. The pads are separate parts and swap without reprinting the frame.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Close the loop on force</p>
-            <p class="calc-step__body">A proportional controller on an Arduino Uno compares measured force to the setpoint and drives the servo. The servo gets its own 5&nbsp;V / 3&nbsp;A supply, with a ground shared with the Arduino, so a stalled servo can&rsquo;t brown out the controller.</p>
-          </li>
-        </ol>
-
-        <aside class="cs-key" aria-labelledby="cs-calc-title">
-          <h3 id="cs-calc-title" class="cs-h3">The numbers behind it</h3>
-          <ul class="cs-bullets">
-            <li><strong>Stroke.</strong> Each jaw moves r&middot;&theta;. With a 25.4&nbsp;mm pinion radius and 90&deg; of servo travel: 2 &times; 25.4&nbsp;mm &times; &pi;/2 &asymp; 80&nbsp;mm total opening.</li>
-            <li><strong>Grip force.</strong> The MG90S servo&rsquo;s datasheet stall torque, divided by the pinion radius and shared between the two racks, gives 3.6&nbsp;N per jaw. That ideal figure ignores friction in the gears and rods; the design target is 2&nbsp;N.</li>
-            <li><strong>Trade-off.</strong> A smaller pinion would give more force but less stroke. That is the first lever if testing calls for more than 2&nbsp;N.</li>
-          </ul>
-        </aside>
-
-        <figure class="cs-fig cs-fig--wide">
-          <div class="cs-fig__media xv" data-xv>
-            <div class="xv__canvas" style="--crop-w: 162.405%; --crop-l: -31.202%">
-            <div class="xv__stage" role="img" style="aspect-ratio: 2134 / 1855; --zoom: translate(-27.82%, -9.504%) scale(1.557)" aria-label="Animated exploded view of the gripper. It starts assembled, then comes apart: the six M3 screws and both rod covers lift off, the two blue jaws slide off the ends of the guide rods with their racks, the dark TPU finger pads and FSR 402 sensors separate from the jaws, the rods lift out, and the back housing, MG90S servo and 48-tooth pinion drop away below the housing.">
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/back-screws-front-shaft.webp" alt="" width="381" height="125" decoding="async" style="--x:37.821%;--y:43.042%;--w:17.854%;--ex:-0.0cqw;--ey:29.459cqw" data-k="[[0.45,0.0,0.0],[0.82,-0.0,29.459]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/screws-left-shaft.webp" alt="" width="124" height="135" decoding="async" style="--x:35.243%;--y:31.667%;--w:5.811%;--ex:5.519cqw;--ey:-24.157cqw" data-k="[[0,0.0,0.0],[0.2,0.0,-8.275],[0.44,0.0,-25.653],[0.7,0.0,-25.653],[0.86,5.519,-24.157]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/rack-left.webp" alt="" width="285" height="113" decoding="async" style="--x:36.508%;--y:39.807%;--w:13.355%;--ex:-15.421cqw;--ey:0.123cqw" data-k="[[0.46,0.0,0.0],[0.76,-15.421,-4.18],[0.8,-15.421,0.123]]" />
-            <img class="xv__part xv__part--post" src="images/gripper/explode/jaw-left-base.webp" alt="" width="195" height="199" decoding="async" style="--x:36.508%;--y:30.913%;--w:9.138%;--ex:-15.421cqw;--ey:-4.18cqw" data-k="[[0.46,0.0,0.0],[0.76,-15.421,-4.18]]" data-win="0.5811,1" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/back-screws-rear-rest.webp" alt="" width="372" height="119" decoding="async" style="--x:45.037%;--y:36.627%;--w:17.432%;--ex:-0.0cqw;--ey:29.459cqw" data-k="[[0.45,0.0,0.0],[0.82,-0.0,29.459]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/back-housing-rear.webp" alt="" width="711" height="427" decoding="async" style="--x:32.432%;--y:33.177%;--w:33.318%;--ex:-0.0cqw;--ey:29.459cqw" data-k="[[0.45,0.0,0.0],[0.82,-0.0,29.459]]" />
-            <img class="xv__part xv__part--post" src="images/gripper/explode/housing-end-left.webp" alt="" width="187" height="234" decoding="async" style="--x:34.072%;--y:31.991%;--w:8.763%;--ex:0.0cqw;--ey:0.0cqw" data-k="[[0,0.0,0.0]]" data-win="0.5811,1" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/servo.webp" alt="" width="151" height="152" decoding="async" style="--x:45.88%;--y:41.371%;--w:7.076%;--ex:-0.0cqw;--ey:13.571cqw" data-k="[[0.58,0.0,0.0],[0.94,-0.0,13.571]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/back-screws-rear-stub.webp" alt="" width="372" height="117" decoding="async" style="--x:44.334%;--y:37.328%;--w:17.432%;--ex:-0.0cqw;--ey:29.459cqw" data-k="[[0.45,0.0,0.0],[0.82,-0.0,29.459]]" />
-            <img class="xv__part xv__part--pre" src="images/gripper/explode/housing-end-left.webp" alt="" width="187" height="234" decoding="async" style="--x:34.072%;--y:31.991%;--w:8.763%;--ex:0.0cqw;--ey:0.0cqw" data-k="[[0,0.0,0.0]]" data-win="0,0.5811" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/housing-rear.webp" alt="" width="585" height="227" decoding="async" style="--x:36.087%;--y:32.53%;--w:27.413%;--ex:0.0cqw;--ey:0.0cqw" data-k="[[0,0.0,0.0]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/rack-right.webp" alt="" width="285" height="114" decoding="async" style="--x:50.145%;--y:37.489%;--w:13.355%;--ex:15.421cqw;--ey:8.483cqw" data-k="[[0.49,0.0,0.0],[0.79,15.421,4.18],[0.82,15.421,8.483]]" />
-            <img class="xv__part xv__part--pre" src="images/gripper/explode/jaw-right-base.webp" alt="" width="195" height="155" decoding="async" style="--x:54.362%;--y:38.568%;--w:9.138%;--ex:15.421cqw;--ey:4.18cqw" data-k="[[0.49,0.0,0.0],[0.79,15.421,4.18]]" data-win="0,0.6111" />
-            <img class="xv__part xv__part--pre" src="images/gripper/explode/jaw-left-base.webp" alt="" width="195" height="199" decoding="async" style="--x:36.508%;--y:30.913%;--w:9.138%;--ex:-15.421cqw;--ey:-4.18cqw" data-k="[[0.46,0.0,0.0],[0.76,-15.421,-4.18]]" data-win="0,0.5811" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/pinion.webp" alt="" width="214" height="133" decoding="async" style="--x:44.99%;--y:38.352%;--w:10.028%;--ex:-0.0cqw;--ey:7.613cqw" data-k="[[0.66,0.0,0.0],[1,-0.0,7.613]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/housing-front.webp" alt="" width="585" height="227" decoding="async" style="--x:36.508%;--y:38.945%;--w:27.413%;--ex:0.0cqw;--ey:0.0cqw" data-k="[[0,0.0,0.0]]" />
-            <img class="xv__part xv__part--pre" src="images/gripper/explode/rod-front-lo.webp" alt="" width="530" height="155" decoding="async" style="--x:35.993%;--y:36.465%;--w:24.836%;--ex:0.0cqw;--ey:-8.275cqw" data-k="[[0.62,0.0,0.0],[0.86,0.0,-8.275]]" data-win="0,0.6792" />
-            <img class="xv__part xv__part--post" src="images/gripper/explode/housing-end-right.webp" alt="" width="187" height="234" decoding="async" style="--x:57.174%;--y:39.107%;--w:8.763%;--ex:0.0cqw;--ey:0.0cqw" data-k="[[0,0.0,0.0]]" data-win="0.6111,1" />
-            <img class="xv__part xv__part--pre" src="images/gripper/explode/rod-back-lo.webp" alt="" width="530" height="155" decoding="async" style="--x:39.179%;--y:33.5%;--w:24.836%;--ex:0.0cqw;--ey:-8.275cqw" data-k="[[0.6,0.0,0.0],[0.84,0.0,-8.275]]" data-win="0,0.6592" />
-            <img class="xv__part xv__part--post" src="images/gripper/explode/rod-back.webp" alt="" width="530" height="161" decoding="async" style="--x:39.179%;--y:33.177%;--w:24.836%;--ex:0.0cqw;--ey:-8.275cqw" data-k="[[0.6,0.0,0.0],[0.84,0.0,-8.275]]" data-win="0.6592,1" />
-            <img class="xv__part xv__part--pre" src="images/gripper/explode/housing-end-right.webp" alt="" width="187" height="234" decoding="async" style="--x:57.174%;--y:39.107%;--w:8.763%;--ex:0.0cqw;--ey:0.0cqw" data-k="[[0,0.0,0.0]]" data-win="0,0.6111" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/back-housing-front.webp" alt="" width="712" height="428" decoding="async" style="--x:34.212%;--y:40.886%;--w:33.365%;--ex:-0.0cqw;--ey:29.459cqw" data-k="[[0.45,0.0,0.0],[0.82,-0.0,29.459]]" />
-            <img class="xv__part xv__part--pre" src="images/gripper/explode/rod-front-hi.webp" alt="" width="530" height="155" decoding="async" style="--x:35.993%;--y:36.142%;--w:24.836%;--ex:0.0cqw;--ey:-8.275cqw" data-k="[[0.62,0.0,0.0],[0.86,0.0,-8.275]]" data-win="0,0.6792" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/screws-left-head.webp" alt="" width="124" height="96" decoding="async" style="--x:35.243%;--y:31.667%;--w:5.811%;--ex:5.519cqw;--ey:-24.157cqw" data-k="[[0,0.0,0.0],[0.2,0.0,-8.275],[0.44,0.0,-25.653],[0.7,0.0,-25.653],[0.86,5.519,-24.157]]" />
-            <img class="xv__part xv__part--pre" src="images/gripper/explode/cover-left.webp" alt="" width="235" height="206" decoding="async" style="--x:32.432%;--y:30.266%;--w:11.012%;--ex:5.519cqw;--ey:-19.357cqw" data-k="[[0.12,0.0,0.0],[0.42,0.0,-20.853],[0.7,0.0,-20.853],[0.86,5.519,-19.357]]" data-win="0,0.445" />
-            <img class="xv__part xv__part--post" src="images/gripper/explode/jaw-right-base.webp" alt="" width="195" height="155" decoding="async" style="--x:54.362%;--y:38.568%;--w:9.138%;--ex:15.421cqw;--ey:4.18cqw" data-k="[[0.49,0.0,0.0],[0.79,15.421,4.18]]" data-win="0.6111,1" />
-            <img class="xv__part xv__part--pre" src="images/gripper/explode/rod-back-hi.webp" alt="" width="530" height="156" decoding="async" style="--x:39.179%;--y:33.177%;--w:24.836%;--ex:0.0cqw;--ey:-8.275cqw" data-k="[[0.6,0.0,0.0],[0.84,0.0,-8.275]]" data-win="0,0.6592" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/pad-right-low.webp" alt="" width="131" height="272" decoding="async" style="--x:53.894%;--y:27.193%;--w:6.139%;--ex:9.253cqw;--ey:2.508cqw" data-k="[[0.49,0.0,0.0],[0.79,15.421,4.18],[0.92,9.253,2.508]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/fsr-right-low.webp" alt="" width="17" height="88" decoding="async" style="--x:57.783%;--y:29.78%;--w:0.797%;--ex:12.337cqw;--ey:3.344cqw" data-k="[[0.49,0.0,0.0],[0.79,15.421,4.18],[0.88,12.337,3.344]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/jaw-right-mid.webp" alt="" width="195" height="331" decoding="async" style="--x:54.362%;--y:27.139%;--w:9.138%;--ex:15.421cqw;--ey:4.18cqw" data-k="[[0.49,0.0,0.0],[0.79,15.421,4.18]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/pad-right-top.webp" alt="" width="131" height="271" decoding="async" style="--x:53.894%;--y:17.651%;--w:6.139%;--ex:9.253cqw;--ey:2.508cqw" data-k="[[0.49,0.0,0.0],[0.79,15.421,4.18],[0.92,9.253,2.508]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/fsr-right-top.webp" alt="" width="40" height="149" decoding="async" style="--x:57.221%;--y:22.449%;--w:1.874%;--ex:12.337cqw;--ey:3.344cqw" data-k="[[0.49,0.0,0.0],[0.79,15.421,4.18],[0.88,12.337,3.344]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/jaw-left-mid.webp" alt="" width="195" height="322" decoding="async" style="--x:36.508%;--y:22.072%;--w:9.138%;--ex:-15.421cqw;--ey:-4.18cqw" data-k="[[0.46,0.0,0.0],[0.76,-15.421,-4.18]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/fsr-left-low.webp" alt="" width="17" height="88" decoding="async" style="--x:41.429%;--y:24.659%;--w:0.797%;--ex:-12.337cqw;--ey:-3.344cqw" data-k="[[0.46,0.0,0.0],[0.76,-15.421,-4.18],[0.86,-12.337,-3.344]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/jaw-right-top.webp" alt="" width="160" height="287" decoding="async" style="--x:54.362%;--y:17.597%;--w:7.498%;--ex:15.421cqw;--ey:4.18cqw" data-k="[[0.49,0.0,0.0],[0.79,15.421,4.18]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/screws-right-shaft.webp" alt="" width="124" height="131" decoding="async" style="--x:58.955%;--y:39.268%;--w:5.811%;--ex:-5.519cqw;--ey:-27.149cqw" data-k="[[0.03,0.0,0.0],[0.23,0.0,-8.275],[0.47,0.0,-25.653],[0.72,0.0,-25.653],[0.88,-5.519,-27.149]]" />
-            <img class="xv__part xv__part--post" src="images/gripper/explode/cover-right.webp" alt="" width="235" height="206" decoding="async" style="--x:56.565%;--y:37.597%;--w:11.012%;--ex:-5.519cqw;--ey:-22.349cqw" data-k="[[0.15,0.0,0.0],[0.45,0.0,-20.853],[0.72,0.0,-20.853],[0.88,-5.519,-22.349]]" data-win="0.475,1" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/pad-left-low.webp" alt="" width="131" height="272" decoding="async" style="--x:39.976%;--y:22.88%;--w:6.139%;--ex:-9.253cqw;--ey:-2.508cqw" data-k="[[0.46,0.0,0.0],[0.76,-15.421,-4.18],[0.9,-9.253,-2.508]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/jaw-left-top.webp" alt="" width="160" height="287" decoding="async" style="--x:38.149%;--y:12.53%;--w:7.498%;--ex:-15.421cqw;--ey:-4.18cqw" data-k="[[0.46,0.0,0.0],[0.76,-15.421,-4.18]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/fsr-left-top.webp" alt="" width="40" height="149" decoding="async" style="--x:40.913%;--y:17.328%;--w:1.874%;--ex:-12.337cqw;--ey:-3.344cqw" data-k="[[0.46,0.0,0.0],[0.76,-15.421,-4.18],[0.86,-12.337,-3.344]]" />
-            <img class="xv__part xv__part--post" src="images/gripper/explode/rod-front.webp" alt="" width="530" height="161" decoding="async" style="--x:35.993%;--y:36.142%;--w:24.836%;--ex:0.0cqw;--ey:-8.275cqw" data-k="[[0.62,0.0,0.0],[0.86,0.0,-8.275]]" data-win="0.6792,1" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/pad-left-top.webp" alt="" width="131" height="271" decoding="async" style="--x:39.976%;--y:13.338%;--w:6.139%;--ex:-9.253cqw;--ey:-2.508cqw" data-k="[[0.46,0.0,0.0],[0.76,-15.421,-4.18],[0.9,-9.253,-2.508]]" />
-            <img class="xv__part xv__part--post" src="images/gripper/explode/cover-left.webp" alt="" width="235" height="206" decoding="async" style="--x:32.432%;--y:30.266%;--w:11.012%;--ex:5.519cqw;--ey:-19.357cqw" data-k="[[0.12,0.0,0.0],[0.42,0.0,-20.853],[0.7,0.0,-20.853],[0.86,5.519,-19.357]]" data-win="0.445,1" />
-            <img class="xv__part xv__part--pre" src="images/gripper/explode/cover-right.webp" alt="" width="235" height="206" decoding="async" style="--x:56.565%;--y:37.597%;--w:11.012%;--ex:-5.519cqw;--ey:-22.349cqw" data-k="[[0.15,0.0,0.0],[0.45,0.0,-20.853],[0.72,0.0,-20.853],[0.88,-5.519,-22.349]]" data-win="0,0.475" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/screws-right-head.webp" alt="" width="124" height="96" decoding="async" style="--x:58.955%;--y:39.053%;--w:5.811%;--ex:-5.519cqw;--ey:-27.149cqw" data-k="[[0.03,0.0,0.0],[0.23,0.0,-8.275],[0.47,0.0,-25.653],[0.72,0.0,-25.653],[0.88,-5.519,-27.149]]" />
-            <img class="xv__part" loading="lazy" src="images/gripper/explode/back-screws-front-head.webp" alt="" width="372" height="119" decoding="async" style="--x:37.539%;--y:43.635%;--w:17.432%;--ex:-0.0cqw;--ey:29.459cqw" data-k="[[0.45,0.0,0.0],[0.82,-0.0,29.459]]" />
-            <span class="xv__pin" aria-hidden="true" style="--x:29.47%;--y:14.701%;--i:1">1</span>
-            <span class="xv__pin" aria-hidden="true" style="--x:22.768%;--y:21.543%;--i:2">2</span>
-            <span class="xv__pin" aria-hidden="true" style="--x:41.106%;--y:28.218%;--i:3">3</span>
-            <span class="xv__pin" aria-hidden="true" style="--x:25.203%;--y:42.484%;--i:4">4</span>
-            <span class="xv__pin" aria-hidden="true" style="--x:39.325%;--y:42.926%;--i:5">5</span>
-            <span class="xv__pin" aria-hidden="true" style="--x:47.475%;--y:62.546%;--i:6">6</span>
-            <span class="xv__pin" aria-hidden="true" style="--x:58.678%;--y:8.016%;--i:7">7</span>
-            <span class="xv__pin" aria-hidden="true" style="--x:56.409%;--y:18.395%;--i:8">8</span>
-            <span class="xv__pin" aria-hidden="true" style="--x:64.025%;--y:32.308%;--i:9">9</span>
-            <span class="xv__pin" aria-hidden="true" style="--x:49.703%;--y:53.422%;--i:10">10</span>
-            <span class="xv__pin" aria-hidden="true" style="--x:54.996%;--y:89.829%;--i:11">11</span>
-            </div>
-            <svg class="xv__leaders" viewBox="0 0 2134 1855" aria-hidden="true" focusable="false">
-            <g style="--i:1"><polyline points="444,273 629,273" /><circle cx="629" cy="273" r="7" /></g>
-            <g style="--i:2"><polyline points="444,400 486,400" /><circle cx="486" cy="400" r="7" /></g>
-            <g style="--i:3"><polyline points="444,523 877,523" /><circle cx="877" cy="523" r="7" /></g>
-            <g style="--i:4"><polyline points="444,788 538,788" /><circle cx="538" cy="788" r="7" /></g>
-            <g style="--i:5"><polyline points="444,906 839,796" /><circle cx="839" cy="796" r="7" /></g>
-            <g style="--i:6"><polyline points="444,1160 1013,1160" /><circle cx="1013" cy="1160" r="7" /></g>
-            <g style="--i:7"><polyline points="1690,149 1252,149" /><circle cx="1252" cy="149" r="7" /></g>
-            <g style="--i:8"><polyline points="1690,341 1204,341" /><circle cx="1204" cy="341" r="7" /></g>
-            <g style="--i:9"><polyline points="1690,599 1366,599" /><circle cx="1366" cy="599" r="7" /></g>
-            <g style="--i:10"><polyline points="1690,991 1061,991" /><circle cx="1061" cy="991" r="7" /></g>
-            <g style="--i:11"><polyline points="1690,1666 1174,1666" /><circle cx="1174" cy="1666" r="7" /></g>
-            </svg>
-            <ol class="xv__labels">
-            <li class="xv__label xv__label--left" style="--y:14.701%;--lx:0.843%;--lw:19.119%;--i:1"><strong>FSR 402 force sensor</strong> <span>one per finger, behind the pad</span></li>
-            <li class="xv__label xv__label--left" style="--y:21.543%;--lx:0.843%;--lw:19.119%;--i:2"><strong>Jaw</strong> <span>PLA, 2×, slides on the rods</span></li>
-            <li class="xv__label xv__label--left" style="--y:28.218%;--lx:0.843%;--lw:19.119%;--i:3"><strong>Guide rods</strong> <span>Ø5 × 150 mm steel, 34 mm apart</span></li>
-            <li class="xv__label xv__label--left" style="--y:42.484%;--lx:0.843%;--lw:19.119%;--i:4"><strong>Rack</strong> <span>24 DP, one per jaw</span></li>
-            <li class="xv__label xv__label--left" style="--y:48.845%;--lx:0.843%;--lw:19.119%;--i:5"><strong>Housing</strong> <span>PLA, rack channel and rod seats</span></li>
-            <li class="xv__label xv__label--left" style="--y:62.546%;--lx:0.843%;--lw:19.119%;--i:6"><strong>MG90S servo</strong> <span>drives the pinion directly</span></li>
-            <li class="xv__label xv__label--right" style="--y:8.016%;--lx:80.037%;--lw:19.119%;--i:7"><strong>M3 button-head screws</strong> <span>6×, clamp the rod covers</span></li>
-            <li class="xv__label xv__label--right" style="--y:18.395%;--lx:80.037%;--lw:19.119%;--i:8"><strong>Rod cover</strong> <span>PLA, 2×, open-stop for the jaws</span></li>
-            <li class="xv__label xv__label--right" style="--y:32.308%;--lx:80.037%;--lw:19.119%;--i:9"><strong>Finger pad</strong> <span>TPU, 2×</span></li>
-            <li class="xv__label xv__label--right" style="--y:53.422%;--lx:80.037%;--lw:19.119%;--i:10"><strong>Pinion</strong> <span>48 T, 24 DP, Ø50.8&nbsp;mm pitch</span></li>
-            <li class="xv__label xv__label--right" style="--y:89.829%;--lx:80.037%;--lw:19.119%;--i:11"><strong>Back housing</strong> <span>PLA, encloses the servo</span></li>
-            </ol>
-            </div>
-            <button class="xv__replay" type="button" data-xv-replay hidden>
-              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Replay
-            </button>
-          </div>
-          <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">Exploded view: one 48-tooth pinion drives both racks</h3>
-            <p class="cs-fig__note">Both jaws ride on the same two steel rods. The force sensors sit in pockets behind the TPU pads. Point at a label to pick out its part, or drag the slider to put it back together.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="cs-fig cs-fig--wide">
-          <div class="cs-fig__media">
-            <video autoplay muted loop playsinline controls preload="metadata"
-                   poster="images/gripper/gripper-open-close-poster.webp" width="960" height="400"
-                   aria-label="CAD animation, seen from above: the two blue jaws slide together along the steel guide rods until the dark TPU pads meet, then open again, while the pinion turns between the two racks.">
-              <source src="images/gripper/gripper-open-close.mp4" type="video/mp4" />
-              <a href="images/gripper/gripper-open-close.mp4">Download the clip of the jaws opening and closing (MP4)</a>
-            </video>
-          </div>
-          <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">In motion: the jaws stay parallel from 80&nbsp;mm open to fully closed</h3>
-            <p class="cs-fig__note">CAD animation of one full open-close cycle, seen from above.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="cs-fig cs-fig--wide">
+      <section class="pg-sec">
+        <h2 class="pg-label">Key decisions</h2>
+        <div class="pg-split"><ul class="pg-points" role="list">
+          <li><b>Rack and pinion, not a linkage</b>One pinion drives two opposed racks, so both jaws stay parallel and jaw position is linear in servo angle.</li>
+          <li><b>Steel rods, not printed slides</b>Both jaws ride two &Oslash;5&nbsp;mm rods, so servo torque isn&rsquo;t lost to plastic-on-plastic friction.</li>
+          <li><b>Measure force at the pad</b>An FSR 402 behind each TPU pad reads the force actually on the object.</li>
+          <li><b>Close the loop on force</b>A P controller on an Arduino Uno drives the servo until measured force meets the setpoint.</li>
+        </ul>
+        <div class="pg-stack"><figure class="cs-fig cs-fig--pad">
           <div class="cs-fig__media cs-diagram">
             <svg viewBox="0 0 800 186" role="img" aria-labelledby="loopTitle loopDesc" font-family="inherit">
               <title id="loopTitle">Closed-loop grip force control</title>
@@ -348,63 +154,73 @@
             </svg>
           </div>
           <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">Control loop: the jaws stop when the measured force reaches the setpoint</h3>
-            <p class="cs-fig__note">The loop is written; the gain and sensor calibration happen on the built prototype.</p>
+            <h3 class="cs-fig__title">Control loop: the jaws stop when measured force reaches the setpoint</h3>
           </figcaption>
-        </figure>
+        </figure><figure class="cs-fig">
+          <div class="cs-fig__media">
+            <video autoplay muted loop playsinline controls preload="metadata"
+                   poster="images/gripper/gripper-open-close-poster.webp" width="960" height="400"
+                   aria-label="CAD animation, seen from above: the two blue jaws slide together along the steel guide rods until the dark TPU pads meet, then open again, while the pinion turns between the two racks.">
+              <source src="images/gripper/gripper-open-close.mp4" type="video/mp4" />
+              <a href="images/gripper/gripper-open-close.mp4">Download the clip of the jaws opening and closing (MP4)</a>
+            </video>
+          </div>
+          <figcaption class="cs-fig__cap">
+            <h3 class="cs-fig__title">The jaws stay parallel from 80&nbsp;mm open to closed</h3>
+          </figcaption>
+        </figure></div>
+        </div>
+      </section>
+      <section class="pg-sec">
+        <h2 class="pg-label">The numbers behind it</h2>
+        <ul class="pg-points pg-points--3" role="list">
+          <li><b>Stroke: 80&nbsp;mm</b>Each jaw moves r&middot;&theta;. A 25.4&nbsp;mm pinion radius over 90&deg; of servo travel gives 2 &times; 25.4&nbsp;mm &times; &pi;/2 &asymp; <span class="hl">80&nbsp;mm total opening</span>.</li>
+          <li><b>Grip force: 3.6&nbsp;N per jaw</b>The MG90S stall torque, divided by the pinion radius and shared between two racks. That ideal figure ignores gear and rod friction, so the <span class="hl">design target is 2&nbsp;N</span>.</li>
+          <li><b>The trade-off</b>A smaller pinion gives more force but less stroke. It&rsquo;s the first lever if testing calls for more than 2&nbsp;N.</li>
+        </ul>
       </section>
 
-      <!-- 5. TEST PLAN -->
-      <section class="cs-sec" aria-labelledby="cs-tests">
-        <div class="cs-head">
-          <h2 id="cs-tests">How I&rsquo;ll know it works</h2>
-          <span class="status-badge">Planned</span>
-        </div>
-        <div class="table-scroll">
-          <table class="data-table cs-table">
-            <caption>Bench tests for the first prototype, each with a pass criterion set before building.</caption>
-            <thead>
-              <tr><th scope="col">Test</th><th scope="col">Pass if</th></tr>
-            </thead>
+      <section class="pg-sec">
+        <h2 class="pg-label">How I&rsquo;ll know it works</h2>
+        <div class="pg-split pg-split--top">
+          <table class="pg-table">
+            <caption class="pg-note" style="caption-side: bottom; text-align: left;">Bench tests for the first prototype, each pass criterion set before building.</caption>
+            <thead><tr><th scope="col">Test</th><th scope="col">Pass if</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Grip force vs. setpoint</th><td>Within &plusmn;0.3&nbsp;N at 0.5, 1 and 2&nbsp;N</td></tr>
-              <tr><th scope="row">Egg</th><td>10 lifts, held 10&nbsp;s at 1.5&nbsp;N or less, no slip</td></tr>
-              <tr><th scope="row">Ping pong ball</th><td>10 lifts at 0.5&nbsp;N, no dent</td></tr>
-              <tr><th scope="row">100&nbsp;g rock</th><td>10 lifts, held 10&nbsp;s at 2&nbsp;N, no slip</td></tr>
-              <tr><th scope="row">Stroke and size range</th><td>0 to 80&nbsp;mm measured with calipers; 10 to 75&nbsp;mm objects without changes</td></tr>
-              <tr><th scope="row">Backlash</th><td>Under 1&nbsp;mm at the fingertip</td></tr>
-              <tr><th scope="row">Sensor drift</th><td>Within &plusmn;10% over 30&nbsp;min</td></tr>
-              <tr><th scope="row">Endurance</th><td>500 open-close cycles, no cracks</td></tr>
+              <tr><td>Grip force vs setpoint</td><td>Within &plusmn;0.3&nbsp;N at 0.5, 1 and 2&nbsp;N</td></tr>
+              <tr><td>Egg</td><td>10 lifts, held 10&nbsp;s at 1.5&nbsp;N or less, no slip</td></tr>
+              <tr><td>Ping pong ball</td><td>10 lifts at 0.5&nbsp;N, no dent</td></tr>
+              <tr><td>100&nbsp;g rock</td><td>10 lifts, held 10&nbsp;s at 2&nbsp;N, no slip</td></tr>
+              <tr><td>Stroke and size range</td><td>0 to 80&nbsp;mm; 10 to 75&nbsp;mm objects without changes</td></tr>
+              <tr><td>Backlash</td><td>Under 1&nbsp;mm at the fingertip</td></tr>
+              <tr><td>Sensor drift</td><td>Within &plusmn;10% over 30&nbsp;min</td></tr>
+              <tr><td>Endurance</td><td>500 open-close cycles, no cracks</td></tr>
             </tbody>
           </table>
+          <ul class="pg-points" role="list">
+            <li><b>FSRs are not load cells</b>They&rsquo;re thin enough to sit behind a pad, but they drift and are nonlinear, so they get calibrated to force before the loop is tuned.</li>
+            <li><b>Backlash becomes force error</b>Any play in the gears shows up as grip error, which is why it&rsquo;s on the test list.</li>
+            <li><b>Next</b>Print and assemble it, calibrate the sensors, tune the gain, then run these tests and post the results here.</li>
+          </ul>
         </div>
       </section>
 
-      <!-- 6. ASSUMPTIONS AND NEXT STEPS -->
-      <section class="cs-sec" aria-labelledby="cs-limits">
-        <h2 id="cs-limits">Assumptions and next steps</h2>
-        <ul class="cs-bullets">
-          <li><strong>Calculated values.</strong> Force, stroke and speed come from the servo datasheet and the geometry. The prototype will show how much friction takes off the 3.6&nbsp;N.</li>
-          <li><strong>FSRs are not load cells.</strong> They are thin enough to sit behind a pad, but they drift and are nonlinear, so their readings need calibrating to force before the loop can be tuned.</li>
-          <li><strong>Backlash.</strong> Any play in the gears becomes force error, which is why the gear profile was chosen to minimize it and backlash is on the test list.</li>
-        </ul>
-        <h3 class="cs-h3 cs-after-table">Next</h3>
-        <ol class="cs-next">
-          <li>Print and assemble the prototype.</li>
-          <li>Calibrate the FSR readings to force, then tune the controller gain.</li>
-          <li>Run the bench tests and post the results here.</li>
-        </ol>
-      </section>
-
-
-      <nav class="detail-bottom-nav cs-end" aria-label="More">
-        <ul class="home-links" role="list">
-          <li><a href="project-hybrid-connector.html"><b>Next project <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Hybrid Connector Concept Design</span></a></li>
-          <li><a href="projects.html"><b>All projects <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Robotic gripper, connector design, support frame and enclosure</span></a></li>
-          <li><a href="contact.html"><b>Contact <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Seeking a Summer 2027 internship</span></a></li>
-        </ul>
+      <nav class="pg-next" aria-label="Next">
+        <a class="pg-btn" href="project-hybrid-connector.html">Next project <small>Hybrid connector</small> <span aria-hidden="true">&rarr;</span></a>
+        <div class="pg-next__more"><a class="pg-link" href="projects.html">All projects</a><a class="pg-link" href="contact.html">Contact</a></div>
       </nav>
+    </div>
 
+    <div class="title-block" aria-hidden="true">
+      <div class="tb-cell tb-title"><span>Title</span>Force-feedback gripper</div>
+      <div class="tb-cell tb-drawn"><span>Drawn</span>R. Miya</div>
+      <div class="tb-proj" title="Third-angle projection">
+        <svg viewBox="0 0 40 22" width="40" height="22"><path d="M3 4 L19 7.5 L19 14.5 L3 18 Z"/><circle cx="30" cy="11" r="7"/><circle cx="30" cy="11" r="3.5"/><path class="tb-ctr" d="M0 11 H22 M23 11 H37 M30 2 V20"/></svg>
+      </div>
+      <div class="tb-cell"><span>Dwg no.</span>RM-003</div>
+      <div class="tb-cell"><span>Rev</span>D</div>
+      <div class="tb-cell"><span>Scale</span>1:1</div>
+      <a class="tb-cell tb-sheet" href="project-hybrid-connector.html" tabindex="-1"><span>Sheet</span>3 of 9 <b aria-hidden="true">&rarr;</b></a>
     </div>
   </main>
 
