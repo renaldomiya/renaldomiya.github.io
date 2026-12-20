@@ -3643,9 +3643,17 @@ html.lightbox-open { overflow: hidden; }
   font-size: 0.72rem;
 }
 .mf-pin i { font-style: normal; }
+/* Pins on the right half put their label to the left of the dot, so the
+   label never runs past the picture's right edge. */
+.mf-pin--left {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 0.75rem), -50%);
+  padding: 0.15rem 0.15rem 0.15rem 0.55rem;
+}
+.pg .mf-anno .cs-fig__media { overflow: visible; }
 .mf-logic-title { margin-top: var(--space-lg); }
-@media (max-width: 599px) {
-  .mf-pin { padding: 0.1rem; }
+@media (max-width: 640px) {
+  .mf-pin, .mf-pin--left { padding: 0.1rem; }
   .mf-pin i { display: none; }
 }
 
@@ -4110,7 +4118,7 @@ html.lightbox-open { overflow: hidden; }
 .pg-roles { list-style: none; }
 .pg-role {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) 150px;
+  grid-template-columns: 150px minmax(0, 1fr);
   gap: 28px;
   padding: 24px 0;
   border-top: 1px solid rgba(29, 78, 216, 0.18);
@@ -4127,9 +4135,6 @@ html.lightbox-open { overflow: hidden; }
 .pg-role li b { color: var(--color-text); font-weight: 600; }
 .pg-role__go { display: inline-block; margin-top: 10px; font-size: 0.85rem; font-weight: 600; color: var(--color-accent); text-decoration: none; }
 .pg-role__go:hover { text-decoration: underline; }
-.pg-role .cs-fig__media { aspect-ratio: 4 / 3; }
-.pg .pg-role .cs-fig__media img { height: 100%; object-fit: cover; }
-.pg .pg-role .cs-fig--bare .cs-fig__media img { object-fit: contain; }
 
 .pg-skills {
   display: grid;
@@ -4181,7 +4186,6 @@ html.lightbox-open { overflow: hidden; }
   .pg-split { grid-template-columns: 1fr; gap: 28px; }
   .pg-points--3 { grid-template-columns: 1fr 1fr; }
   .pg-role { grid-template-columns: 120px minmax(0, 1fr); }
-  .pg-role > .cs-fig { display: none; }
 }
 @media (max-width: 640px) {
   .pg { padding: 40px 0 150px; }
