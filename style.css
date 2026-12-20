@@ -4241,3 +4241,4 @@ html.lightbox-open { overflow: hidden; }
   .pg-figs .cs-fig__note { display: none; }
   .pg .cs-fig--pad .cs-fig__media { padding: 6px; }
 }
+.pg-split--top { align-items: start; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
