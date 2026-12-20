@@ -3790,3 +3790,444 @@ html.lightbox-open { overflow: hidden; }
 .lightbox__stage img[hidden] { display: none; }
 .lightbox__panel svg { display: block; width: 100%; height: auto; min-width: 0; }
 .lightbox__panel .mf-pin { display: none; }
+
+/* ============================================================
+   ONE SHEET SYSTEM (Dec 20 redesign)
+   Every inner page is a sheet from the same drawing set as the cover:
+   the same border and zone marks, a faint grid, and a title block in the
+   bottom-right corner naming the sheet. Inside, one quiet layout:
+     .pg-head   eyebrow, title, one-line lede with a highlighted phrase
+     .pg-stats  big number + one short line on the target it beats
+     .pg-sec    a section, headed by a small tracked-caps label and rule
+     .pg-next   the one place to click next (solid button) + a back link
+   Colours, type and rules all come from the cover. No cards, shadows or
+   grey page backgrounds.
+   ============================================================ */
+.pg {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-surface);
+  min-height: calc(100vh - var(--nav-height));
+  padding: 64px 0 132px;
+}
+.pg::before {
+  content: '';
+  position: absolute;
+  inset: 22px;
+  z-index: -1;
+  --grid-c: rgba(29, 78, 216, 0.045);
+  background-image:
+    linear-gradient(to right, var(--grid-c) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-c) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center top;
+  pointer-events: none;
+}
+.pg .title-block { z-index: 0; }
+
+.pg-wrap {
+  position: relative;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-inline: 56px;
+}
+
+/* ---- Head ---- */
+.pg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.pg-back:hover { color: var(--color-accent); }
+.pg-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+.pg-title {
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+}
+.pg-lede {
+  margin-top: 16px;
+  max-width: 60ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+.pg-meta {
+  margin-top: 14px;
+  max-width: 62ch;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+.pg-meta b { color: var(--color-text); font-weight: 600; }
+.pg-tools {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+}
+
+/* Where to look: the cover's highlighter, everywhere */
+.hl {
+  color: var(--color-text);
+  font-weight: 600;
+  background-image: linear-gradient(var(--color-accent-light), var(--color-accent-light));
+  background-repeat: no-repeat;
+  background-position: 0 90%;
+  background-size: 100% 45%;
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
+}
+
+/* Head with a picture on the right (project pages, About) */
+.pg-head--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+.pg-hero { margin: 0; }
+.pg-hero img { display: block; width: 100%; height: auto; }
+.pg-hero--photo img { border-radius: var(--radius-sm); }
+
+/* ---- Stat cards: big number, one short line ---- */
+.pg-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 40px;
+}
+.pg-stat {
+  border-top: 2px solid var(--color-accent);
+  padding-top: 12px;
+}
+.pg-stat b {
+  display: block;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+.pg-stat span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+.pg-note {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+/* ---- Sections ---- */
+.pg-sec { margin-top: 64px; }
+.pg-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+.pg-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(29, 78, 216, 0.25);
+}
+
+/* Short points: a bold lead-in and one or two sentences */
+.pg-points {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 40px;
+}
+.pg-points--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pg-points li { font-size: 0.925rem; line-height: 1.6; color: var(--color-text-muted); }
+.pg-points li > b:first-child {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+/* Section with text beside one figure */
+.pg-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 44px;
+  align-items: center;
+}
+.pg-split > .pg-points { grid-template-columns: 1fr; gap: 18px; }
+
+/* Figures. Renders are cut out on the sheet; plots, photos and diagrams
+   keep a hairline frame. Captions are one line under the picture. */
+.pg .cs-fig { margin: 0; }
+.pg .cs-fig + .cs-fig { margin-top: 0; }
+.pg .cs-fig__media {
+  background: var(--color-surface);
+  border: 1px solid rgba(29, 78, 216, 0.18);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+}
+.pg .cs-fig--bare .cs-fig__media { background: none; border: 0; border-radius: 0; }
+.pg .cs-fig__media:not(.xv) img,
+.pg .cs-fig__media video { display: block; width: 100%; height: auto; }
+.pg .cs-fig__media.xv { overflow: visible; }
+.pg .cs-diagram svg { min-width: 0; }
+.pg-xv { max-width: 860px; margin-inline: auto; }
+.pg-stack { display: grid; gap: 22px; }
+.pg-nextsteps { margin-top: 36px; }
+.pg .cs-fig--pad .cs-fig__media { padding: 14px; }
+.pg .cs-fig__cap { margin-top: 10px; }
+.pg .cs-fig__title { font-size: 0.85rem; font-weight: 600; line-height: 1.4; color: var(--color-text); }
+.pg .cs-fig__note { margin-top: 2px; font-size: 0.8rem; line-height: 1.45; color: var(--color-text-muted); }
+.pg a.cs-fig__media { cursor: zoom-in; }
+.pg a.cs-fig__media:hover { border-color: var(--color-accent); box-shadow: none; }
+
+.pg-figs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+/* ---- Next: the one obvious way on ---- */
+.pg-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-top: 64px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(29, 78, 216, 0.25);
+}
+.pg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.pg-btn:hover { background: var(--color-accent-dark); }
+.pg-btn small { font-weight: 500; opacity: 0.8; font-size: 0.8rem; }
+.pg-btn--ghost {
+  background: none;
+  color: var(--color-accent);
+  border: 1px solid rgba(29, 78, 216, 0.4);
+}
+.pg-btn--ghost:hover { background: var(--color-accent-light); }
+.pg-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.pg-link:hover { color: var(--color-accent); }
+.pg-next__more { display: flex; gap: 22px; flex-wrap: wrap; }
+
+/* ---- Projects: four views on one sheet ---- */
+.pg-views {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px;
+  margin-top: 36px;
+}
+.pg-view {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.pg-view__img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(29, 78, 216, 0.18);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.pg-view__img img { width: 100%; height: 100%; object-fit: contain; padding: 10px 18px; transition: transform 0.3s ease; }
+.pg-view__img--photo img { object-fit: cover; padding: 0; }
+.pg-view__tag {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  z-index: 1;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 5px;
+}
+.pg-view h2 {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+.pg-view h2 span { color: var(--color-accent); transition: transform 0.15s; display: inline-block; }
+.pg-view p { margin-top: 4px; font-size: 0.875rem; line-height: 1.5; color: var(--color-text-muted); }
+.pg-view p b { color: var(--color-text); font-weight: 600; }
+.pg-view:hover .pg-view__img { border-color: var(--color-accent); }
+.pg-view:hover img { transform: scale(1.02); }
+.pg-view:hover h2 span { transform: translateX(3px); }
+
+/* ---- Experience: one row per role ---- */
+.pg-roles { list-style: none; }
+.pg-role {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 150px;
+  gap: 28px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(29, 78, 216, 0.18);
+}
+.pg-role:first-child { border-top: 0; padding-top: 0; }
+.pg-role__when { font-size: 0.8rem; line-height: 1.5; color: var(--color-text-muted); }
+.pg-role__when b { display: block; color: var(--color-text); font-weight: 600; }
+.pg-role h3 { font-size: 1.05rem; font-weight: 700; color: var(--color-text); }
+.pg-role h3 span { color: var(--color-accent); }
+.pg-role__sub { margin-top: 2px; font-size: 0.825rem; color: var(--color-text-muted); }
+.pg-role ul { margin-top: 10px; padding-left: 1.1em; }
+.pg-role li { margin-top: 5px; font-size: 0.875rem; line-height: 1.55; color: var(--color-text-muted); }
+.pg-role li::marker { color: var(--color-accent-mid); }
+.pg-role li b { color: var(--color-text); font-weight: 600; }
+.pg-role__go { display: inline-block; margin-top: 10px; font-size: 0.85rem; font-weight: 600; color: var(--color-accent); text-decoration: none; }
+.pg-role__go:hover { text-decoration: underline; }
+.pg-role .cs-fig__media { aspect-ratio: 4 / 3; }
+.pg .pg-role .cs-fig__media img { height: 100%; object-fit: cover; }
+.pg .pg-role .cs-fig--bare .cs-fig__media img { object-fit: contain; }
+
+.pg-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 40px;
+}
+.pg-skills div { font-size: 0.85rem; line-height: 1.5; color: var(--color-text-muted); }
+.pg-skills dt { font-weight: 600; color: var(--color-text); font-size: 0.85rem; }
+.pg-skills dd { margin: 0; }
+
+/* ---- About: three stops ---- */
+.pg-stops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.pg-stop .cs-fig__media { aspect-ratio: 4 / 5; }
+.pg .pg-stop .cs-fig__media img { height: 100%; object-fit: cover; }
+.pg-stop__tag {
+  margin-top: 14px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.pg-stop h2 { margin-top: 4px; font-size: 1.05rem; font-weight: 700; line-height: 1.3; color: var(--color-text); }
+.pg-stop p { margin-top: 6px; font-size: 0.875rem; line-height: 1.55; color: var(--color-text-muted); }
+
+/* ---- Contact: the form and links as plain framed panels ---- */
+.pg .contact-layout { margin-top: 36px; }
+.pg .msg-card,
+.pg .reach-card {
+  background: var(--color-surface);
+  border: 1px solid rgba(29, 78, 216, 0.18);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+/* Small table (connector targets, etc.) */
+.pg-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.pg-table th, .pg-table td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid rgba(29, 78, 216, 0.15); vertical-align: top; color: var(--color-text-muted); }
+.pg-table th { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text); font-weight: 700; }
+.pg-table td:first-child { color: var(--color-text); font-weight: 600; }
+
+/* ---- Narrower screens ---- */
+@media (max-width: 900px) {
+  .pg-head--split,
+  .pg-split { grid-template-columns: 1fr; gap: 28px; }
+  .pg-points--3 { grid-template-columns: 1fr 1fr; }
+  .pg-role { grid-template-columns: 120px minmax(0, 1fr); }
+  .pg-role > .cs-fig { display: none; }
+}
+@media (max-width: 640px) {
+  .pg { padding: 40px 0 150px; }
+  .pg-wrap { padding-inline: 32px; }
+  .pg-lede { font-size: 1rem; }
+  .pg-stats { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
+  .pg-stat b { font-size: 1.5rem; }
+  .pg-sec { margin-top: 44px; }
+  .pg-points,
+  .pg-points--3,
+  .pg-figs,
+  .pg-views,
+  .pg-skills,
+  .pg-stops { grid-template-columns: 1fr; gap: 20px; }
+  .pg-stops { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .pg-stop h2 { font-size: 0.85rem; }
+  .pg-stop p { display: none; }
+  .pg-role { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
+  .pg-role__when b { display: inline; margin-right: 6px; }
+  .pg-next { flex-direction: column; align-items: stretch; }
+  .pg-btn { justify-content: center; }
+  .pg-head--split .pg-hero { order: -1; max-width: 420px; }
+}
+
+/* ---- Page flip between sheets ----
+   The old sheet turns away like a page of a drawing set, hinged on its
+   left edge, uncovering the new one underneath. The header stays put.
+   Reduced motion: no transition at all (as before). */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+::view-transition-old(root) {
+  transform-origin: left center;
+  animation: vt-flip 0.55s cubic-bezier(0.55, 0, 0.45, 1) both !important;
+  box-shadow: 0 0 40px rgba(15, 23, 42, 0.25);
+}
+@keyframes vt-flip {
+  0%   { transform: perspective(2200px) rotateY(0deg); opacity: 1; filter: brightness(1); }
+  70%  { opacity: 1; }
+  100% { transform: perspective(2200px) rotateY(-88deg); opacity: 0; filter: brightness(0.85); }
+}
+
+/* About: the cliff photo stands beside the line, not over it */
+.pg-head--about { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr); }
+.pg-hero--about img { width: 100%; max-width: 340px; aspect-ratio: 3 / 4; object-fit: cover; margin-left: auto; }
+@media (max-width: 640px) {
+  .pg-hero--about img { max-width: none; aspect-ratio: 4 / 3; }
+}

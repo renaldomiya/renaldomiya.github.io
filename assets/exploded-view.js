@@ -189,7 +189,8 @@
       if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      if (WIDE.matches) {
+      // data-xv-play: always play once in view, never hold the page to scrub
+      if (WIDE.matches && !root.hasAttribute('data-xv-play')) {
         figure.classList.add('xv-scrub');
         root.parentNode.insertBefore(track, root);
         track.appendChild(root);

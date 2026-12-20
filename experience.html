@@ -49,172 +49,112 @@
     </div>
   </header>
 
-  <main id="main" class="page-grid">
-
-    <div class="container page-head" style="padding-top: var(--space-xl); padding-bottom: 0;">
-      <h1>Experience</h1>
-      <p class="text-muted mt-sm">Internships in connector and plastic part design at Amphenol, structural design at TRIUMF, and hydroelectric construction at BC Hydro, plus design work on a Formula Electric race car.</p>
+  <main id="main" class="pg">
+    <div class="sheet" aria-hidden="true">
+      <svg class="sheet__band sheet__band--top"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+      <svg class="sheet__band sheet__band--bottom"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+      <svg class="sheet__band sheet__band--left"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+      <svg class="sheet__band sheet__band--right"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
     </div>
 
-    <section class="section" aria-label="Roles, newest first">
-      <div class="container exp">
+    <div class="pg-wrap">
 
-        <h2 class="exp-group" id="internships">Internships</h2>
-        <ol class="exp-list" role="list" aria-labelledby="internships">
+      <header class="pg-head">
+        <p class="pg-eyebrow">Experience &middot; 3 internships, 1 design team</p>
+        <h1 class="pg-title">Experience</h1>
+        <p class="pg-lede">Connector and plastic part design at Amphenol, structural design at TRIUMF, construction at BC Hydro, and a Formula Electric race car. <span class="hl">Every number below is checked against a limit.</span></p>
+      </header>
 
-          <!-- Amphenol -->
-          <li>
-            <article class="exp-card" id="amphenol" aria-labelledby="exp-amphenol">
-              <header class="exp-card__head">
-                <h3 class="exp-card__title" id="exp-amphenol">Design Engineering Intern <span class="exp-card__company">Amphenol</span></h3>
-                <p class="exp-card__meta">
-                  <span><time datetime="2026-09">Sep 2026</time> &ndash; <time datetime="2026-12">Dec 2026</time></span>
-                  <span>Markham, ON</span>
-                </p>
-              </header>
-              <p class="exp-card__context">Connector design for RJ45 and power product lines</p>
-              <ul class="cs-bullets exp-card__bullets">
-                <li>Designed a two-piece moulded housing for an unreleased hybrid connector that mates both plugs in one push; ran worst-case, RSS and modified RSS stack-ups across <strong>5</strong> contributors, showing robust panel fit (<strong>Z&nbsp;=&nbsp;4.4</strong>, ~6&nbsp;ppm)</li>
-                <li>Simulated assembly strain in the moulded cap&rsquo;s snap-fit latch with SolidWorks FEA at full undercut deflection, confirming <strong>2.1%</strong> peak strain (<strong>1.9&times;</strong> margin to the 4% limit) and <strong>24&nbsp;N</strong> retention, cross-checked by hand calcs</li>
-                <li>Redesigned an RJ45 housing snap-fit latch to exceed a competitor&rsquo;s retention force, reworking beam geometry to cut peak root stress <strong>25%</strong>. Validated hand calcs against SolidWorks Simulation FEA and released to production</li>
-                <li>Led a root cause analysis tracing cable failures to bending fatigue at the crimp barrel edge via resistance, pull/flex tests and microscopy; recommended anchoring the jacket in a longer tapered boot</li>
-                <li>Released GD&amp;T detail and manufacturing drawings for <strong>20+</strong> connector and receptacle part numbers</li>
-              </ul>
-              <a href="project-hybrid-connector.html" class="exp-card__project">See project: Hybrid Connector Concept Design &rarr;</a>
-              <p class="project-card__tags exp-card__tags">
-                <span class="project-card__tag">SolidWorks</span>
-                <span class="project-card__tag">SolidWorks Simulation (FEA)</span>
-                <span class="project-card__tag">GD&amp;T</span>
-                <span class="project-card__tag">Tolerance Stack-Up</span>
-                <span class="project-card__tag">Plastic Part Design</span>
-                <span class="project-card__tag">Snap-Fit Design</span>
-                <span class="project-card__tag">Root Cause Analysis</span>
-                <span class="project-card__tag">DFM</span>
-              </p>
-            </article>
-          </li>
-
-          <!-- TRIUMF -->
-          <li>
-            <article class="exp-card exp-card--photo" id="triumf" aria-labelledby="exp-triumf">
-              <header class="exp-card__head">
-                <h3 class="exp-card__title" id="exp-triumf">Mechanical Engineering Intern <span class="exp-card__company">TRIUMF</span></h3>
-                <p class="exp-card__meta">
-                  <span><time datetime="2026-01">Jan 2026</time> &ndash; <time datetime="2026-04">Apr 2026</time></span>
-                  <span>Vancouver, BC</span>
-                </p>
-              </header>
-              <p class="exp-card__context">Canada&rsquo;s national particle accelerator laboratory</p>
-              <figure class="exp-card__photo">
-                <img src="images/exp/triumf-480.webp"
-                     srcset="images/exp/triumf-480.webp 480w, images/exp/triumf-960.webp 960w"
-                     sizes="(min-width: 900px) 260px, (min-width: 641px) 200px, calc(100vw - 6rem)"
-                     width="480" height="320" loading="lazy" decoding="async"
-                     alt="A glass-fronted TRIUMF building on a rainy day, with people walking past under umbrellas" />
-              </figure>
-              <ul class="cs-bullets exp-card__bullets">
-                <li>Owned the design of a wall-mounted aluminum support frame for ARIEL&rsquo;s radioactive-gas pumping manifold, from load and radiation-area requirements to fabrication-ready drawings</li>
-                <li>Iterated clamp placement in ANSYS FEA to keep peak tubing stress at <strong>49.6&nbsp;MPa</strong> (<strong>2.2&times;</strong> under a 107&nbsp;MPa allowable) and peak sag at <strong>1.13&nbsp;mm</strong> (<strong>2.2&times;</strong> under a 2.5&nbsp;mm limit); validated against hand calcs</li>
-                <li>Supported the FEA clamp points on Unistrut posts and a shared leg rail, and sized the frame so they barely deflect, using <strong>25%</strong> fewer parts than my first design to shorten install time and dose</li>
-                <li>Released ASME Y14.5 GD&amp;T drawings and managed BOMs and revisions in SolidWorks PDM; modelled beamline shielding components and revised them through design reviews with senior engineers</li>
-              </ul>
-              <a href="project-manifold.html" class="exp-card__project">See project: Pumping Manifold Support Structure &rarr;</a>
-              <p class="project-card__tags exp-card__tags">
-                <span class="project-card__tag">SolidWorks</span>
-                <span class="project-card__tag">ANSYS Mechanical (FEA)</span>
-                <span class="project-card__tag">Structural Design</span>
-                <span class="project-card__tag">GD&amp;T (ASME Y14.5)</span>
-                <span class="project-card__tag">SolidWorks PDM</span>
-                <span class="project-card__tag">Hand Calcs</span>
-              </p>
-            </article>
-          </li>
-
-          <!-- BC Hydro -->
-          <li>
-            <article class="exp-card exp-card--photo" id="bc-hydro" aria-labelledby="exp-bchydro">
-              <header class="exp-card__head">
-                <h3 class="exp-card__title" id="exp-bchydro">Mechanical Engineering Intern <span class="exp-card__company">BC Hydro</span></h3>
-                <p class="exp-card__meta">
-                  <span><time datetime="2024-05">May 2024</time> &ndash; <time datetime="2024-08">Aug 2024</time></span>
-                  <span>Fort St John, BC</span>
-                </p>
-              </header>
-              <p class="exp-card__context">Site C Clean Energy Project &mdash; hydroelectric dam and generating station</p>
-              <figure class="exp-card__photo">
-                <img src="images/exp/bchydro-480.webp"
-                     srcset="images/exp/bchydro-480.webp 480w, images/exp/bchydro-960.webp 960w"
-                     sizes="(min-width: 900px) 260px, (min-width: 641px) 200px, calc(100vw - 6rem)"
-                     width="480" height="360" loading="lazy" decoding="async"
-                     alt="Aerial view of a hydroelectric generating station under construction, with a row of large pipes running down to the powerhouse beside the river" />
-              </figure>
-              <ul class="cs-bullets exp-card__bullets">
-                <li>Reviewed and redlined P&amp;IDs and mechanical layouts against codes and standards, flagging constructability issues and issuing modifications adopted into the build; verified installations through on-site field inspections</li>
-              </ul>
-              <p class="project-card__tags exp-card__tags">
-                <span class="project-card__tag">P&amp;ID Review</span>
-                <span class="project-card__tag">Codes &amp; Standards</span>
-                <span class="project-card__tag">Field Inspection</span>
-                <span class="project-card__tag">AutoCAD</span>
-              </p>
-            </article>
-          </li>
-
+      <section class="pg-sec">
+        <h2 class="pg-label">Internships and team</h2>
+        <ol class="pg-roles" role="list">
+        <li class="pg-role">
+          <p class="pg-role__when"><b>Sep &ndash; Dec 2026</b>Markham, ON</p>
+          <div>
+            <h3>Design Engineering Intern &middot; <span>Amphenol</span></h3>
+            <p class="pg-role__sub">Connector design for RJ45 and power product lines</p>
+            <ul>
+            <li>Designed a two-piece moulded housing for an unreleased hybrid connector that mates both plugs in one push; ran worst-case, RSS and modified RSS stack-ups across <strong>5</strong> contributors, showing robust panel fit (<strong>Z&nbsp;=&nbsp;4.4</strong>, ~6&nbsp;ppm)</li>
+            <li>Simulated assembly strain in the moulded cap&rsquo;s snap-fit latch with SolidWorks FEA at full undercut deflection, confirming <strong>2.1%</strong> peak strain (<strong>1.9&times;</strong> margin to the 4% limit) and <strong>24&nbsp;N</strong> retention, cross-checked by hand calcs</li>
+            <li>Redesigned an RJ45 housing snap-fit latch to exceed a competitor&rsquo;s retention force, reworking beam geometry to cut peak root stress <strong>25%</strong>. Validated hand calcs against SolidWorks Simulation FEA and released to production</li>
+            <li>Led a root cause analysis tracing cable failures to bending fatigue at the crimp barrel edge via resistance, pull/flex tests and microscopy; recommended anchoring the jacket in a longer tapered boot</li>
+            <li>Released GD&amp;T detail and manufacturing drawings for <strong>20+</strong> connector and receptacle part numbers</li>
+            </ul>
+            <a class="pg-role__go" href="project-hybrid-connector.html">See project: Hybrid connector &rarr;</a>
+          </div>
+          <figure class="cs-fig cs-fig--bare"><div class="cs-fig__media"><img src="images/hybrid/hybrid-card-600.webp" sizes="150px" width="600" height="375" loading="lazy" alt="CAD render of the hybrid connector concept." /></div></figure>
+        </li>
+        <li class="pg-role">
+          <p class="pg-role__when"><b>Jan &ndash; Apr 2026</b>Vancouver, BC</p>
+          <div>
+            <h3>Mechanical Engineering Intern &middot; <span>TRIUMF</span></h3>
+            <p class="pg-role__sub">Canada&rsquo;s national particle accelerator laboratory</p>
+            <ul>
+            <li>Owned the design of a wall-mounted aluminum support frame for ARIEL&rsquo;s radioactive-gas pumping manifold, from load and radiation-area requirements to fabrication-ready drawings</li>
+            <li>Iterated clamp placement in ANSYS FEA to keep peak tubing stress at <strong>49.6&nbsp;MPa</strong> (<strong>2.2&times;</strong> under a 107&nbsp;MPa allowable) and peak sag at <strong>1.13&nbsp;mm</strong> (<strong>2.2&times;</strong> under a 2.5&nbsp;mm limit); validated against hand calcs</li>
+            <li>Supported the FEA clamp points on Unistrut posts and a shared leg rail, and sized the frame so they barely deflect, using <strong>25%</strong> fewer parts than my first design to shorten install time and dose</li>
+            <li>Released ASME Y14.5 GD&amp;T drawings and managed BOMs and revisions in SolidWorks PDM; modelled beamline shielding components and revised them through design reviews with senior engineers</li>
+            </ul>
+            <a class="pg-role__go" href="project-manifold.html">See project: Manifold support &rarr;</a>
+          </div>
+          <figure class="cs-fig"><div class="cs-fig__media"><img src="images/exp/triumf-480.webp" srcset="images/exp/triumf-480.webp 480w, images/exp/triumf-960.webp 960w" sizes="150px" width="480" height="360" loading="lazy" alt="A glass-fronted TRIUMF building on a rainy day, with people walking past under umbrellas" /></div></figure>
+        </li>
+        <li class="pg-role">
+          <p class="pg-role__when"><b>May &ndash; Aug 2024</b>Fort St John, BC</p>
+          <div>
+            <h3>Mechanical Engineering Intern &middot; <span>BC Hydro</span></h3>
+            <p class="pg-role__sub">Site C Clean Energy Project: hydroelectric dam and generating station</p>
+            <ul>
+            <li>Reviewed and redlined P&amp;IDs and mechanical layouts against codes and standards, flagging constructability issues and issuing modifications adopted into the build; verified installations through on-site field inspections</li>
+            </ul>
+          </div>
+          <figure class="cs-fig"><div class="cs-fig__media"><img src="images/exp/bchydro-480.webp" srcset="images/exp/bchydro-480.webp 480w, images/exp/bchydro-960.webp 960w" sizes="150px" width="480" height="360" loading="lazy" alt="Aerial view of a hydroelectric generating station under construction, with a row of large pipes running down to the powerhouse beside the river" /></div></figure>
+        </li>
+        <li class="pg-role">
+          <p class="pg-role__when"><b>2025</b>Waterloo, ON</p>
+          <div>
+            <h3>Mechanical Design &amp; Composites Member &middot; <span>UW Formula Electric</span></h3>
+            <p class="pg-role__sub">Student design team building an electric race car</p>
+            <ul>
+            <li>Designed a 3D-printed enclosure for the vehicle&rsquo;s power distribution relays in SolidWorks, cutting mass <strong>20%</strong> from the first iteration and reaching a flush fit with fixed chassis mounts and connectors in <strong>3</strong> printed iterations</li>
+            <li>Built composite parts by hand, moulding the undertray and laying up carbon fibre plating, and machined components on shop equipment</li>
+            </ul>
+            <a class="pg-role__go" href="project-pdu.html">See project: PDU enclosure &rarr;</a>
+          </div>
+          <figure class="cs-fig"><div class="cs-fig__media"><img src="images/exp/uwfe-480.webp" srcset="images/exp/uwfe-480.webp 480w, images/exp/uwfe-960.webp 960w" sizes="150px" width="480" height="360" loading="lazy" alt="Two of the team&rsquo;s yellow and black race cars on display indoors" /></div></figure>
+        </li>
         </ol>
+      </section>
 
-        <h2 class="exp-group" id="design-team">Design team</h2>
-        <ol class="exp-list" role="list" aria-labelledby="design-team">
-
-          <!-- UW Formula Electric -->
-          <li>
-            <article class="exp-card exp-card--photo" id="uw-formula-electric" aria-labelledby="exp-uwfe">
-              <header class="exp-card__head">
-                <h3 class="exp-card__title" id="exp-uwfe">Mechanical Design &amp; Composites Member <span class="exp-card__company">UW Formula Electric</span></h3>
-                <p class="exp-card__meta">
-                  <span><time datetime="2025">2025</time></span>
-                  <span>Waterloo, ON</span>
-                </p>
-              </header>
-              <p class="exp-card__context">Student design team building an electric race car</p>
-              <figure class="exp-card__photo">
-                <img src="images/exp/uwfe-480.webp"
-                     srcset="images/exp/uwfe-480.webp 480w, images/exp/uwfe-960.webp 960w"
-                     sizes="(min-width: 900px) 260px, (min-width: 641px) 200px, calc(100vw - 6rem)"
-                     width="480" height="320" loading="lazy" decoding="async"
-                     alt="Two of the team&rsquo;s yellow and black race cars on display indoors" />
-              </figure>
-              <ul class="cs-bullets exp-card__bullets">
-                <li>Designed a 3D-printed enclosure for the vehicle&rsquo;s power distribution relays in SolidWorks, cutting mass <strong>20%</strong> from the first iteration and reaching a flush fit with fixed chassis mounts and connectors in <strong>3</strong> printed iterations</li>
-                <li>Built composite parts by hand, moulding the undertray and laying up carbon fibre plating, and machined components on shop equipment</li>
-              </ul>
-              <a href="project-pdu.html" class="exp-card__project">See project: PDU Relay Enclosure &rarr;</a>
-              <p class="project-card__tags exp-card__tags">
-                <span class="project-card__tag">SolidWorks</span>
-                <span class="project-card__tag">3D Printing</span>
-                <span class="project-card__tag">Tolerance Stack-Up</span>
-                <span class="project-card__tag">Composite Layup</span>
-                <span class="project-card__tag">Machining</span>
-              </p>
-            </article>
-          </li>
-
-        </ol>
-
-        <h2 class="exp-group" id="skills">Skills</h2>
-        <section class="exp-card exp-skills" aria-labelledby="skills">
-          <dl class="exp-skills__list">
+      <section class="pg-sec">
+        <h2 class="pg-label">Skills</h2>
+        <dl class="pg-skills">
             <div><dt>CAD &amp; Modelling</dt><dd>SolidWorks, SolidWorks PDM, AutoCAD</dd></div>
-            <div><dt>Familiar with</dt><dd>CATIA, Siemens NX <span class="exp-skills__note">(working knowledge)</span></dd></div>
+            <div><dt>Familiar with</dt><dd>CATIA, Siemens NX <span>(working knowledge)</span></dd></div>
             <div><dt>Analysis</dt><dd>FEA in SolidWorks Simulation and ANSYS Mechanical, ANSYS Fluent, hand calcs, MATLAB</dd></div>
             <div><dt>Design &amp; Documentation</dt><dd>GD&amp;T (ASME Y14.5), tolerance stack-up (worst-case, RSS), snap-fit design, DFM/DFA, BOMs</dd></div>
             <div><dt>Prototyping &amp; Fabrication</dt><dd>3D printing (FDM), CNC machining, mill, lathe, drill press, composite layup, silicone moulding</dd></div>
             <div><dt>Programming</dt><dd>C++ (Arduino), Python, MATLAB</dd></div>
           </dl>
-        </section>
+      </section>
 
+      <nav class="pg-next" aria-label="Next">
+        <a class="pg-btn" href="projects.html">See the projects <small>4 designs</small> <span aria-hidden="true">&rarr;</span></a>
+        <div class="pg-next__more"><a class="pg-link" href="about.html">About</a><a class="pg-link" href="assets/resume.pdf">Resume (PDF)</a></div>
+      </nav>
+    </div>
+
+    <div class="title-block" aria-hidden="true">
+      <div class="tb-cell tb-title"><span>Title</span>Experience</div>
+      <div class="tb-cell tb-drawn"><span>Drawn</span>R. Miya</div>
+      <div class="tb-proj" title="Third-angle projection">
+        <svg viewBox="0 0 40 22" width="40" height="22"><path d="M3 4 L19 7.5 L19 14.5 L3 18 Z"/><circle cx="30" cy="11" r="7"/><circle cx="30" cy="11" r="3.5"/><path class="tb-ctr" d="M0 11 H22 M23 11 H37 M30 2 V20"/></svg>
       </div>
-    </section>
-
+      <div class="tb-cell"><span>Dwg no.</span>RM-007</div>
+      <div class="tb-cell"><span>Rev</span>D</div>
+      <div class="tb-cell"><span>Scale</span>1:1</div>
+      <div class="tb-cell"><span>Sheet</span>7 of 9</div>
+    </div>
   </main>
 
   <!-- FOOTER -->

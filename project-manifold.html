@@ -50,256 +50,39 @@
   </header>
 
 
-  <main id="main" class="page-grid">
-    <div class="container project-detail cs-page">
+  <main id="main" class="pg">
+    <div class="sheet" aria-hidden="true">
+      <svg class="sheet__band sheet__band--top"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+      <svg class="sheet__band sheet__band--bottom"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+      <svg class="sheet__band sheet__band--left"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+      <svg class="sheet__band sheet__band--right"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+    </div>
 
-      <!-- 1. HEADLINE: result, metrics and hero above the fold -->
-      <div class="cs-intro">
-        <div class="cs-intro__top">
-          <a href="projects.html" class="back-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            Back to Projects
-          </a>
-          <h1>Pumping Manifold Support Structure</h1>
-        </div>
-        <p class="cs-lead">A wall-mounted aluminum frame that holds a radioactive-gas pumping manifold at TRIUMF, Canada&rsquo;s national particle accelerator laboratory. FEA placed the clamps so the tubing stays well inside its stress and sag limits.</p>
-        <div class="cs-intro__bottom">
-          <p class="cs-credit"><strong>My part:</strong> I set the stress and sag limits, ran the FEA that placed the clamps, and designed and drew the frame from scratch. A senior engineer designed the manifold itself and reviewed my work.</p>
-          <p class="cs-meta">Mechanical Engineering Intern &middot; TRIUMF, Vancouver &middot; Jan&ndash;Apr 2026</p>
-          <div class="skill-tags">
-            <span class="skill-tag">SolidWorks</span>
-            <span class="skill-tag">ANSYS Static Structural</span>
-            <span class="skill-tag">GD&amp;T drawings</span>
-            <span class="skill-tag">DFM / DFA</span>
-            <span class="skill-tag">Design for radiation areas</span>
-          </div>
-        </div>
+    <div class="pg-wrap">
 
-        <figure class="cs-fig cs-fig--hero cs-fig--bare">
-          <div class="cs-fig__media">
-            <img src="images/manifold/manifold-assembly-1156.webp"
-                 srcset="images/manifold/manifold-assembly-800.webp 800w, images/manifold/manifold-assembly-1156.webp 1156w"
-                 sizes="(max-width: 899px) calc(100vw - 4rem), 560px"
-                 width="1156" height="751" fetchpriority="high"
-                 alt="CAD render of the finished assembly: a dense grid of grey vacuum tubing and dozens of valves held above a rectangular teal frame of slotted channel, with pipe clamps on short posts and triangular gusset plates at the corners." />
-          </div>
+      <header class="pg-head pg-head--split">
+        <div>
+          <a href="projects.html" class="pg-back"><span aria-hidden="true">&larr;</span> All projects</a>
+          <p class="pg-eyebrow">TRIUMF &middot; Mechanical Engineering Intern &middot; Jan&ndash;Apr 2026</p>
+          <h1 class="pg-title">Pumping Manifold Support Structure</h1>
+          <p class="pg-lede">A wall-mounted aluminum frame that holds a radioactive-gas pumping manifold at Canada&rsquo;s particle accelerator lab. <span class="hl">FEA placed the clamps</span> so the tubing stays well inside its stress and sag limits.</p>
+          <p class="pg-meta"><b>My part:</b> I set the stress and sag limits, ran the FEA that placed the clamps, and designed and drew the frame from scratch. A senior engineer designed the manifold itself and reviewed my work.</p>
+          <p class="pg-tools">SolidWorks &middot; ANSYS Static Structural &middot; GD&amp;T drawings &middot; DFM / DFA &middot; Design for radiation areas</p>
+        </div>
+        <figure class="pg-hero">
+          <img src="images/manifold/manifold-assembly-1156.webp" srcset="images/manifold/manifold-assembly-800.webp 800w, images/manifold/manifold-assembly-1156.webp 1156w" sizes="(max-width: 899px) 90vw, 470px" width="1156" height="751" fetchpriority="high" alt="CAD render of the pumping manifold, a dense network of stainless tubing and valves, held on an aluminum frame with Unistrut posts." />
         </figure>
+      </header>
+
+      <div class="pg-stats">
+        <div class="pg-stat"><b>49.6&nbsp;MPa</b><span>Peak tubing stress, 2.2&times; under the 107&nbsp;MPa allowable (yield &divide; 2)</span></div>
+        <div class="pg-stat"><b>1.13&nbsp;mm</b><span>Peak sag, 2.2&times; under the 2.5&nbsp;mm piping sag limit</span></div>
+        <div class="pg-stat"><b>8 clamp points</b><span>All placed from the FEA, the fewest that met both limits</span></div>
       </div>
 
-      <div class="results-strip cs-metrics">
-        <div class="result-stat">
-          <p class="result-stat__value">49.6&nbsp;MPa</p>
-          <p class="result-stat__label">Peak tubing stress, 2.2&times; under the 107&nbsp;MPa allowable (yield &divide; 2)</p>
-        </div>
-        <div class="result-stat">
-          <p class="result-stat__value">1.13&nbsp;mm</p>
-          <p class="result-stat__label">Peak sag, 2.2&times; under the 2.5&nbsp;mm piping sag limit</p>
-        </div>
-        <div class="result-stat">
-          <p class="result-stat__value">8 clamp points</p>
-          <p class="result-stat__label">All placed from the FEA, the fewest that met both limits</p>
-        </div>
-      </div>
-
-      <!-- 2. PROBLEM AND CONSTRAINTS -->
-      <section class="cs-sec" aria-labelledby="cs-problem">
-        <h2 id="cs-problem">The problem</h2>
-        <div class="cs-split">
-          <div class="cs-prose">
-            <p>ARIEL is TRIUMF&rsquo;s new rare-isotope facility. Its pumping manifold collects radioactive exhaust gas and routes it into <dfn>decay storage tanks</dfn>: sealed tanks that hold the gas until its short-lived radioactivity has died away. The manifold is a dense network of tubing and vacuum valves, and it needs a structure that holds it on a concrete wall without sagging or overstressing the tube joints.</p>
-            <h3 class="cs-h3">Constraints</h3>
-            <ul class="spec-list" role="list">
-              <li><span class="spec-name">Strong</span><span class="spec-value">Peak von Mises stress in the tubing &le;&nbsp;107&nbsp;MPa: 304 stainless yield (215&nbsp;MPa) with a safety factor of 2.</span></li>
-              <li><span class="spec-name">Stiff</span><span class="spec-value">Peak sag &le;&nbsp;2.5&nbsp;mm (0.1&nbsp;in), the sag that the ASME B31.1 pipe-support spacing table is built on.</span></li>
-              <li><span class="spec-name">Radiation area</span><span class="spec-value">It is installed in the ARIEL target hall. A technician&rsquo;s radiation dose grows with every minute spent there, so fewer parts and fasteners mean a faster, lower-dose install. (This is what &ldquo;design for radiation&rdquo; means here.)</span></li>
-              <li><span class="spec-name">Wall-mounted</span><span class="spec-value">The frame anchors to a concrete wall.</span></li>
-              <li><span class="spec-name">Easy to build</span><span class="spec-value">Standard stock, simple bolted assembly, minimal part count.</span></li>
-            </ul>
-          </div>
-          <figure class="cs-fig cs-fig--portrait cs-fig--bare">
-            <div class="cs-fig__media">
-              <img src="images/manifold/manifold-unsupported-600.webp"
-                   srcset="images/manifold/manifold-unsupported-600.webp 600w, images/manifold/manifold-unsupported-865.webp 865w"
-                   sizes="(max-width: 899px) 70vw, 340px"
-                   width="865" height="1360" loading="lazy" decoding="async"
-                   alt="CAD render of the manifold on its own, standing upright: parallel horizontal tubes joined by vertical risers, with rows of grey valve bodies and black actuators hanging off both sides." />
-            </div>
-            <figcaption class="cs-fig__cap">
-              <h3 class="cs-fig__title">The manifold the frame has to hold</h3>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- 3. ROLE -->
-      <section class="cs-sec" aria-labelledby="cs-role">
-        <h2 id="cs-role">My role</h2>
-        <div class="cs-role">
-          <div>
-            <h3 class="cs-h3">What I did</h3>
-            <ul class="cs-bullets">
-              <li>Built the simplified FEA model, loads and boundary conditions in ANSYS.</li>
-              <li>Set the stress and sag limits from material data and piping practice.</li>
-              <li>Iterated clamp placement in the FEA until both limits were met.</li>
-              <li>Designed the support frame in SolidWorks and sized its members.</li>
-              <li>Produced the GD&amp;T manufacturing drawings.</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="cs-h3">Who I worked with</h3>
-            <ul class="cs-bullets">
-              <li>A senior engineer designed the manifold itself and reviewed my work.</li>
-              <li>Engineers experienced with ANSYS helped me check the FEA model and results.</li>
-              <li>Technicians fabricated and installed the manifold and frame; I worked alongside them.</li>
-            </ul>
-            <p class="cs-voice">The best part of the term was seeing the frame go from ANSYS plots to real aluminum and Unistrut on the wall.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. APPROACH -->
-      <section class="cs-sec" aria-labelledby="cs-approach">
-        <h2 id="cs-approach">Approach: let the analysis place the clamps</h2>
-        <ol class="calc-list cs-steps" role="list">
-          <li>
-            <p class="calc-step__name">Build a model that runs fast</p>
-            <p class="calc-step__body">Simplified the manifold CAD to plain solid tube bodies. Applied gravity to the tubing, and the combined weight of each valve type as a force: 78.4&nbsp;N for all the KF25 angle valves, 27.44&nbsp;N for all the KF50 angle valves and 16.66&nbsp;N for the KF40 3-way valve (KF sizes are standard vacuum fittings).</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Model every clamp as a fixed support</p>
-            <p class="calc-step__body">Each clamp location is held rigidly in the model. That assumes the frame is much stiffer than the tubing, which then becomes a requirement on the frame design.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Start the FEA with the fewest clamps</p>
-            <p class="calc-step__body">Supports on the two upper side pipes and the four bottom legs only. It fails: 6.5&nbsp;mm of sag at the top riser, 2.6&times; over the 2.5&nbsp;mm limit, and 107&nbsp;MPa at a tube junction on the main header, right at the allowable with no margin left.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Chase the peak, one clamp at a time</p>
-            <p class="calc-step__body">Each iteration went after the current max-stress point: place a clamp to relieve it, re-run, repeat. The final layout also clamps the top riser and the central header. Every clamp stiffens the manifold but is one more part to install in a radiation area, so the aim was the fewest clamps that met both limits, not the stiffest possible layout.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Build the frame around the clamps, then check it</p>
-            <p class="calc-step__body">An anodized 6063 aluminum frame, with steel Unistrut posts (standard slotted channel that bolts together with off-the-shelf fittings) under the upper clamps and one shared rail carrying the four bottom-leg clamps, all at the final clamp positions. I then ran FEA on the frame itself and sized it so the clamp points barely move, which is the rigid-support assumption the manifold model relies on.</p>
-          </li>
-        </ol>
-      </section>
-
-      <!-- 5. RESULTS -->
-      <section class="cs-sec" aria-labelledby="cs-results">
-        <h2 id="cs-results">Results: checked against the limits</h2>
-        <p class="cs-prose-line">The final clamp layout, under gravity and the valve weights. The frame barely moves, so all the stress and sag shown here is in the manifold tubing.</p>
-
-        <div class="cs-compare">
-          <div class="cs-bars" role="img" aria-label="Final design against its limits. Peak sag: 1.13 millimetres against a 2.5 millimetre limit. Peak von Mises stress: 49.6 megapascals against a 107 megapascal allowable.">
-            <div class="cs-bars__group">
-              <p class="cs-bars__metric">Peak sag <span class="cs-bars__scale">full bar = 2.5&nbsp;mm limit</span></p>
-              <div class="cs-bars__row">
-                <span class="cs-bars__label">Limit</span>
-                <span class="cs-bars__track"><span class="cs-bars__fill cs-bars__fill--before" style="width:100%"></span></span>
-                <span class="cs-bars__val">2.5&nbsp;mm</span>
-              </div>
-              <div class="cs-bars__row">
-                <span class="cs-bars__label">My design</span>
-                <span class="cs-bars__track"><span class="cs-bars__fill cs-bars__fill--after" style="width:45.2%"></span></span>
-                <span class="cs-bars__val">1.13&nbsp;mm</span>
-              </div>
-            </div>
-            <div class="cs-bars__group">
-              <p class="cs-bars__metric">Peak von Mises stress <span class="cs-bars__scale">full bar = 107&nbsp;MPa allowable</span></p>
-              <div class="cs-bars__row">
-                <span class="cs-bars__label">Allowable</span>
-                <span class="cs-bars__track"><span class="cs-bars__fill cs-bars__fill--before" style="width:100%"></span></span>
-                <span class="cs-bars__val">107&nbsp;MPa</span>
-              </div>
-              <div class="cs-bars__row">
-                <span class="cs-bars__label">My design</span>
-                <span class="cs-bars__track"><span class="cs-bars__fill cs-bars__fill--after" style="width:46.4%"></span></span>
-                <span class="cs-bars__val">49.6&nbsp;MPa</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="table-scroll">
-            <table class="data-table cs-table">
-              <caption>Each requirement, where its limit comes from, and the final result. Margin = limit &divide; result.</caption>
-              <thead>
-                <tr><th scope="col">Requirement</th><th scope="col">Limit and source</th><th scope="col">Result</th><th scope="col">Margin</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Peak von Mises stress</th><td>&le;&nbsp;107&nbsp;MPa: 304 yield 215&nbsp;MPa &divide; safety factor 2</td><td>49.6&nbsp;MPa, at a bend in the lower-left branch</td><td><strong class="cs-delta">2.2&times;</strong></td></tr>
-                <tr><th scope="row">Peak sag</th><td>&le;&nbsp;2.5&nbsp;mm: the sag basis of the ASME B31.1 pipe-support spacing table</td><td>1.13&nbsp;mm, on the lower-left branch</td><td><strong class="cs-delta">2.2&times;</strong></td></tr>
-                <tr><th scope="row">Clamp points</th><td>Barely move, so the FEA&rsquo;s fixed supports hold true</td><td>Minimal deflection in the frame FEA</td><td>Met</td></tr>
-                <tr><th scope="row">Install in a radiation area</th><td>Fewest parts and fasteners</td><td>Bolted from stock parts, 25% fewer parts than my first design</td><td>Met</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <aside class="cs-key" aria-labelledby="cs-key-title">
-          <h3 id="cs-key-title" class="cs-h3">How to read the plots</h3>
-          <ul class="cs-bullets">
-            <li><strong>Colour is magnitude.</strong> Blue is lowest, red is highest. The red <em>Max</em> flag marks the peak value.</li>
-            <li><strong>Units.</strong> ANSYS reports deflection in metres and stress in pascals: 0.001127&nbsp;m = 1.13&nbsp;mm, and 4.9569e7&nbsp;Pa = 49.6&nbsp;MPa. <dfn>Von Mises stress</dfn> combines all stress components into one number you compare against the material&rsquo;s strength.</li>
-            <li><strong>Compare numbers, not colours.</strong> Each legend is scaled to its own run, so red means 6.5&nbsp;mm in the first FEA run but 1.13&nbsp;mm in the final one.</li>
-            <li><strong>Select any plot</strong> to open it full size.</li>
-          </ul>
-        </aside>
-
-        <h3 class="cs-h3 mf-plots-title">How the FEA placed the clamps</h3>
-        <!-- Supports: before and after -->
-        <div class="cs-pair">
-          <figure class="cs-fig cs-fig--fea">
-            <a class="cs-fig__media" href="images/manifold/fea-baseline-setup-full.webp" data-lightbox>
-              <img src="images/manifold/fea-baseline-setup-1200.webp"
-                   srcset="images/manifold/fea-baseline-setup-1200.webp 1200w, images/manifold/fea-baseline-setup-full.webp 2363w"
-                   sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
-                   width="1200" height="989" loading="lazy" decoding="async"
-                   alt="ANSYS setup for the first FEA run. Legend: A gravity 9.8066 m/s², B KF25 angle valves 78.4 N, C KF50 angle valves 27.44 N, D KF40 3-way valve 16.66 N, E fixed support. Blue fixed-support bands sit on the two upper side pipes and the four bottom legs; the top riser has none." />
-              <span class="visually-hidden">(opens full-size image)</span>
-            </a>
-            <figcaption class="cs-fig__cap">
-              <span class="cs-badge">First FEA run</span>
-              <h3 class="cs-fig__title">Loads and clamps, first FEA run: side pipes and legs only</h3>
-              <p class="cs-fig__note">Arrows A&ndash;D are gravity and the valve weights. Blue bands (E) are the clamps: upper side pipes and the four bottom legs only.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="cs-fig cs-fig--fea">
-            <a class="cs-fig__media" href="images/manifold/fea-optimized-setup-full.webp" data-lightbox>
-              <img src="images/manifold/fea-optimized-setup-1200.webp"
-                   srcset="images/manifold/fea-optimized-setup-1200.webp 1200w, images/manifold/fea-optimized-setup-full.webp 2314w"
-                   sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
-                   width="1200" height="1028" loading="lazy" decoding="async"
-                   alt="ANSYS setup for the final layout, with the same loads A to D. Fixed-support bands now also appear on the top riser and on the central horizontal header, in addition to the upper side pipes and bottom legs." />
-              <span class="visually-hidden">(opens full-size image)</span>
-            </a>
-            <figcaption class="cs-fig__cap">
-              <span class="cs-badge cs-badge--after">Final</span>
-              <h3 class="cs-fig__title">Loads and clamps, final: all 8 clamp points</h3>
-              <p class="cs-fig__note">Same loads. Clamps on both upper side pipes, the top riser, the central header and the four bottom legs.</p>
-            </figcaption>
-          </figure>
-        </div>
-
-        <!-- Deflection: before and after -->
-        <div class="cs-pair">
-          <figure class="cs-fig cs-fig--fea">
-            <a class="cs-fig__media" href="images/manifold/fea-baseline-deformation-full.webp" data-lightbox>
-              <img src="images/manifold/fea-baseline-deformation-1200.webp"
-                   srcset="images/manifold/fea-baseline-deformation-1200.webp 1200w, images/manifold/fea-baseline-deformation-full.webp 1926w"
-                   sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
-                   width="1200" height="1205" loading="lazy" decoding="async"
-                   alt="First-run total deformation, isometric view, legend 0 to 0.006504 m. The top riser and its elbow are red, marked Max; a long header across the middle is green to yellow; most of the lower grid is blue." />
-              <span class="visually-hidden">(opens full-size image)</span>
-            </a>
-            <figcaption class="cs-fig__cap">
-              <span class="cs-badge">First FEA run</span>
-              <h3 class="cs-fig__title">Sag, first FEA run: 6.5&nbsp;mm, 2.6&times; over the 2.5&nbsp;mm limit</h3>
-              <p class="cs-fig__note">The peak is at the top riser, which carries the KF40 3-way valve and had no clamp near it.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="cs-fig cs-fig--fea">
+      <section class="pg-sec">
+        <h2 class="pg-label">Results, checked against the limits</h2>
+        <div class="pg-figs"><figure class="cs-fig cs-fig--fea">
             <a class="cs-fig__media" href="images/manifold/fea-optimized-deformation-full.webp" data-lightbox>
               <img src="images/manifold/fea-optimized-deformation-1200.webp"
                    srcset="images/manifold/fea-optimized-deformation-1200.webp 1200w, images/manifold/fea-optimized-deformation-full.webp 2025w"
@@ -309,32 +92,10 @@
               <span class="visually-hidden">(opens full-size image)</span>
             </a>
             <figcaption class="cs-fig__cap">
-              <span class="cs-badge cs-badge--after">Final</span>
-              <h3 class="cs-fig__title">Sag, final: 1.13&nbsp;mm, 45% of the limit</h3>
+              <h3 class="cs-fig__title">Sag: 1.13&nbsp;mm, 45% of the 2.5&nbsp;mm limit</h3>
               <p class="cs-fig__note">With the riser clamped, the top barely moves. The peak moves to the lower-left branch.</p>
             </figcaption>
-          </figure>
-        </div>
-
-        <!-- Stress: before and after -->
-        <div class="cs-pair">
-          <figure class="cs-fig cs-fig--fea">
-            <a class="cs-fig__media" href="images/manifold/fea-baseline-stress-full.webp" data-lightbox>
-              <img src="images/manifold/fea-baseline-stress-1200.webp"
-                   srcset="images/manifold/fea-baseline-stress-1200.webp 1200w, images/manifold/fea-baseline-stress-full.webp 2025w"
-                   sizes="(min-width: 1024px) 512px, (max-width: 943px) calc(100vw - 4rem), 880px"
-                   width="1200" height="1166" loading="lazy" decoding="async"
-                   alt="First-run von Mises stress, front view, legend 145.53 Pa to 1.071e8 Pa. Almost the whole manifold is blue; the Max flag sits where a vertical tube on the right meets the main horizontal header, with light-blue patches on the lower branches." />
-              <span class="visually-hidden">(opens full-size image)</span>
-            </a>
-            <figcaption class="cs-fig__cap">
-              <span class="cs-badge">First FEA run</span>
-              <h3 class="cs-fig__title">Stress, first FEA run: 107&nbsp;MPa, right at the allowable</h3>
-              <p class="cs-fig__note">Most of the manifold is lightly stressed. The peak is local, where a vertical tube meets the header, and leaves no margin.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="cs-fig cs-fig--fea">
+          </figure><figure class="cs-fig cs-fig--fea">
             <a class="cs-fig__media" href="images/manifold/fea-optimized-stress-full.webp" data-lightbox>
               <img src="images/manifold/fea-optimized-stress-1200.webp"
                    srcset="images/manifold/fea-optimized-stress-1200.webp 1200w, images/manifold/fea-optimized-stress-full.webp 1982w"
@@ -344,50 +105,21 @@
               <span class="visually-hidden">(opens full-size image)</span>
             </a>
             <figcaption class="cs-fig__cap">
-              <span class="cs-badge cs-badge--after">Final</span>
-              <h3 class="cs-fig__title">Stress, final: 49.6&nbsp;MPa, under half the allowable</h3>
+              <h3 class="cs-fig__title">Stress: 49.6&nbsp;MPa, 2.2&times; under the 107&nbsp;MPa allowable</h3>
               <p class="cs-fig__note">The peak sits on a bend in the lower-left branch: 2.2&times; under the 107&nbsp;MPa allowable, or 4.3&times; under yield.</p>
             </figcaption>
-          </figure>
-        </div>
+          </figure></div>
+        <p class="pg-note">Limits: 304 stainless yield 215&nbsp;MPa with a safety factor of 2; 2.5&nbsp;mm is the sag the ASME B31.1 support-spacing table is built on. Validated against a hand calculation. Tap a plot to open it full size.</p>
       </section>
 
-      <!-- 6. LOAD PATH -->
-      <section class="cs-sec" aria-labelledby="cs-frame">
-        <h2 id="cs-frame">Load path: from the manifold to the wall</h2>
-        <p class="cs-prose-line">The frame follows the analysis. Every clamp sits where the FEA called for one, and every part of the path is there to carry that load to the wall.</p>
-        <ol class="mf-path" role="list">
-          <li class="mf-path__step">
-            <span class="mf-path__n" aria-hidden="true">1</span>
-            <p class="mf-path__name">Manifold</p>
-            <p class="mf-path__what">Tubing self-weight plus 122.5&nbsp;N of valves</p>
-            <p class="mf-path__why">The load to carry, applied in the FEA</p>
-          </li>
-          <li class="mf-path__step">
-            <span class="mf-path__n" aria-hidden="true">2</span>
-            <p class="mf-path__name">8 pipe clamps</p>
-            <p class="mf-path__what">Two side pipes, top riser, central header, four bottom legs</p>
-            <p class="mf-path__why">Placed where the FEA showed the sag and stress peaks</p>
-          </li>
-          <li class="mf-path__step">
-            <span class="mf-path__n" aria-hidden="true">3</span>
-            <p class="mf-path__name">Unistrut posts and leg rail</p>
-            <p class="mf-path__what">Steel slotted channel under the upper clamps; one rail under the four leg clamps</p>
-            <p class="mf-path__why">A short, direct path from each clamp into the frame</p>
-          </li>
-          <li class="mf-path__step">
-            <span class="mf-path__n" aria-hidden="true">4</span>
-            <p class="mf-path__name">Aluminum frame</p>
-            <p class="mf-path__what">Anodized 6063, gusseted joints</p>
-            <p class="mf-path__why">Stiff enough that the clamp points barely move</p>
-          </li>
-          <li class="mf-path__step">
-            <span class="mf-path__n" aria-hidden="true">5</span>
-            <p class="mf-path__name">Concrete wall</p>
-            <p class="mf-path__what">The frame anchors to it</p>
-            <p class="mf-path__why">Carries the whole load</p>
-          </li>
-        </ol>
+      <section class="pg-sec">
+        <h2 class="pg-label">How the frame follows the FEA</h2>
+        <div class="pg-split"><ul class="pg-points" role="list">
+          <li><b>Fewest clamps that pass</b>The first FEA run, with side pipes and legs clamped, sagged 6.5&nbsp;mm. I added clamps one at a time at the peak until both limits passed: 8 in all.</li>
+          <li><b>Clamps go where the peaks are</b>Every clamp is one more part to install in a radiation area, so none sits anywhere the FEA didn&rsquo;t call for it.</li>
+          <li><b>The frame makes the model true</b>The FEA holds each clamp fixed, so I sized the frame in its own FEA until the clamp points barely moved.</li>
+          <li><b>Built from stock</b>Anodized 6063 extrusion, Unistrut posts and a shared leg rail, all bolted, with 25% fewer parts than my first design. Released as GD&amp;T drawings.</li>
+        </ul>
         <figure class="cs-fig cs-fig--wide cs-fig--bare mf-anno">
           <div class="cs-fig__media">
             <span class="mf-pin" style="left:45.5%;top:9%"><b>2</b><i>Pipe clamp</i></span>
@@ -405,36 +137,25 @@
             <p class="cs-fig__note">Numbers match the load path above.</p>
           </figcaption>
         </figure>
-        <h3 class="cs-h3 mf-logic-title">Design logic</h3>
-        <ul class="cs-bullets">
-          <li><strong>Clamps go where the peaks are.</strong> They aren&rsquo;t evenly spaced, so each one sits where it relieves the most sag or stress.</li>
-          <li><strong>Fewest clamps that pass.</strong> Every clamp is one more part to install in a radiation area, so I stopped adding them once both limits were met with margin.</li>
-          <li><strong>The frame makes the model true.</strong> The manifold FEA holds each clamp fixed, so I sized the frame in its own FEA until the clamp points barely moved.</li>
-          <li><strong>Built from stock.</strong> Extrusion, Unistrut and off-the-shelf clamps, all bolted, with 25% fewer parts than my first design. Released as GD&amp;T manufacturing drawings.</li>
-        </ul>
+        </div>
       </section>
 
-      <!-- 7. LIMITS -->
-      <section class="cs-sec" aria-labelledby="cs-limits">
-        <h2 id="cs-limits">Assumptions and checks</h2>
-        <ul class="cs-bullets">
-          <li><strong>Rigid clamps.</strong> The manifold model treats every clamp as fixed. The frame FEA showed minimal deflection at the clamp points, which supports that, but real clamps still flex a little, so real deflection will be somewhat higher than the model shows.</li>
-          <li><strong>Material.</strong> The tubing is 304 or 304L stainless. The allowable uses 304&rsquo;s 215&nbsp;MPa yield. If it is the weaker 304L (ASTM A312 minimum 170&nbsp;MPa), the allowable drops to 85&nbsp;MPa and 49.6&nbsp;MPa still passes, 1.7&times; under it.</li>
-          <li><strong>One load case.</strong> The analysis covers static gravity plus the valve weights. No other load cases, such as seismic or thermal, were analysed.</li>
-          <li><strong>Validation.</strong> I checked the results against a hand calculation, and reviewed the model and results with engineers experienced in ANSYS.</li>
-        </ul>
-        <p class="cs-next-line"><strong>Next steps:</strong> add a seismic load case, and model the clamps&rsquo; real stiffness instead of holding them rigid, to see how much the 1.13&nbsp;mm grows.</p>
-      </section>
-
-
-      <nav class="detail-bottom-nav cs-end" aria-label="More">
-        <ul class="home-links" role="list">
-          <li><a href="project-pdu.html"><b>Next project <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">PDU Relay Enclosure</span></a></li>
-          <li><a href="projects.html"><b>All projects <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Robotic gripper, connector design, support frame and enclosure</span></a></li>
-          <li><a href="contact.html"><b>Contact <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Seeking a Summer 2027 internship</span></a></li>
-        </ul>
+      <nav class="pg-next" aria-label="Next">
+        <a class="pg-btn" href="project-pdu.html">Next project <small>PDU enclosure</small> <span aria-hidden="true">&rarr;</span></a>
+        <div class="pg-next__more"><a class="pg-link" href="projects.html">All projects</a><a class="pg-link" href="contact.html">Contact</a></div>
       </nav>
+    </div>
 
+    <div class="title-block" aria-hidden="true">
+      <div class="tb-cell tb-title"><span>Title</span>Manifold support frame</div>
+      <div class="tb-cell tb-drawn"><span>Drawn</span>R. Miya</div>
+      <div class="tb-proj" title="Third-angle projection">
+        <svg viewBox="0 0 40 22" width="40" height="22"><path d="M3 4 L19 7.5 L19 14.5 L3 18 Z"/><circle cx="30" cy="11" r="7"/><circle cx="30" cy="11" r="3.5"/><path class="tb-ctr" d="M0 11 H22 M23 11 H37 M30 2 V20"/></svg>
+      </div>
+      <div class="tb-cell"><span>Dwg no.</span>RM-005</div>
+      <div class="tb-cell"><span>Rev</span>D</div>
+      <div class="tb-cell"><span>Scale</span>1:1</div>
+      <div class="tb-cell"><span>Sheet</span>5 of 9</div>
     </div>
   </main>
 

@@ -15,7 +15,7 @@
 
   var dialog = document.querySelector('dialog.lightbox');
   if (!dialog) {
-    if (!document.querySelector('.cs-page, .exp-card__photo')) return;
+    if (!document.querySelector('.cs-page, .exp-card__photo, .pg .cs-fig')) return;
     dialog = document.createElement('dialog');
     dialog.className = 'lightbox';
     dialog.setAttribute('aria-labelledby', 'lightbox-title');
@@ -31,7 +31,7 @@
   if (typeof dialog.showModal !== 'function') return;
 
   var PHONE = window.matchMedia('(max-width: 640px)');
-  var TAPPABLE = '.cs-page .cs-fig__media:not(a):not(.xv), .exp-card__photo';
+  var TAPPABLE = '.cs-page .cs-fig__media:not(a):not(.xv), .pg .cs-fig__media:not(a):not(.xv), .exp-card__photo';
 
   var stage = dialog.querySelector('.lightbox__stage');
   var img = stage.appendChild(document.createElement('img'));

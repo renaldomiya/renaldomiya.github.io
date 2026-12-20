@@ -50,132 +50,41 @@
     </div>
   </header>
 
-  <main id="main" class="page-grid">
-    <div class="container project-detail cs-page">
+  <main id="main" class="pg">
+    <div class="sheet" aria-hidden="true">
+      <svg class="sheet__band sheet__band--top"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+      <svg class="sheet__band sheet__band--bottom"><line x1="12.5%" y1="0" x2="12.5%" y2="14"/><line x1="25%" y1="0" x2="25%" y2="14"/><line x1="37.5%" y1="0" x2="37.5%" y2="14"/><line x1="50%" y1="0" x2="50%" y2="14"/><line x1="62.5%" y1="0" x2="62.5%" y2="14"/><line x1="75%" y1="0" x2="75%" y2="14"/><line x1="87.5%" y1="0" x2="87.5%" y2="14"/><text x="6.25%" y="7.5">8</text><text x="18.75%" y="7.5">7</text><text x="31.25%" y="7.5">6</text><text x="43.75%" y="7.5">5</text><text x="56.25%" y="7.5">4</text><text x="68.75%" y="7.5">3</text><text x="81.25%" y="7.5">2</text><text x="93.75%" y="7.5">1</text></svg>
+      <svg class="sheet__band sheet__band--left"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+      <svg class="sheet__band sheet__band--right"><line x1="0" y1="25%" x2="14" y2="25%"/><line x1="0" y1="50%" x2="14" y2="50%"/><line x1="0" y1="75%" x2="14" y2="75%"/><text x="7" y="12.5%">D</text><text x="7" y="37.5%">C</text><text x="7" y="62.5%">B</text><text x="7" y="87.5%">A</text></svg>
+    </div>
 
-      <!-- 1. HEADLINE -->
-      <div class="cs-intro">
-        <div class="cs-intro__top">
-          <a href="projects.html" class="back-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            Back to Projects
-          </a>
-          <h1>Force-Feedback Robotic Gripper</h1>
-        </div>
-        <p class="cs-lead">A two-finger gripper that closes until it feels a target grip force, so the same gripper can hold an egg or a rock without retuning. I designed the mechanism, chose the sensors and electronics, and wrote the control loop.</p>
-        <div class="cs-intro__bottom">
-          <p class="cs-meta">Solo personal project &middot; Fall 2026 &ndash; present</p>
-          <div class="skill-tags">
-            <span class="skill-tag">SolidWorks</span>
-            <span class="skill-tag">Rack-and-pinion design</span>
-            <span class="skill-tag">Arduino (C++)</span>
-            <span class="skill-tag">FSR force sensing</span>
-            <span class="skill-tag">Closed-loop control</span>
-            <span class="skill-tag">PLA / TPU printing</span>
-          </div>
-        </div>
+    <div class="pg-wrap">
 
-        <figure class="cs-fig cs-fig--hero cs-fig--bare">
-          <div class="cs-fig__media">
-            <img src="images/gripper/gripper-hero-1600.webp"
-                 srcset="images/gripper/gripper-hero-800.webp 800w, images/gripper/gripper-hero-1600.webp 1600w"
-                 sizes="(max-width: 899px) calc(100vw - 4rem), 560px"
-                 width="1600" height="800" fetchpriority="high"
-                 alt="CAD render of the assembled gripper: a light grey housing with two blue jaws standing on steel guide rods, dark TPU pads facing each other, jaws part-way closed." />
-          </div>
+      <header class="pg-head pg-head--split">
+        <div>
+          <a href="projects.html" class="pg-back"><span aria-hidden="true">&larr;</span> All projects</a>
+          <p class="pg-eyebrow">Personal project &middot; Fall 2026 &ndash; present</p>
+          <h1 class="pg-title">Force-Feedback Robotic Gripper</h1>
+          <p class="pg-lede">A two-finger gripper that <span class="hl">closes until it feels a target grip force</span>, so the same gripper can hold an egg or a rock without retuning.</p>
+          <p class="pg-meta"><b>My part:</b> solo project. I designed the mechanism, chose the sensors and electronics, and wrote the control loop.</p>
+          <p class="pg-tools">SolidWorks &middot; Rack and pinion &middot; Arduino (C++) &middot; FSR force sensing &middot; PLA / TPU printing</p>
+        </div>
+        <figure class="pg-hero">
+          <img src="images/gripper/gripper-hero-1600.webp" srcset="images/gripper/gripper-hero-800.webp 800w, images/gripper/gripper-hero-1600.webp 1600w" sizes="(max-width: 899px) 90vw, 470px" width="1600" height="800" fetchpriority="high" alt="CAD render of the assembled gripper: a light grey housing with two blue jaws standing on steel guide rods, dark TPU pads facing each other, jaws part-way closed." />
         </figure>
+      </header>
+
+      <div class="pg-stats">
+        <div class="pg-stat"><b>3.6&nbsp;N grip</b><span>Per jaw at servo stall, 1.8&times; the 2&nbsp;N target</span></div>
+        <div class="pg-stat"><b>80&nbsp;mm opening</b><span>Clears the largest 75&nbsp;mm object with room to spare</span></div>
+        <div class="pg-stat"><b>0.5&ndash;2&nbsp;N</b><span>Grip setpoints, held by closing the loop on measured jaw force</span></div>
       </div>
+      <p class="pg-note">Calculated from datasheets and geometry. They get measured once the prototype is built.</p>
 
-      <div class="results-strip cs-metrics">
-        <div class="result-stat">
-          <p class="result-stat__value">3.6&nbsp;N grip</p>
-          <p class="result-stat__label">Ideal grip per jaw at servo stall, 1.8&times; the 2&nbsp;N target</p>
-        </div>
-        <div class="result-stat">
-          <p class="result-stat__value">80&nbsp;mm opening</p>
-          <p class="result-stat__label">Clears the largest 75&nbsp;mm object with room to spare</p>
-        </div>
-        <div class="result-stat">
-          <p class="result-stat__value">0.5&ndash;2&nbsp;N</p>
-          <p class="result-stat__label">Grip setpoints, held by closing the loop on measured jaw force</p>
-        </div>
-      </div>
-      <p class="cs-metrics-note">All three are calculated from datasheets and geometry. They get measured once the prototype is built.</p>
-
-      <!-- 2. PROBLEM -->
-      <section class="cs-sec" aria-labelledby="cs-problem">
-        <h2 id="cs-problem">The problem</h2>
-        <div class="cs-prose">
-          <p>A simple gripper closes to a set position. That crushes anything softer than expected and drops anything smaller. I wanted one that closes on <em>force</em> instead, and a project that pushed me past pure CAD into electrical integration: sensors and a microcontroller making the hardware react to what it is holding.</p>
-          <p class="cs-voice">Honestly, the test I&rsquo;m most looking forward to is the egg.</p>
-          <h3 class="cs-h3">Targets</h3>
-          <ul class="spec-list" role="list">
-            <li><span class="spec-name">Range</span><span class="spec-value">Objects 10 to 75&nbsp;mm across, payload around 100&nbsp;g.</span></li>
-            <li><span class="spec-name">Gentle and firm</span><span class="spec-value">Hold a grip force setpoint from 0.5 to 2&nbsp;N: light enough for an egg or a ping pong ball, firm enough for a small rock.</span></li>
-            <li><span class="spec-name">Parallel jaws</span><span class="spec-value">Both jaws close symmetrically and stay parallel, so the object stays centred.</span></li>
-            <li><span class="spec-name">Low-cost and printable</span><span class="spec-value">Printed PLA parts, TPU pads, off-the-shelf servo, rods and sensors.</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 3. ROLE -->
-      <section class="cs-sec" aria-labelledby="cs-role">
-        <h2 id="cs-role">My role</h2>
-        <div class="cs-role">
-          <div>
-            <h3 class="cs-h3">Done</h3>
-            <ul class="cs-bullets">
-              <li>Mechanism concept, CAD and part design in SolidWorks.</li>
-              <li>Force and stroke calculations from the servo datasheet.</li>
-              <li>Sensor, controller and power-supply selection.</li>
-              <li>Control loop written in C++ for the Arduino Uno.</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="cs-h3">Not done yet</h3>
-            <ul class="cs-bullets">
-              <li>Printing and assembling the prototype.</li>
-              <li>Calibrating the force sensors and controller gain.</li>
-              <li>Running the bench tests below.</li>
-            </ul>
-          </div>
-        </div>
-        <p class="cs-prose-line cs-after-table">Solo personal project: every design decision on this page is mine.</p>
-      </section>
-
-      <!-- 4. APPROACH -->
-      <section class="cs-sec" aria-labelledby="cs-approach">
-        <h2 id="cs-approach">Approach: the key design decisions</h2>
-        <ol class="calc-list cs-steps" role="list">
-          <li>
-            <p class="calc-step__name">Drive the jaws with a rack and pinion</p>
-            <p class="calc-step__body">A linkage puts several pivots between the servo and the jaw, and their tolerances stack up. A rack moves exactly r&middot;&theta; for a servo angle &theta;, so jaw position is a simple, linear function of servo angle. One pinion drives two opposed racks, which keeps both jaws parallel and symmetric with a single actuator.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Run the jaws on steel rods</p>
-            <p class="calc-step__body">Printed slide guides would have the jaws rubbing plastic on plastic, which slows them down and wastes servo torque as friction. Instead, both jaws ride on two &Oslash;5&nbsp;mm steel rods, 34&nbsp;mm apart. Two rods also share the load, which keeps stress in the printed jaws low.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Measure force at the pad</p>
-            <p class="calc-step__body">An FSR 402 force sensor sits in a pocket behind each TPU finger pad, so the controller measures the force actually on the object. The pads are separate parts and swap without reprinting the frame.</p>
-          </li>
-          <li>
-            <p class="calc-step__name">Close the loop on force</p>
-            <p class="calc-step__body">A proportional controller on an Arduino Uno compares measured force to the setpoint and drives the servo. The servo gets its own 5&nbsp;V / 3&nbsp;A supply, with a ground shared with the Arduino, so a stalled servo can&rsquo;t brown out the controller.</p>
-          </li>
-        </ol>
-
-        <aside class="cs-key" aria-labelledby="cs-calc-title">
-          <h3 id="cs-calc-title" class="cs-h3">The numbers behind it</h3>
-          <ul class="cs-bullets">
-            <li><strong>Stroke.</strong> Each jaw moves r&middot;&theta;. With a 25.4&nbsp;mm pinion radius and 90&deg; of servo travel: 2 &times; 25.4&nbsp;mm &times; &pi;/2 &asymp; 80&nbsp;mm total opening.</li>
-            <li><strong>Grip force.</strong> The MG90S servo&rsquo;s datasheet stall torque, divided by the pinion radius and shared between the two racks, gives 3.6&nbsp;N per jaw. That ideal figure ignores friction in the gears and rods; the design target is 2&nbsp;N.</li>
-            <li><strong>Trade-off.</strong> A smaller pinion would give more force but less stroke. That is the first lever if testing calls for more than 2&nbsp;N.</li>
-          </ul>
-        </aside>
-
-        <figure class="cs-fig cs-fig--wide">
-          <div class="cs-fig__media xv" data-xv>
+      <section class="pg-sec">
+        <h2 class="pg-label">How it works</h2>
+        <figure class="cs-fig cs-fig--wide cs-fig--bare pg-xv">
+          <div class="cs-fig__media xv" data-xv data-xv-play>
             <div class="xv__canvas" style="--crop-w: 162.405%; --crop-l: -31.202%">
             <div class="xv__stage" role="img" style="aspect-ratio: 2134 / 1855; --zoom: translate(-27.82%, -9.504%) scale(1.557)" aria-label="Animated exploded view of the gripper. It starts assembled, then comes apart: the six M3 screws and both rod covers lift off, the two blue jaws slide off the ends of the guide rods with their racks, the dark TPU finger pads and FSR 402 sensors separate from the jaws, the rods lift out, and the back housing, MG90S servo and 48-tooth pinion drop away below the housing.">
             <img class="xv__part" loading="lazy" src="images/gripper/explode/back-screws-front-shaft.webp" alt="" width="381" height="125" decoding="async" style="--x:37.821%;--y:43.042%;--w:17.854%;--ex:-0.0cqw;--ey:29.459cqw" data-k="[[0.45,0.0,0.0],[0.82,-0.0,29.459]]" />
@@ -269,27 +178,21 @@
             </button>
           </div>
           <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">Exploded view: one 48-tooth pinion drives both racks</h3>
-            <p class="cs-fig__note">Both jaws ride on the same two steel rods. The force sensors sit in pockets behind the TPU pads. Point at a label to pick out its part, or drag the slider to put it back together.</p>
+            <h3 class="cs-fig__title">Exploded view</h3>
+            <p class="cs-fig__note">One 48-tooth pinion drives both racks; both jaws ride the same two steel rods. Point at a label to pick out its part.</p>
           </figcaption>
         </figure>
+      </section>
 
-        <figure class="cs-fig cs-fig--wide">
-          <div class="cs-fig__media">
-            <video autoplay muted loop playsinline controls preload="metadata"
-                   poster="images/gripper/gripper-open-close-poster.webp" width="960" height="400"
-                   aria-label="CAD animation, seen from above: the two blue jaws slide together along the steel guide rods until the dark TPU pads meet, then open again, while the pinion turns between the two racks.">
-              <source src="images/gripper/gripper-open-close.mp4" type="video/mp4" />
-              <a href="images/gripper/gripper-open-close.mp4">Download the clip of the jaws opening and closing (MP4)</a>
-            </video>
-          </div>
-          <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">In motion: the jaws stay parallel from 80&nbsp;mm open to fully closed</h3>
-            <p class="cs-fig__note">CAD animation of one full open-close cycle, seen from above.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="cs-fig cs-fig--wide">
+      <section class="pg-sec">
+        <h2 class="pg-label">Key decisions</h2>
+        <div class="pg-split"><ul class="pg-points" role="list">
+          <li><b>Rack and pinion, not a linkage</b>One pinion drives two opposed racks, so both jaws stay parallel and jaw position is linear in servo angle.</li>
+          <li><b>Steel rods, not printed slides</b>Both jaws ride two &Oslash;5&nbsp;mm rods, so servo torque isn&rsquo;t lost to plastic-on-plastic friction.</li>
+          <li><b>Measure force at the pad</b>An FSR 402 behind each TPU pad reads the force actually on the object.</li>
+          <li><b>Close the loop on force</b>A P controller on an Arduino Uno drives the servo until measured force meets the setpoint.</li>
+        </ul>
+        <div class="pg-stack"><figure class="cs-fig cs-fig--pad">
           <div class="cs-fig__media cs-diagram">
             <svg viewBox="0 0 800 186" role="img" aria-labelledby="loopTitle loopDesc" font-family="inherit">
               <title id="loopTitle">Closed-loop grip force control</title>
@@ -348,63 +251,41 @@
             </svg>
           </div>
           <figcaption class="cs-fig__cap">
-            <h3 class="cs-fig__title">Control loop: the jaws stop when the measured force reaches the setpoint</h3>
-            <p class="cs-fig__note">The loop is written; the gain and sensor calibration happen on the built prototype.</p>
+            <h3 class="cs-fig__title">Control loop: the jaws stop when measured force reaches the setpoint</h3>
           </figcaption>
-        </figure>
-      </section>
-
-      <!-- 5. TEST PLAN -->
-      <section class="cs-sec" aria-labelledby="cs-tests">
-        <div class="cs-head">
-          <h2 id="cs-tests">How I&rsquo;ll know it works</h2>
-          <span class="status-badge">Planned</span>
-        </div>
-        <div class="table-scroll">
-          <table class="data-table cs-table">
-            <caption>Bench tests for the first prototype, each with a pass criterion set before building.</caption>
-            <thead>
-              <tr><th scope="col">Test</th><th scope="col">Pass if</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Grip force vs. setpoint</th><td>Within &plusmn;0.3&nbsp;N at 0.5, 1 and 2&nbsp;N</td></tr>
-              <tr><th scope="row">Egg</th><td>10 lifts, held 10&nbsp;s at 1.5&nbsp;N or less, no slip</td></tr>
-              <tr><th scope="row">Ping pong ball</th><td>10 lifts at 0.5&nbsp;N, no dent</td></tr>
-              <tr><th scope="row">100&nbsp;g rock</th><td>10 lifts, held 10&nbsp;s at 2&nbsp;N, no slip</td></tr>
-              <tr><th scope="row">Stroke and size range</th><td>0 to 80&nbsp;mm measured with calipers; 10 to 75&nbsp;mm objects without changes</td></tr>
-              <tr><th scope="row">Backlash</th><td>Under 1&nbsp;mm at the fingertip</td></tr>
-              <tr><th scope="row">Sensor drift</th><td>Within &plusmn;10% over 30&nbsp;min</td></tr>
-              <tr><th scope="row">Endurance</th><td>500 open-close cycles, no cracks</td></tr>
-            </tbody>
-          </table>
+        </figure><figure class="cs-fig">
+          <div class="cs-fig__media">
+            <video autoplay muted loop playsinline controls preload="metadata"
+                   poster="images/gripper/gripper-open-close-poster.webp" width="960" height="400"
+                   aria-label="CAD animation, seen from above: the two blue jaws slide together along the steel guide rods until the dark TPU pads meet, then open again, while the pinion turns between the two racks.">
+              <source src="images/gripper/gripper-open-close.mp4" type="video/mp4" />
+              <a href="images/gripper/gripper-open-close.mp4">Download the clip of the jaws opening and closing (MP4)</a>
+            </video>
+          </div>
+          <figcaption class="cs-fig__cap">
+            <h3 class="cs-fig__title">The jaws stay parallel from 80&nbsp;mm open to closed</h3>
+          </figcaption>
+        </figure></div>
         </div>
       </section>
+      <p class="pg-meta pg-nextsteps"><b>Next:</b> print and assemble it, calibrate the sensors, then bench test it on an egg, a ping pong ball and a 100&nbsp;g rock.</p>
 
-      <!-- 6. ASSUMPTIONS AND NEXT STEPS -->
-      <section class="cs-sec" aria-labelledby="cs-limits">
-        <h2 id="cs-limits">Assumptions and next steps</h2>
-        <ul class="cs-bullets">
-          <li><strong>Calculated values.</strong> Force, stroke and speed come from the servo datasheet and the geometry. The prototype will show how much friction takes off the 3.6&nbsp;N.</li>
-          <li><strong>FSRs are not load cells.</strong> They are thin enough to sit behind a pad, but they drift and are nonlinear, so their readings need calibrating to force before the loop can be tuned.</li>
-          <li><strong>Backlash.</strong> Any play in the gears becomes force error, which is why the gear profile was chosen to minimize it and backlash is on the test list.</li>
-        </ul>
-        <h3 class="cs-h3 cs-after-table">Next</h3>
-        <ol class="cs-next">
-          <li>Print and assemble the prototype.</li>
-          <li>Calibrate the FSR readings to force, then tune the controller gain.</li>
-          <li>Run the bench tests and post the results here.</li>
-        </ol>
-      </section>
-
-
-      <nav class="detail-bottom-nav cs-end" aria-label="More">
-        <ul class="home-links" role="list">
-          <li><a href="project-hybrid-connector.html"><b>Next project <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Hybrid Connector Concept Design</span></a></li>
-          <li><a href="projects.html"><b>All projects <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Robotic gripper, connector design, support frame and enclosure</span></a></li>
-          <li><a href="contact.html"><b>Contact <span aria-hidden="true">&rarr;</span></b><span class="home-links__note">Seeking a Summer 2027 internship</span></a></li>
-        </ul>
+      <nav class="pg-next" aria-label="Next">
+        <a class="pg-btn" href="project-hybrid-connector.html">Next project <small>Hybrid connector</small> <span aria-hidden="true">&rarr;</span></a>
+        <div class="pg-next__more"><a class="pg-link" href="projects.html">All projects</a><a class="pg-link" href="contact.html">Contact</a></div>
       </nav>
+    </div>
 
+    <div class="title-block" aria-hidden="true">
+      <div class="tb-cell tb-title"><span>Title</span>Force-feedback gripper</div>
+      <div class="tb-cell tb-drawn"><span>Drawn</span>R. Miya</div>
+      <div class="tb-proj" title="Third-angle projection">
+        <svg viewBox="0 0 40 22" width="40" height="22"><path d="M3 4 L19 7.5 L19 14.5 L3 18 Z"/><circle cx="30" cy="11" r="7"/><circle cx="30" cy="11" r="3.5"/><path class="tb-ctr" d="M0 11 H22 M23 11 H37 M30 2 V20"/></svg>
+      </div>
+      <div class="tb-cell"><span>Dwg no.</span>RM-003</div>
+      <div class="tb-cell"><span>Rev</span>D</div>
+      <div class="tb-cell"><span>Scale</span>1:1</div>
+      <div class="tb-cell"><span>Sheet</span>3 of 9</div>
     </div>
   </main>
 
