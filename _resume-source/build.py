@@ -14,7 +14,7 @@ d = Document()
 sec = d.sections[0]
 sec.page_width, sec.page_height = Inches(8.5), Inches(11)
 sec.left_margin = Inches(0.5); sec.right_margin = Inches(0.48)
-sec.top_margin = Inches(0.38); sec.bottom_margin = Inches(0.4)
+sec.top_margin = Inches(0.3); sec.bottom_margin = Inches(0.3)
 RIGHT = sec.page_width - sec.left_margin - sec.right_margin
 
 st = d.styles['Normal']; st.font.name = 'Calibri'; st.font.size = Pt(11.04)
@@ -77,6 +77,7 @@ bullets([
  'Verified panel fit at **Z = 4.4 (~6 ppm)** with worst-case, RSS and modified RSS stack-ups across **5** contributors',
  'Simulated the cap’s snap-fit latch in SolidWorks FEA, confirming **2.1%** peak strain (**1.9×** margin to the **4%** limit) and **24 N** retention, cross-checked by hand calcs',
  'Redesigned an RJ45 snap-fit latch to beat a competitor’s retention force, cutting peak root stress **25%**, validated with hand calcs and FEA and released to production',
+ 'Designed a management-approved IEC 60999-1 contact-resistance fixture as a cheaper alternative to a **$2K** rig',
  'Traced cable failures to bending fatigue at the crimp barrel edge via resistance, pull/flex tests and microscopy, and recommended a longer tapered boot to anchor the jacket',
  'Released GD&T detail and manufacturing drawings for **20+** connector and receptacle part numbers',
 ])
