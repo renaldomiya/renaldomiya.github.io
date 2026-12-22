@@ -3767,10 +3767,9 @@ html.lightbox-open { overflow: hidden; }
 .lightbox__panel .mf-pin { display: none; }
 
 /* ============================================================
-   ONE SHEET SYSTEM (Dec 20 redesign)
-   Every inner page is a sheet from the same drawing set as the cover:
-   the same border and zone marks, a faint grid, and a title block in the
-   bottom-right corner naming the sheet. Inside, one quiet layout:
+   ONE PAGE SYSTEM (Dec 20 redesign; drawing sheet dropped Dec 22)
+   Only the home page is an engineering drawing. Inner pages are plain
+   white pages sharing one quiet layout:
      .pg-head   eyebrow, title, one-line lede with a highlighted phrase
      .pg-stats  big number + one short line on the target it beats
      .pg-sec    a section, headed by a small tracked-caps label and rule
@@ -3783,22 +3782,8 @@ html.lightbox-open { overflow: hidden; }
   isolation: isolate;
   background: var(--color-surface);
   min-height: calc(100vh - var(--nav-height));
-  padding: 64px 0 132px;
+  padding: 64px 0 96px;
 }
-.pg::before {
-  content: '';
-  position: absolute;
-  inset: 22px;
-  z-index: -1;
-  --grid-c: rgba(29, 78, 216, 0.045);
-  background-image:
-    linear-gradient(to right, var(--grid-c) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-c) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: center top;
-  pointer-events: none;
-}
-.pg .title-block { z-index: 0; }
 
 .pg-wrap {
   position: relative;
@@ -4155,8 +4140,8 @@ html.lightbox-open { overflow: hidden; }
   .pg-role { grid-template-columns: 120px minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .pg { padding: 40px 0 150px; }
-  .pg-wrap { padding-inline: 32px; }
+  .pg { padding: 32px 0 64px; }
+  .pg-wrap { padding-inline: 20px; }
   .pg-lede { font-size: 1rem; }
   .pg-stats { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
   .pg-stat b { font-size: 1.5rem; }
@@ -4177,114 +4162,15 @@ html.lightbox-open { overflow: hidden; }
   .pg-head--split .pg-hero { order: -1; max-width: 420px; }
 }
 
-/* ---- Moving through the set ----
-   Sheets are kept in order like a flat file (see the title blocks).
-   Going to a later sheet, it slides in from the right over the current
-   one; going to an earlier sheet, the current one slides away to the
-   right and uncovers it. Opening a project from its card zooms in
-   through the detail callout drawn round the click (type "zoom",
-   assets/sheet-nav.js). The header stays put. Reduced motion: none. */
-.site-header { view-transition-name: site-header; }
-::view-transition-group(site-header) { animation: none; z-index: 3; }
-::view-transition-old(site-header) { display: none; }
-::view-transition-new(site-header) { animation: none; }
-
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.22, 0.7, 0.2, 1); animation-fill-mode: both; }
-
-/* Default and "next": the next sheet slides in on top */
-::view-transition-old(root) { z-index: 1; animation-name: vt-sheet-under !important; }
-::view-transition-new(root) { z-index: 2; animation-name: vt-sheet-in !important; }
-@keyframes vt-sheet-in {
-  from { transform: translateX(100%); box-shadow: -24px 0 40px rgba(15, 23, 42, 0.18); }
-  to   { transform: none; box-shadow: -24px 0 40px rgba(15, 23, 42, 0); }
+/* ---- Moving between pages ----
+   Inner pages use the site-wide fade (PAGE TRANSITIONS): the old page
+   fades out, then each block of the new page fades in, top to bottom. */
+@media (prefers-reduced-motion: no-preference) {
+  .pg-wrap > * { animation: hero-fade 0.35s ease-out backwards; }
+  .pg-wrap > :nth-child(2) { animation-delay: 0.06s; }
+  .pg-wrap > :nth-child(3) { animation-delay: 0.12s; }
+  .pg-wrap > :nth-child(n+4) { animation-delay: 0.18s; }
 }
-@keyframes vt-sheet-under {
-  from { transform: none; filter: none; }
-  to   { transform: translateX(-14%); filter: brightness(0.9); }
-}
-
-/* "prev": the current sheet slides off to the right, uncovering the earlier one */
-html:active-view-transition-type(prev)::view-transition-old(root) { z-index: 2; animation-name: vt-sheet-out !important; }
-html:active-view-transition-type(prev)::view-transition-new(root) { z-index: 1; animation-name: vt-sheet-uncover !important; }
-@keyframes vt-sheet-out {
-  from { transform: none; box-shadow: -24px 0 40px rgba(15, 23, 42, 0.18); }
-  to   { transform: translateX(100%); box-shadow: -24px 0 40px rgba(15, 23, 42, 0); }
-}
-@keyframes vt-sheet-uncover {
-  from { transform: translateX(-14%); filter: brightness(0.9); }
-  to   { transform: none; filter: none; }
-}
-
-/* "zoom": into the detail circle at --zx/--zy */
-html:active-view-transition-type(zoom)::view-transition-old(root) {
-  z-index: 1;
-  transform-origin: var(--zx, 50%) var(--zy, 50%);
-  animation: vt-zoom-old 0.6s cubic-bezier(0.5, 0, 0.3, 1) both !important;
-}
-html:active-view-transition-type(zoom)::view-transition-new(root) {
-  z-index: 2;
-  animation: vt-zoom-new 0.6s cubic-bezier(0.5, 0, 0.3, 1) both !important;
-}
-@keyframes vt-zoom-old {
-  to { transform: scale(3.2); opacity: 0.4; }
-}
-@keyframes vt-zoom-new {
-  from { clip-path: circle(var(--zr, 70px) at var(--zx, 50%) var(--zy, 50%)); }
-  to   { clip-path: circle(150% at var(--zx, 50%) var(--zy, 50%)); }
-}
-
-/* Side arrows: previous and next sheet, on the sheet's margins, held
-   in the middle of the window */
-.sheet-arrows { position: static; }
-.sheet-arrow {
-  position: fixed;
-  top: 50%;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  width: 30px;
-  padding: 12px 0 9px;
-  transform: translateY(-50%);
-  background: var(--color-surface);
-  border: 1px solid rgba(29, 78, 216, 0.34);
-  color: var(--color-accent);
-  text-decoration: none;
-  transition: background 0.15s, color 0.15s, width 0.15s;
-}
-.sheet-arrow--prev { left: 8px; border-left: 0; border-radius: 0 4px 4px 0; }
-.sheet-arrow--next { right: 8px; border-right: 0; border-radius: 4px 0 0 4px; }
-.sheet-arrow svg { width: 10px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.sheet-arrow span { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; }
-.sheet-arrow:hover,
-.sheet-arrow:focus-visible { background: var(--color-accent); color: #fff; width: 36px; }
-@media (max-width: 640px) {
-  .sheet-arrow { top: auto; bottom: 14px; transform: none; width: 26px; padding: 9px 0 7px; }
-  .sheet-arrow span { display: none; }
-}
-
-/* The title block's sheet number turns to the next sheet */
-.title-block .tb-sheet {
-  pointer-events: auto;
-  color: inherit;
-  text-decoration: none;
-  transition: background 0.15s, color 0.15s;
-}
-.title-block .tb-sheet b { color: var(--color-accent); font-weight: 700; }
-.title-block .tb-sheet:hover { background: var(--color-accent); color: #fff; }
-.title-block .tb-sheet:hover span,
-.title-block .tb-sheet:hover b { color: #fff; }
-
-/* Detail callout drawn round a clicked project card before zooming in */
-.zoom-callout { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
-.zoom-callout circle,
-.zoom-callout path { fill: none; stroke: var(--color-accent); stroke-width: 1.5; }
-.zoom-callout circle { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: zc-draw 0.32s ease-out forwards; }
-.zoom-callout path { stroke-dasharray: 200; stroke-dashoffset: 200; animation: zc-draw 0.18s ease-out 0.24s forwards; }
-.zoom-callout text { font: 700 11px var(--font-sans); letter-spacing: 0.14em; fill: var(--color-accent); opacity: 0; animation: hero-fade 0.15s ease-out 0.34s forwards; }
-@keyframes zc-draw { to { stroke-dashoffset: 0; } }
 
 /* About: the cliff photo stands beside the line, not over it */
 .pg-head--about { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr); }
