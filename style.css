@@ -1796,30 +1796,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   margin-bottom: var(--space-xl);
 }
 
-/* A green "available" light with a slow ring */
-.status-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #16a34a;
-  flex-shrink: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .status-dot::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: #16a34a;
-    animation: status-ping 2.4s ease-out infinite;
-  }
-}
-@keyframes status-ping {
-  from { transform: scale(1); opacity: 0.55; }
-  70%, to { transform: scale(2.6); opacity: 0; }
-}
-
 .contact-intro {
   color: var(--color-text-muted);
   font-size: 1.05rem;
@@ -2146,7 +2122,6 @@ html:not(.js) .view-label { display: none; }   /* no drawing, no caption */
   font-weight: 600;
   color: var(--color-text);
 }
-.reach-status__head .status-dot { margin-top: 0.5em; }
 .reach-status__text {
   margin-top: 0.45rem;
   font-size: 0.88rem;
