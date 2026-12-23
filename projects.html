@@ -49,43 +49,103 @@
     </div>
   </header>
 
-  <main id="main" class="pg page-grid">
+  <main id="main" class="page-grid">
 
-    <div class="pg-wrap">
-
-      <header class="pg-head">
-        <p class="pg-eyebrow">Projects &middot; 4 designs</p>
-        <h1 class="pg-title">Projects</h1>
-        <p class="pg-lede">Two internships, a personal build and a race team. Each one is <span class="hl">checked against the target it had to beat</span>.</p>
-      </header>
-
-      <div class="pg-views">
-        <a class="pg-view" href="project-gripper.html">
-          <div class="pg-view__img"><span class="pg-view__tag">Personal</span><img src="images/gripper/gripper-card-600.webp" srcset="images/gripper/gripper-card-600.webp 600w, images/gripper/gripper-card-1200.webp 1200w" sizes="(max-width: 640px) 90vw, 470px" width="600" height="375" alt="CAD render of the force-feedback gripper: light grey housing, two blue jaws on steel rods." /></div>
-          <h2>Force-Feedback Robotic Gripper <span aria-hidden="true">&rarr;</span></h2>
-          <p>Closes on measured force to a 0.5&ndash;2&nbsp;N setpoint, with <b>3.6&nbsp;N per jaw</b> against a 2&nbsp;N target.</p>
-        </a>
-        <a class="pg-view" href="project-hybrid-connector.html">
-          <div class="pg-view__img"><span class="pg-view__tag">Amphenol</span><img src="images/hybrid/hybrid-card-600.webp" srcset="images/hybrid/hybrid-card-600.webp 600w, images/hybrid/hybrid-card-1200.webp 1200w" sizes="(max-width: 640px) 90vw, 470px" width="600" height="375" loading="lazy" alt="CAD render of the hybrid fibre and power plug." /></div>
-          <h2>Hybrid Connector Concept Design <span aria-hidden="true">&rarr;</span></h2>
-          <p>One plug, fibre and power in one push. Snap-fit strain <b>2.1% vs a 4% limit</b>; panel fit <b>Cpk 1.47</b> vs 1.33.</p>
-        </a>
-        <a class="pg-view" href="project-manifold.html">
-          <div class="pg-view__img"><span class="pg-view__tag">TRIUMF</span><img src="images/manifold/manifold-assembly-800.webp" srcset="images/manifold/manifold-assembly-800.webp 800w, images/manifold/manifold-assembly-1156.webp 1156w" sizes="(max-width: 640px) 90vw, 470px" width="800" height="520" loading="lazy" alt="CAD render of the pumping manifold on its aluminum support frame." /></div>
-          <h2>Pumping Manifold Support Structure <span aria-hidden="true">&rarr;</span></h2>
-          <p>FEA-placed clamps: stress <b>49.6&nbsp;MPa vs 107&nbsp;MPa</b> allowable, sag <b>1.13&nbsp;mm vs 2.5&nbsp;mm</b>.</p>
-        </a>
-        <a class="pg-view" href="project-pdu.html">
-          <div class="pg-view__img pg-view__img--photo"><span class="pg-view__tag">Formula Electric</span><img src="images/pdu/pdu-build-480.webp" srcset="images/pdu/pdu-build-480.webp 480w, images/pdu/pdu-build-704.webp 704w" sizes="(max-width: 640px) 90vw, 470px" width="480" height="408" loading="lazy" alt="The printed PDU enclosure on the bench." /></div>
-          <h2>PDU Relay Enclosure <span aria-hidden="true">&rarr;</span></h2>
-          <p>Flush on fixed mounts in <b>3 prints</b>, <b>20% lighter</b> than the first.</p>
-        </a>
-      </div>
-      <nav class="pg-next" aria-label="Next">
-        <a class="pg-btn" href="project-gripper.html">Start with the gripper <span aria-hidden="true">&rarr;</span></a>
-        <div class="pg-next__more"><a class="pg-link" href="experience.html">Experience &rarr;</a><a class="pg-link" href="assets/resume.pdf">Resume (PDF)</a></div>
-      </nav>
+    <div class="container page-head" style="padding-top: var(--space-xl); padding-bottom: 0;">
+      <h1>Projects</h1>
+      <p class="text-muted mt-sm">Mechanical design work from two internships, a personal build, and a student race team.</p>
     </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="project-cards">
+
+          <!-- Force-Feedback Robotic Gripper -->
+          <a href="project-gripper.html" class="project-card">
+            <div class="project-card__img-wrap">
+              <img src="images/gripper/gripper-card-600.webp"
+                   srcset="images/gripper/gripper-card-600.webp 600w, images/gripper/gripper-card-1200.webp 1200w"
+                   sizes="(min-width: 900px) 330px, (min-width: 600px) 40vw, calc(100vw - 4rem)"
+                   width="600" height="375"
+                   alt="CAD render of the two-finger force-feedback gripper" class="project-card__img" fetchpriority="high" />
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title">Force-Feedback Robotic Gripper</h2>
+              <p class="project-card__outcome">Two-finger gripper that closes on measured force, to a 0.5&ndash;2&nbsp;N setpoint, with 3.6&nbsp;N per jaw against a 2&nbsp;N target.</p>
+              <p class="project-card__tags">
+                <span class="project-card__tag">SolidWorks</span>
+                <span class="project-card__tag">Arduino (C++)</span>
+                <span class="project-card__tag">FSR 402</span>
+                <span class="project-card__tag">FDM Printing</span>
+              </p>
+            </div>
+          </a>
+          <!-- Hybrid Connector Concept Design -->
+          <a href="project-hybrid-connector.html" class="project-card">
+            <div class="project-card__img-wrap">
+              <img src="images/hybrid/hybrid-card-600.webp"
+                   srcset="images/hybrid/hybrid-card-600.webp 600w, images/hybrid/hybrid-card-1200.webp 1200w"
+                   sizes="(min-width: 900px) 520px, (min-width: 600px) 40vw, calc(100vw - 4rem)"
+                   width="600" height="375"
+                   alt="CAD render of the hybrid plug: two LC fibre connectors on top of a dark moulded body with two power wires" class="project-card__img" />
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title">Hybrid Connector Concept Design</h2>
+              <p class="project-card__outcome">A concept for a future product: one plug that mates fibre and power in one push. Snap-fit strain 2.1% vs a 4% limit; panel fit Cpk&nbsp;1.47 vs a 1.33 target.</p>
+              <p class="project-card__tags">
+                <span class="project-card__tag">SolidWorks</span>
+                <span class="project-card__tag">FEA</span>
+                <span class="project-card__tag">Tolerance Stack-Up</span>
+                <span class="project-card__tag">DFM / DFA</span>
+              </p>
+            </div>
+          </a>
+
+          <!-- Pumping Manifold Support Structure -->
+          <a href="project-manifold.html" class="project-card">
+            <div class="project-card__img-wrap">
+              <img src="images/manifold/manifold-assembly-800.webp"
+                   srcset="images/manifold/manifold-assembly-800.webp 800w, images/manifold/manifold-assembly-1156.webp 1156w"
+                   sizes="(min-width: 900px) 330px, (min-width: 600px) 40vw, calc(100vw - 4rem)"
+                   width="800" height="520"
+                   alt="Aluminum support frame holding the ARIEL pumping manifold" class="project-card__img" loading="lazy" />
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title">Pumping Manifold Support Structure</h2>
+              <p class="project-card__outcome">FEA-placed clamps keep peak stress at 49.6&nbsp;MPa vs a 107&nbsp;MPa allowable, and sag at 1.13&nbsp;mm vs a 2.5&nbsp;mm limit.</p>
+              <p class="project-card__tags">
+                <span class="project-card__tag">SolidWorks</span>
+                <span class="project-card__tag">ANSYS</span>
+                <span class="project-card__tag">GD&amp;T</span>
+              </p>
+            </div>
+          </a>
+
+          <!-- PDU Relay Enclosure -->
+          <a href="project-pdu.html" class="project-card">
+            <div class="project-card__img-wrap">
+              <img src="images/pdu/pdu-build-480.webp"
+                   srcset="images/pdu/pdu-build-480.webp 480w, images/pdu/pdu-build-704.webp 704w"
+                   sizes="(min-width: 900px) 520px, (min-width: 600px) 40vw, calc(100vw - 4rem)"
+                   width="704" height="599"
+                   alt="The printed enclosure on a workbench, with the PDU board and its connector installed" class="project-card__img" loading="lazy" />
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title">PDU Relay Enclosure</h2>
+              <p class="project-card__outcome">Printed enclosure for a race car&rsquo;s power distribution unit: flush on fixed mounts in 3 prints, 20% lighter than the first.</p>
+              <p class="project-card__tags">
+                <span class="project-card__tag">SolidWorks</span>
+                <span class="project-card__tag">3D Printing</span>
+                <span class="project-card__tag">DFM / DFA</span>
+                <span class="project-card__tag">Composites</span>
+              </p>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
 
   </main>
 
