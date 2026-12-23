@@ -3780,7 +3780,6 @@ html.lightbox-open { overflow: hidden; }
 .pg {
   position: relative;
   isolation: isolate;
-  background: var(--color-surface);
   min-height: calc(100vh - var(--nav-height));
   padding: 64px 0 96px;
 }
